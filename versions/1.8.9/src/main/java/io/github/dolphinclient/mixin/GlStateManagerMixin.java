@@ -26,6 +26,7 @@ package io.github.dolphinclient.mixin;
 import com.llamalad7.mixinextras.sugar.Local;
 import com.llamalad7.mixinextras.sugar.ref.LocalFloatRef;
 import io.github.dolphinclient.DolphinClient;
+import io.github.dolphinclient.util.ColorState;
 import net.minecraft.client.render.platform.GlStateManager;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
@@ -41,5 +42,9 @@ public abstract class GlStateManagerMixin {
 		if (DolphinClient.config().nightMode.get()) {
 			blue.set(blue.get() / 2f);
 		}
+		ColorState.red = f;
+		ColorState.green = g;
+		ColorState.blue = blue.get();
+		ColorState.alpha = i;
 	}
 }

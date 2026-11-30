@@ -29,7 +29,6 @@ import io.github.dolphinclient.bridge.render.AxoSprite;
 import io.github.dolphinclient.bridge.util.AxoText;
 import io.github.dolphinclient.util.DrawUtil;
 import io.github.dolphinclient.modules.hud.util.ItemUtil;
-import io.github.axolotlclient.rendering.font.StringSplitter;
 import io.github.dolphinclient.util.Util;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.render.TextRenderer;
@@ -37,13 +36,13 @@ import net.minecraft.client.render.platform.GlStateManager;
 import net.minecraft.client.render.vertex.BufferBuilder;
 import net.minecraft.client.render.vertex.DefaultVertexFormat;
 import net.minecraft.client.render.vertex.Tesselator;
-import net.minecraft.text.Style;
+import net.minecraft.resource.Identifier;
 import net.minecraft.text.Text;
 import org.jetbrains.annotations.Nullable;
 import org.lwjgl.opengl.GL11;
 import org.spongepowered.asm.mixin.Unique;
 
-public class AxoRenderContextImpl extends io.github.axolotlclient.rendering.DrawUtil implements AxoRenderContext {
+public class AxoRenderContextImpl implements AxoRenderContext {
 	@Nullable
 	private static AxoRenderContextImpl INSTANCE;
 
@@ -57,7 +56,6 @@ public class AxoRenderContextImpl extends io.github.axolotlclient.rendering.Draw
 
 
 	private final Minecraft client = Minecraft.getInstance();
-	private final StringSplitter splitter = new StringSplitter((cp, style) -> client.textRenderer.getWidth(style.asString() + Character.toString(cp)));
 
 	@Override
 	public void br$popMatrix() {
@@ -141,12 +139,12 @@ public class AxoRenderContextImpl extends io.github.axolotlclient.rendering.Draw
 
 	@Override
 	public void br$fillRectRoundGradient(int x, int y, int width, int height, int colorTopLeft, int colorBottomLeft, int colorBottomRight, int colorTopRight, float roundingPx) {
-		axolotlclient_rendering$roundedRectGradient(x, y, x + width, y + height, colorTopLeft, colorBottomLeft, colorBottomRight, colorTopRight, roundingPx);
+		DrawUtil.fillRoundedRectGradient(x, y, x + width, y + height, colorTopLeft, colorBottomLeft, colorBottomRight, colorTopRight, roundingPx);
 	}
 
 	@Override
 	public void br$fillSegment(int x0, int y0, int x1, int y1, int colorX0Y0, int colorX0Y1, int colorX1Y1, int colorX1Y0, float radius) {
-		axolotlclient_rendering$segment(x0, y0, x1, y1, colorX0Y0, colorX0Y1, colorX1Y1, colorX1Y0, radius);
+		DrawUtil.fillSegment(x0, y0, x1, y1, colorX0Y0, colorX0Y1, colorX1Y1, colorX1Y0, radius);
 	}
 
 	@Override
@@ -156,22 +154,26 @@ public class AxoRenderContextImpl extends io.github.axolotlclient.rendering.Draw
 
 	@Override
 	public void br$fillRectRound(int x, int y, int width, int height, int color, float rounding) {
-		axolotlclient_rendering$roundedRect(x, y, x + width, y + height, color, rounding);
+		DrawUtil.fillRoundedRect(x, y, x + width, y + height, color, rounding);
 	}
 
 	@Override
 	public void br$fillRectRoundVarying(int x, int y, int width, int height, int color, float roundingTL, float roundingBL, float roundingBR, float roundingTR) {
-		axolotlclient_rendering$roundedRectVarying(x, y, x + width, y + height, color, roundingTL, roundingBL, roundingBR, roundingTR);
+		DrawUtil.fillRoundedRect(x, y, x + width, y + height, color, roundingTL, roundingBL, roundingBR, roundingTR);
 	}
 
 	@Override
 	public void br$outlineRectRound(int x, int y, int width, int height, int color, float rounding) {
-		axolotlclient_rendering$outlineRoundedRect(x, y, x + width, y + height, color, rounding, 0.5f);
+		DrawUtil.outlineRoundedRect(x, y, x + width, y + height, color, rounding, 0.5f);
 	}
 
 	@Override
 	public void br$outlineRectRoundVarying(int x, int y, int width, int height, int color, float roundingTL, float roundingBL, float roundingBR, float roundingTR, float outlineWidth) {
-		axolotlclient_rendering$outlineRoundedRectVarying(x, y, x + width, y + height, color, roundingTL, roundingBL, roundingBR, roundingTR, outlineWidth);
+		DrawUtil.outlineRoundedRectVarying(x, y, x + width, y + height, color, roundingTL, roundingBL, roundingBR, roundingTR, outlineWidth);
+	}
+
+	public void roundedBlit(Identifier texture, int x0, int y0, int x1, int y1, float u0, float u1, float v0, float v1, int color, float rounding) {
+		DrawUtil.blitTexture(texture, x0, y0, x1, y1, u0, u1, v0, v1, color);
 	}
 
 	@Override
@@ -196,26 +198,26 @@ public class AxoRenderContextImpl extends io.github.axolotlclient.rendering.Draw
 
 	@Unique
 	private void drawWordWrap(TextRenderer renderer, Text text, int x, int y, int width, boolean shadow, int color) {
-		for (var orderedText : splitter.splitLines(text, width, new Style())) {
-			br$drawString(orderedText, x, y, color, shadow);
+		for (String line : renderer.split(text.getFormattedString(), width)) {
+			br$drawString(line, x, y, color, shadow);
 			y += renderer.fontHeight;
 		}
 	}
 
 	@Unique
 	private void drawCenteredWordWrap(TextRenderer renderer, Text text, int x, int y, int width, boolean shadow, int color) {
-		for (var orderedText : splitter.splitLines(text, width, new Style())) {
-			br$drawCenteredString(orderedText, x - br$getFont().br$getWidth(orderedText) / 2, y, color, shadow);
+		for (String line : renderer.split(text.getFormattedString(), width)) {
+			br$drawCenteredString(line, x - renderer.getWidth(line) / 2, y, color, shadow);
 			y += renderer.fontHeight;
 		}
 	}
 
 	@Unique
 	private void drawCenteredCenteredWordWrap(TextRenderer renderer, Text text, int x, int y, int width, boolean shadow, int color) {
-		var lines = splitter.splitLines(text, width, new Style());
+		var lines = renderer.split(text.getFormattedString(), width);
 		y -= (lines.size() * renderer.fontHeight) / 2;
-		for (var orderedText : lines) {
-			br$drawCenteredString(orderedText, x - br$getFont().br$getWidth(orderedText) / 2, y, color, shadow);
+		for (String line : lines) {
+			br$drawCenteredString(line, x - renderer.getWidth(line) / 2, y, color, shadow);
 			y += renderer.fontHeight;
 		}
 	}

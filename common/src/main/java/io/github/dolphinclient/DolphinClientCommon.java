@@ -177,12 +177,10 @@ public abstract class DolphinClientCommon {
 
 		ConfigUI.getInstance().runWhenLoaded(() -> {
 			var ui = ConfigUI.getInstance();
-			for (String style : List.of("vanilla", "rounded")) {
-				String widgets = "io.github.dolphinclient.util.options." + style + ".";
-				ui.addWidget(style, "forceableboolean", widgets + "ForceableBooleanWidget");
-				ui.addWidget(style, "generic", widgets + "GenericWidget");
-				ui.addWidget(style, "graphics", widgets + "AxoGraphicsWidget");
-			}
+			String widgets = "io.github.dolphinclient.util.options.vanilla.";
+			ui.addWidget("vanilla", "forceableboolean", widgets + "ForceableBooleanWidget");
+			ui.addWidget("vanilla", "generic", widgets + "GenericWidget");
+			ui.addWidget("vanilla", "graphics", widgets + "AxoGraphicsWidget");
 			ui.addStyle(new StyleImpl("vanilla-quicktoggles", new HashMap<>(), null, "vanilla"));
 			ui.addWidget("vanilla-quicktoggles", "category",
 				"io.github.dolphinclient.util.options.vanilla.QuickToggleCategoryWidget");

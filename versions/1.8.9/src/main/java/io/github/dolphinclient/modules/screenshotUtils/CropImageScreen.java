@@ -35,13 +35,12 @@ import io.github.axolotlclient.AxolotlClientConfig.api.util.Colors;
 import io.github.axolotlclient.AxolotlClientConfig.impl.ui.ClickableWidget;
 import io.github.axolotlclient.AxolotlClientConfig.impl.ui.TextFieldWidget;
 import io.github.axolotlclient.AxolotlClientConfig.impl.util.CommonTexts;
-import io.github.axolotlclient.AxolotlClientConfig.impl.ui.rounded.util.StyleColors;
 import io.github.axolotlclient.AxolotlClientConfig.impl.ui.vanilla.widgets.VanillaButtonWidget;
 import io.github.dolphinclient.bridge.impl.AxoRenderContextImpl;
 import io.github.dolphinclient.mixin.AxoConfigTextFieldWidgetAccessor;
-import io.github.axolotlclient.rendering.DrawUtil;
 import io.github.dolphinclient.util.CursorType;
 import io.github.dolphinclient.util.CursorTypes;
+import io.github.dolphinclient.util.DrawUtil;
 import io.github.dolphinclient.util.MathUtil;
 import io.github.dolphinclient.util.Util;
 import net.fabricmc.loader.api.FabricLoader;
@@ -282,7 +281,7 @@ public class CropImageScreen extends io.github.axolotlclient.AxolotlClientConfig
 				Math.round(scaledDragX - imgX * scale), Math.round(scaledDragY - imgY * scale), scaledDragX1 - scaledDragX, scaledDragY1 - scaledDragY);
 			guiGraphics.br$popMatrix();
 
-			int hoveredHandleColor = StyleColors.highlight().toInt();
+			int hoveredHandleColor = Colors.ROSE.toInt();
 			DragHandle hoveredHandle = null;
 			if (isMouseOver(mouseX, mouseY)) {
 				if (isControlDown()) {
@@ -301,9 +300,8 @@ public class CropImageScreen extends io.github.axolotlclient.AxolotlClientConfig
 			} else {
 				CursorType.DEFAULT.select();
 			}
-			var graphics = DrawUtil.get();
 			var handleSize = Math.min(Math.min(scaledDragX1 - scaledDragX, scaledDragY1 - scaledDragY) / 3, DRAG_HANDLE_RADIUS);
-			int handleColor = StyleColors.highlight2().toInt();
+			int handleColor = Colors.PINK.toInt();
 			var xHandleW = Math.max(scaledDragX1 - scaledDragX - handleSize * 2 - 10, 0);
 			float outlineWidth = .5f;
 			var handleRadius = handleSize * 3 / 4f;
@@ -327,13 +325,13 @@ public class CropImageScreen extends io.github.axolotlclient.AxolotlClientConfig
 			guiGraphics.br$outlineRect(scaledDragX, scaledDragY,
 				scaledDragX1 - scaledDragX, scaledDragY1 - scaledDragY,
 				hoveredHandle == DragHandle.CENTER_CENTER ? hoveredHandleColor : Colors.WHITE.toInt());
-			graphics.axolotlclient_rendering$outlineCircle(scaledDragX, scaledDragY,
+			DrawUtil.outlineCircle(scaledDragX, scaledDragY,
 				hoveredHandle == DragHandle.TOP_LEFT ? hoveredHandleColor : handleColor, handleSize, outlineWidth);
-			graphics.axolotlclient_rendering$outlineCircle(scaledDragX1, scaledDragY,
+			DrawUtil.outlineCircle(scaledDragX1, scaledDragY,
 				hoveredHandle == DragHandle.TOP_RIGHT ? hoveredHandleColor : handleColor, handleSize, outlineWidth);
-			graphics.axolotlclient_rendering$outlineCircle(scaledDragX1, scaledDragY1,
+			DrawUtil.outlineCircle(scaledDragX1, scaledDragY1,
 				hoveredHandle == DragHandle.BOTTOM_RIGHT ? hoveredHandleColor : handleColor, handleSize, outlineWidth);
-			graphics.axolotlclient_rendering$outlineCircle(scaledDragX, scaledDragY1,
+			DrawUtil.outlineCircle(scaledDragX, scaledDragY1,
 				hoveredHandle == DragHandle.BOTTOM_LEFT ? hoveredHandleColor : handleColor, handleSize, outlineWidth);
 			guiGraphics.br$popScissor();
 			guiGraphics.br$popMatrix();

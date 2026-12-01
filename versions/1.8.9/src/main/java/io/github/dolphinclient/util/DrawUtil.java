@@ -137,6 +137,12 @@ public class DrawUtil extends GuiElement {
 				interpolateColor(point[0], point[1], minX, minY, maxX, maxY,
 					colorTopLeft, colorBottomLeft, colorBottomRight, colorTopRight));
 		}
+		// A triangle fan does not close automatically; repeat the first boundary point so the
+		// seam along the last edge is filled too.
+		float[] first = points.get(0);
+		addColorVertex(buffer, first[0], first[1],
+			interpolateColor(first[0], first[1], minX, minY, maxX, maxY,
+				colorTopLeft, colorBottomLeft, colorBottomRight, colorTopRight));
 		tesselator.end();
 		endColorDraw();
 	}
@@ -246,6 +252,7 @@ public class DrawUtil extends GuiElement {
 				y1 + (float) Math.sin(a) * radius
 			});
 		}
+		java.util.Collections.reverse(points);
 
 		beginColorDraw();
 		int c00 = scaleARGB(colorX0Y0);
@@ -264,6 +271,10 @@ public class DrawUtil extends GuiElement {
 			addColorVertex(buffer, point[0], point[1],
 				interpolateColor(point[0], point[1], x0f, y0f, x1f, y1f, c00, c01, c11, c10));
 		}
+		// Close the fan across the seam at the start cap.
+		float[] first = points.get(0);
+		addColorVertex(buffer, first[0], first[1],
+			interpolateColor(first[0], first[1], x0f, y0f, x1f, y1f, c00, c01, c11, c10));
 		tesselator.end();
 		endColorDraw();
 	}
@@ -301,6 +312,9 @@ public class DrawUtil extends GuiElement {
 			0.0, Math.PI * 0.5);
 		addArc(points, x0 + roundingBottomLeft, y1 - roundingBottomLeft, roundingBottomLeft,
 			Math.PI * 0.5, Math.PI);
+		// Vanilla GUI quads wind counter-clockwise on screen; match that so culling
+		// does not discard the geometry.
+		java.util.Collections.reverse(points);
 		return points;
 	}
 

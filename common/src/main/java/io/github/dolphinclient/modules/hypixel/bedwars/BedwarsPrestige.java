@@ -25,15 +25,15 @@ package io.github.dolphinclient.modules.hypixel.bedwars;
 import java.util.List;
 import java.util.stream.IntStream;
 
-import io.github.dolphinclient.bridge.util.AxoText;
+import io.github.dolphinclient.bridge.util.ClientText;
 
-import static io.github.dolphinclient.bridge.util.AxoText.Color.*;
-import static io.github.dolphinclient.bridge.util.AxoText.literal;
+import static io.github.dolphinclient.bridge.util.ClientText.Color.*;
+import static io.github.dolphinclient.bridge.util.ClientText.literal;
 
 public final class BedwarsPrestige {
-	private static final List<AxoText.Color> RAINBOW = List.of(RED, GOLD, YELLOW, GREEN, AQUA, LIGHT_PURPLE, DARK_PURPLE);
+	private static final List<ClientText.Color> RAINBOW = List.of(RED, GOLD, YELLOW, GREEN, AQUA, LIGHT_PURPLE, DARK_PURPLE);
 
-	public static AxoText format(int level) {
+	public static ClientText format(int level) {
 		String levelString = level + "☆";
 		return switch (level / 100) {
 			case 0 -> literal(levelString).br$color(GRAY);
@@ -48,7 +48,7 @@ public final class BedwarsPrestige {
 			case 9 -> literal(levelString).br$color(DARK_PURPLE);
 			default -> IntStream.range(0, levelString.length())
 				.mapToObj(x -> literal(levelString.substring(x, x + 1)).br$color(RAINBOW.get(x % RAINBOW.size())))
-				.reduce(literal(""), AxoText.Mutable::br$append);
+				.reduce(literal(""), ClientText.Mutable::br$append);
 		};
 	}
 }

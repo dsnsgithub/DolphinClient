@@ -22,57 +22,29 @@
 
 package io.github.dolphinclient.modules.hud.gui.hud.simple;
 
-import java.util.Collection;
 import java.util.List;
 
-import io.github.axolotlclient.AxolotlClientConfig.api.AxolotlClientConfig;
-import io.github.axolotlclient.AxolotlClientConfig.api.manager.ConfigManager;
-import io.github.axolotlclient.AxolotlClientConfig.api.options.Option;
-import io.github.axolotlclient.AxolotlClientConfig.api.options.OptionCategory;
-import io.github.axolotlclient.AxolotlClientConfig.impl.options.StringOption;
-import io.github.dolphinclient.bridge.util.AxoIdentifier;
+import io.github.dolphinclient.config.options.Option;
+import io.github.dolphinclient.config.options.StringOption;
+import io.github.dolphinclient.bridge.util.ClientIdentifier;
 import io.github.dolphinclient.modules.hud.HudManagerCommon;
 import io.github.dolphinclient.modules.hud.gui.entry.SimpleTextHudEntry;
 import io.github.dolphinclient.util.options.GenericOption;
 
 public class CustomHudEntry extends SimpleTextHudEntry {
 
-	private final AxoIdentifier id;
+	private final ClientIdentifier id;
 	public final StringOption value = new StringOption("custom_hud.value", "Text");
 	private final GenericOption removeEntry;
 
-	public CustomHudEntry(AxoIdentifier id) {
+	public CustomHudEntry(ClientIdentifier id) {
 		this.id = id;
 		removeEntry = new GenericOption("custom_hud.remove", "custom_hud.remove.label", () -> {
 			HudManagerCommon.getInstance().removeEntry(this.id);
 			HudManagerCommon.getInstance().saveCustomEntries();
 			HudManagerCommon.getInstance().closeScreen();
 		});
-		AxolotlClientConfig.getInstance().register(new ConfigManager() {
-			@Override
-			public void save() {
-				HudManagerCommon.getInstance().saveCustomEntries();
-			}
 
-			@Override
-			public void load() {
-
-			}
-
-			@Override
-			public OptionCategory getRoot() {
-				return getAllOptions();
-			}
-
-			@Override
-			public Collection<String> getSuppressedNames() {
-				return List.of("x", "y");
-			}
-
-			@Override
-			public void suppressName(String name) {
-			}
-		});
 	}
 
 	@Override
@@ -86,7 +58,7 @@ public class CustomHudEntry extends SimpleTextHudEntry {
 	}
 
 	@Override
-	public AxoIdentifier getId() {
+	public ClientIdentifier getId() {
 		return id;
 	}
 

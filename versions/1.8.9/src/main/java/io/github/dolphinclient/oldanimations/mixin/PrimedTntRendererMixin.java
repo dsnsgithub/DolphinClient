@@ -31,16 +31,16 @@ public abstract class PrimedTntRendererMixin {
 	private boolean dolphinclient$revertTntPolygonOffset() {
 		/* MC-1532 */
 		/* bringing back the primed tnt z fighting lmao */
-		return !OldAnimationsConfig.isEnabled() || !OldAnimationsConfig.instance.tntZFighting.get();
+		return !OldAnimationsConfig.instance.tntZFighting.get();
 	}
 
 	@WrapWithCondition(method = "render(Lnet/minecraft/entity/PrimedTntEntity;DDDFF)V", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/render/platform/GlStateManager;enablePolygonOffset()V"))
 	private boolean dolphinclient$revertTntPolygonOffset2() {
-		return !OldAnimationsConfig.isEnabled() || !OldAnimationsConfig.instance.tntZFighting.get();
+		return !OldAnimationsConfig.instance.tntZFighting.get();
 	}
 
 	@WrapWithCondition(method = "render(Lnet/minecraft/entity/PrimedTntEntity;DDDFF)V", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/render/platform/GlStateManager;polygonOffset(FF)V"))
 	private boolean dolphinclient$revertTntPolygonOffset3(float factor, float units) {
-		return !OldAnimationsConfig.isEnabled() || !OldAnimationsConfig.instance.tntZFighting.get();
+		return !OldAnimationsConfig.instance.tntZFighting.get();
 	}
 }

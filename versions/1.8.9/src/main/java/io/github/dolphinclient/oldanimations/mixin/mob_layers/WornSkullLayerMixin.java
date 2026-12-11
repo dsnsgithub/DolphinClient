@@ -34,7 +34,7 @@ public class WornSkullLayerMixin {
 	//TODO: Figure out how to color the skull layer with the 1.7 logic??
 	@WrapOperation(method = "render", at = @At(value = "INVOKE", target = "Lnet/minecraft/entity/living/LivingEntity;isSneaking()Z"))
 	private boolean dolphinclient$disableSneakTranslation(LivingEntity instance, Operation<Boolean> original) {
-		if (OldAnimationsConfig.isEnabled() && OldAnimationsConfig.instance.thirdPersonSneaking.get()) {
+		if (OldAnimationsConfig.instance.thirdPersonSneaking.get()) {
 			/* we need to remove the sneaking offset since we will be using our own */
 			return false;
 		}
@@ -43,7 +43,7 @@ public class WornSkullLayerMixin {
 
 	@Inject(method = "colorsWhenDamaged", at = @At("HEAD"), cancellable = true)
 	private void dolphinclient$removeDamageColor(CallbackInfoReturnable<Boolean> callback) {
-		if (OldAnimationsConfig.isEnabled() && OldAnimationsConfig.instance.noSkullLayerDamageTint.get()) {
+		if (OldAnimationsConfig.instance.noSkullLayerDamageTint.get()) {
 			/* disables coloring the second layer just like 1.7 */
 			callback.setReturnValue(false);
 		}

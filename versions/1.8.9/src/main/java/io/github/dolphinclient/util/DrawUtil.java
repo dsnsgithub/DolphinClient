@@ -23,11 +23,13 @@
 
 package io.github.dolphinclient.util;
 
+import java.util.ArrayDeque;
 import java.util.ArrayList;
+import java.util.Deque;
 import java.util.List;
 
 import io.github.dolphinclient.DolphinClient;
-import io.github.axolotlclient.AxolotlClientConfig.api.util.Color;
+import io.github.dolphinclient.config.value.Color;
 import io.github.dolphinclient.modules.hud.util.Rectangle;
 import net.minecraft.block.Block;
 import net.minecraft.block.material.Material;
@@ -423,12 +425,32 @@ public class DrawUtil extends GuiElement {
 		}
 	}
 
+	private record Scissor(int left, int top, int right, int bottom) {}
+	private static final Deque<Scissor> scissors = new ArrayDeque<>();
+
 	public static void enableScissor(int x1, int y1, int x2, int y2) {
-		io.github.axolotlclient.AxolotlClientConfig.impl.util.DrawUtil.pushScissor(x1, y1, x2 - x1, y2 - y1);
+		var parent = scissors.peek();
+		var region = parent == null ? new Scissor(x1, y1, x2, y2)
+			: new Scissor(Math.max(x1, parent.left), Math.max(y1, parent.top),
+				Math.min(x2, parent.right), Math.min(y2, parent.bottom));
+		scissors.push(region);
+		GL11.glEnable(GL11.GL_SCISSOR_TEST);
+		applyScissor(region);
+	}
+
+	private static void applyScissor(Scissor region) {
+		int scale = Util.getWindow().getScale();
+		GL11.glScissor(region.left * scale, Minecraft.getInstance().height - region.bottom * scale,
+			Math.max(0, region.right - region.left) * scale, Math.max(0, region.bottom - region.top) * scale);
 	}
 
 	public static void disableScissor() {
-		io.github.axolotlclient.AxolotlClientConfig.impl.util.DrawUtil.popScissor();
+		scissors.pop();
+		if (scissors.isEmpty()) {
+			GL11.glDisable(GL11.GL_SCISSOR_TEST);
+		} else {
+			applyScissor(scissors.peek());
+		}
 	}
 
 	public sealed interface GuiSpriteScaling {

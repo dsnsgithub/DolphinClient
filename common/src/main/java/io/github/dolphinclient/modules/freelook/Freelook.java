@@ -27,22 +27,22 @@ import java.util.ArrayDeque;
 import java.util.Deque;
 
 import io.github.dolphinclient.DolphinClientCommon;
-import io.github.axolotlclient.AxolotlClientConfig.api.options.OptionCategory;
-import io.github.axolotlclient.AxolotlClientConfig.impl.options.BooleanOption;
-import io.github.axolotlclient.AxolotlClientConfig.impl.options.EnumOption;
-import io.github.axolotlclient.AxolotlClientConfig.impl.options.StringArrayOption;
-import io.github.dolphinclient.bridge.AxoPerspective;
-import io.github.dolphinclient.bridge.entity.AxoEntity;
-import io.github.dolphinclient.bridge.key.AxoKeybinding;
-import io.github.dolphinclient.bridge.key.AxoKeys;
+import io.github.dolphinclient.config.options.OptionCategory;
+import io.github.dolphinclient.config.options.BooleanOption;
+import io.github.dolphinclient.config.options.EnumOption;
+import io.github.dolphinclient.config.options.StringArrayOption;
+import io.github.dolphinclient.bridge.ClientPerspective;
+import io.github.dolphinclient.bridge.entity.ClientEntity;
+import io.github.dolphinclient.bridge.key.ClientKeybinding;
+import io.github.dolphinclient.bridge.key.ClientKeys;
 import io.github.dolphinclient.modules.AbstractCommonModule;
 import io.github.dolphinclient.util.FeatureDisablerCommon;
 import io.github.dolphinclient.util.options.ForceableBooleanOption;
 
 public class Freelook extends AbstractCommonModule {
 	private static final Freelook INSTANCE = new Freelook();
-	private static final AxoKeybinding KEY = AxoKeybinding.create(AxoKeys.KEY_V, "key.freelook");
-	private static final AxoKeybinding KEY_ALT = AxoKeybinding.create(null, "key.freelook.alt");
+	private static final ClientKeybinding KEY = ClientKeybinding.create(ClientKeys.KEY_V, "key.freelook");
+	private static final ClientKeybinding KEY_ALT = ClientKeybinding.create(null, "key.freelook.alt");
 	public final ForceableBooleanOption enabled = new ForceableBooleanOption("enabled", false);
 	private final OptionCategory category = OptionCategory.create("freelook");
 	private final StringArrayOption mode =
@@ -50,15 +50,15 @@ public class Freelook extends AbstractCommonModule {
 			value -> FeatureDisablerCommon.getInstance().update()
 		);
 	private final BooleanOption invert = new BooleanOption("invert", false);
-	private final EnumOption<AxoPerspective> perspective =
-		new EnumOption<>("perspective", AxoPerspective.class, AxoPerspective.THIRD_PERSON_BACK);
+	private final EnumOption<ClientPerspective> perspective =
+		new EnumOption<>("perspective", ClientPerspective.class, ClientPerspective.THIRD_PERSON_BACK);
 	private final BooleanOption toggle = new BooleanOption("toggle", "freelook.toggle.tooltip", false);
-	private final EnumOption<AxoPerspective> perspectiveAlt = new EnumOption<>("perspective.alt", AxoPerspective.class,
-		AxoPerspective.THIRD_PERSON_FRONT);
+	private final EnumOption<ClientPerspective> perspectiveAlt = new EnumOption<>("perspective.alt", ClientPerspective.class,
+		ClientPerspective.THIRD_PERSON_FRONT);
 	private final BooleanOption toggleAlt = new BooleanOption("toggle.alt", false);
 	private final WrappedValue active = new WrappedValue(), activeAlt = new WrappedValue();
 	private float yaw, pitch;
-	private final Deque<AxoPerspective> previousPerspectives = new ArrayDeque<>();
+	private final Deque<ClientPerspective> previousPerspectives = new ArrayDeque<>();
 
 	public static Freelook getInstance() {
 		return INSTANCE;
@@ -78,7 +78,7 @@ public class Freelook extends AbstractCommonModule {
 		tickSet(toggleAlt, KEY_ALT, perspectiveAlt, activeAlt);
 	}
 
-	private void tickSet(BooleanOption toggle, AxoKeybinding key, EnumOption<AxoPerspective> perspective, WrappedValue active) {
+	private void tickSet(BooleanOption toggle, ClientKeybinding key, EnumOption<ClientPerspective> perspective, WrappedValue active) {
 		if (toggle.get()) {
 			if (key.br$consumeClick()) {
 				if (active.val) {
@@ -101,15 +101,15 @@ public class Freelook extends AbstractCommonModule {
 	private void stop(WrappedValue active) {
 		active.val = false;
 		client.br$notifyLevelRenderer();
-		setAxoPerspective(previousPerspectives.pop());
+		setPerspective(previousPerspectives.pop());
 	}
 
-	private void start(AxoPerspective perspective, WrappedValue active) {
+	private void start(ClientPerspective perspective, WrappedValue active) {
 		previousPerspectives.push(client.br$getGameOptions().br$getCameraType());
 		active.val = true;
-		setAxoPerspective(perspective);
+		setPerspective(perspective);
 
-		AxoEntity camera = client.br$getCameraEntity();
+		ClientEntity camera = client.br$getCameraEntity();
 
 		if (camera == null) camera = client.br$getPlayer();
 		if (camera == null) return;
@@ -118,7 +118,7 @@ public class Freelook extends AbstractCommonModule {
 		pitch = camera.br$getPitch();
 	}
 
-	private void setAxoPerspective(AxoPerspective perspective) {
+	private void setPerspective(ClientPerspective perspective) {
 		client.br$getGameOptions().br$setCameraType(perspective);
 	}
 

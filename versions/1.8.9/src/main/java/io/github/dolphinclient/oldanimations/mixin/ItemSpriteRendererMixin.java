@@ -56,13 +56,13 @@ public abstract class ItemSpriteRendererMixin {
 
 	@Inject(method = "render", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/render/entity/ItemRenderer;renderItemInHand(Lnet/minecraft/item/ItemStack;Lnet/minecraft/client/render/model/block/ModelTransformations$Type;)V"))
 	private void dolphinclient$applyProjectilePosition(Entity entity, double dx, double dy, double dz, float yaw, float tickDelta, CallbackInfo ci) {
-		if (OldAnimationsConfig.isEnabled() && OldAnimationsConfig.instance.potionEntityOffset.get()) {
+		if (OldAnimationsConfig.instance.potionEntityOffset.get()) {
 			/* this translation matches item rendering to 1.7 */
 			/* taken from ItemEntityRenderer */
 			GlStateManager.translatef(0.0F, 0.25F, 0.0F);
 		}
 
-		if (OldAnimationsConfig.isEnabled() && OldAnimationsConfig.instance.projectileSprite.get()) {
+		if (OldAnimationsConfig.instance.projectileSprite.get()) {
 			/* half of a pixel, matches 1.7's sprite rendering */
 			GlStateManager.translatef(0.0F, 0.0F, 0.03125F);
 		}
@@ -72,6 +72,6 @@ public abstract class ItemSpriteRendererMixin {
 	private boolean dolphinclient$shouldMirrorProjectiles() {
 		/* because our sprite rendering literally render one face, the other side is non-existant */
 		/* we need it to always be mirrored if that's enabled :p */
-		return OldAnimationsConfig.isEnabled() && (OldAnimationsConfig.instance.mirroredProjectiles.get() || OldAnimationsConfig.instance.projectileSprite.get());
+		return (OldAnimationsConfig.instance.mirroredProjectiles.get() || OldAnimationsConfig.instance.projectileSprite.get());
 	}
 }

@@ -26,14 +26,14 @@ package io.github.dolphinclient;
 import java.time.format.DateTimeFormatter;
 import java.util.Locale;
 
-import io.github.axolotlclient.AxolotlClientConfig.api.options.Option;
-import io.github.axolotlclient.AxolotlClientConfig.api.options.OptionCategory;
-import io.github.axolotlclient.AxolotlClientConfig.api.util.Color;
-import io.github.axolotlclient.AxolotlClientConfig.api.util.Colors;
-import io.github.axolotlclient.AxolotlClientConfig.impl.options.*;
+import io.github.dolphinclient.config.options.Option;
+import io.github.dolphinclient.config.options.OptionCategory;
+import io.github.dolphinclient.config.value.Color;
+import io.github.dolphinclient.config.value.Colors;
+import io.github.dolphinclient.config.options.*;
 import io.github.dolphinclient.bridge.events.Events;
-import io.github.dolphinclient.bridge.key.AxoKeybinding;
-import io.github.dolphinclient.bridge.key.AxoKeys;
+import io.github.dolphinclient.bridge.key.ClientKeybinding;
+import io.github.dolphinclient.bridge.key.ClientKeys;
 import io.github.dolphinclient.util.options.ForceableBooleanOption;
 import io.github.dolphinclient.util.options.GenericOption;
 import net.fabricmc.loader.api.FabricLoader;
@@ -165,11 +165,11 @@ public abstract class DolphinClientConfigCommon {
 
 		hidden.add(creditsBGM, someNiceBackground, modifyClientBrand, noAltIcons);
 
-		AxoKeybinding.create(AxoKeys.KEY_UNKNOWN, "toggle_hide_chat").br$registerOnConsumeClick(() -> {
+		ClientKeybinding.create(ClientKeys.KEY_UNKNOWN, "toggle_hide_chat").br$registerOnConsumeClick(() -> {
 			hideChat.toggle();
 			DolphinClientCommon.getInstance().saveConfig();
 		});
-		AxoKeybinding.create(AxoKeys.KEY_UNKNOWN, "toggle_fullbright").br$registerOnConsumeClick(() -> {
+		ClientKeybinding.create(ClientKeys.KEY_UNKNOWN, "toggle_fullbright").br$registerOnConsumeClick(() -> {
 			fullBright.toggle();
 			DolphinClientCommon.getInstance().saveConfig();
 		});

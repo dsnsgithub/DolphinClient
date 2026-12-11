@@ -58,7 +58,7 @@ public abstract class ClientPlayNetworkHandlerMixin {
 
 	@ModifyExpressionValue(method = "handleAddExperienceOrb", at = @At(value = "CONSTANT", args = "doubleValue=32"))
 	private double dolphinclient$oldOrbRendering(double original) {
-		return original / (OldAnimationsConfig.isEnabled() && OldAnimationsConfig.instance.xpOrbPosition.get() ?
+		return original / (OldAnimationsConfig.instance.xpOrbPosition.get() ?
 			/* MC-4167 and MC-12013 yall suck */
 			32.0D : 1.0D /* renders the xp orbs similar to 1.7 by oddly offsetting them */
 		);
@@ -67,12 +67,12 @@ public abstract class ClientPlayNetworkHandlerMixin {
 	@ModifyExpressionValue(method = "handleEntityPickup", at = @At(value = "CONSTANT", args = "floatValue=0.5"))
 	private float dolphinclient$oldItemPickup(float original) {
 		/* taken from 1.7 */
-		return OldAnimationsConfig.isEnabled() && OldAnimationsConfig.instance.oldItemPickup.get() ? -0.5F : original;
+		return OldAnimationsConfig.instance.oldItemPickup.get() ? -0.5F : original;
 	}
 
 	@Inject(method = "handleTitles", at = @At("HEAD"), cancellable = true)
 	private void dolphinclient$disableTitlesPacket(TitlesS2CPacket packet, CallbackInfo ci) {
-		if (OldAnimationsConfig.isEnabled() && OldAnimationsConfig.instance.disableTitles.get()) {
+		if (OldAnimationsConfig.instance.disableTitles.get()) {
 			/* 1.7 doesn't have titles */
 			ci.cancel();
 		}
@@ -81,13 +81,13 @@ public abstract class ClientPlayNetworkHandlerMixin {
 	@WrapWithCondition(method = "handleLogin", at = @At(value = "FIELD", opcode = Opcodes.PUTFIELD, target = "Lnet/minecraft/client/options/GameOptions;difficulty:Lnet/minecraft/world/Difficulty;"))
 	private boolean dolphinclient$dontUsePacketDifficulty(GameOptions instance, Difficulty value) {
 		/* we're going to set the options difficulty elsewhere, so let's remove this as it's not needed */
-		return !OldAnimationsConfig.isEnabled() || !OldAnimationsConfig.instance.difficultyLogic.get();
+		return !OldAnimationsConfig.instance.difficultyLogic.get();
 	}
 
 	//TODO: this may conflict with particles summoned by a command
 	@Inject(method = "handleParticle", at = @At(value = "INVOKE", target = "Lnet/minecraft/network/PacketUtils;ensureOnSameThread(Lnet/minecraft/network/packet/Packet;Lnet/minecraft/network/handler/PacketHandler;Lnet/minecraft/util/BlockableEventLoop;)V", shift = At.Shift.AFTER), cancellable = true)
 	private void dolphinclient$disableServerSideFallParticles(ParticleS2CPacket particleS2CPacket, CallbackInfo ci) {
-		if (OldAnimationsConfig.isEnabled() && particleS2CPacket.getType() == ParticleType.BLOCK_DUST &&
+		if (particleS2CPacket.getType() == ParticleType.BLOCK_DUST &&
 			particleS2CPacket.getVelocityScale() == 0.15F /* let's hope servers also use this scale factor */) {
 			/* luckily, the packet gives us enough information to reconstruct the 1.7 logic */
 			int x = MathHelper.floor(particleS2CPacket.getX());
@@ -133,7 +133,7 @@ public abstract class ClientPlayNetworkHandlerMixin {
 	private boolean dolphinclient$disableServerSideSplashSound(ClientWorld instance, double x, double y, double z, String sound, float volume, float pitch, boolean ignoreDistance) {
 		/* MC-3884 */
 		/* without interfering with packets, we can just cancel the splash sound for item entities hehe */
-		if (OldAnimationsConfig.isEnabled() && OldAnimationsConfig.instance.disableItemEntitySplashSound.get() &&
+		if (OldAnimationsConfig.instance.disableItemEntitySplashSound.get() &&
 			sound.equals("game.neutral.swim.splash")) {
 			for (Entity entity : instance.entities) {
 				if (entity instanceof ItemEntity) {

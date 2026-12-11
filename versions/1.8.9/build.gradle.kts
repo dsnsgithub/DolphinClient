@@ -6,7 +6,7 @@ plugins {
 val minecraftVersion = "1.8.9"
 val featherBuild = "1"
 val lwjglVersion = "3.4.2"
-val legacyLwjgl3 = "1.4.3"
+val legacyLwjgl3Release = "CddhCwpB" // Legacy LWJGL3 1.4.3
 val osl = "0.20.3"
 base.archivesName = "DolphinClient"
 group = project.property("maven_group")!!
@@ -37,13 +37,34 @@ ploceus {
 	setIntermediaryGeneration(2)
 }
 
+val legacyLwjgl3 = "maven.modrinth:lpiIRiAZ:$legacyLwjgl3Release"
+val legacyLwjgl3Distribution by configurations.creating {
+	isTransitive = false
+}
+val unpackLegacyLwjgl3Api by tasks.registering(Sync::class) {
+	from({ zipTree(legacyLwjgl3Distribution.singleFile) }) {
+		include("META-INF/jars/api-1.4.3.jar")
+	}
+	into(layout.buildDirectory.dir("dev-lwjgl"))
+}
+
+val os = System.getProperty("os.name").lowercase()
+val arch = System.getProperty("os.arch")
+val lwjglNativePlatform = when {
+	os.startsWith("windows") -> "windows"
+	os.startsWith("mac") -> "macos"
+	os.startsWith("linux") -> "linux"
+	else -> null
+}
+val lwjglNativeClassifier = lwjglNativePlatform?.let {
+	"natives-$it" + if (arch == "aarch64" || arch == "arm64") "-arm64" else ""
+}
+
 dependencies {
 	minecraft("com.mojang:minecraft:$minecraftVersion")
 	mappings(ploceus.featherMappings(featherBuild))
 
 	modImplementation("net.fabricmc:fabric-loader:${project.property("fabric_loader")}")
-
-	include(modImplementation("io.github.axolotlclient:AxolotlClient-config:${project.property("config")}+$minecraftVersion")!!)
 
 	ploceus.dependOsl(osl)
 
@@ -51,21 +72,19 @@ dependencies {
 
 	api(include(project(path = ":common", configuration = "shadow"))!!)
 
-	compileOnly("org.lwjgl:lwjgl-sdl:$lwjglVersion")
+	modImplementation(legacyLwjgl3)
+	legacyLwjgl3Distribution(legacyLwjgl3)
+	// Loom strips nested libraries from remapped mods on the development classpath.
+	val legacyTextInputApi = files(unpackLegacyLwjgl3Api.map { it.destinationDir.resolve("META-INF/jars/api-1.4.3.jar") })
+	compileOnly(legacyTextInputApi)
+	runtimeOnly(legacyTextInputApi)
+	runtimeOnly("org.kamranzafar:jtar:2.3")
+	runtimeOnly("org.tukaani:xz:1.10")
+	for (module in listOf("lwjgl", "lwjgl-glfw", "lwjgl-openal", "lwjgl-opengl", "lwjgl-sdl")) {
+		implementation("org.lwjgl:$module:$lwjglVersion")
+		lwjglNativeClassifier?.let { runtimeOnly("org.lwjgl:$module:$lwjglVersion:$it") }
+	}
 
-	modImplementation("io.github.moehreag:legacy-lwjgl3:$legacyLwjgl3")
-	// SDL text input is started through this API. The classes ship inside legacy-lwjgl3 at runtime.
-	compileOnly("io.github.moehreag.legacy-lwjgl3:api:$legacyLwjgl3")
-
-	include(implementation("org.lwjgl:lwjgl-tinyfd:$lwjglVersion")!!)
-	include(runtimeOnly("org.lwjgl:lwjgl-tinyfd:$lwjglVersion:natives-linux")!!)
-	include(runtimeOnly("org.lwjgl:lwjgl-tinyfd:$lwjglVersion:natives-windows")!!)
-	include(runtimeOnly("org.lwjgl:lwjgl-tinyfd:$lwjglVersion:natives-macos")!!)
-	include(runtimeOnly("org.lwjgl:lwjgl-tinyfd:$lwjglVersion:natives-windows-arm64")!!)
-	include(runtimeOnly("org.lwjgl:lwjgl-tinyfd:$lwjglVersion:natives-macos-arm64")!!)
-
-	api("net.hypixel:mod-api:1.0.2")
-	include(modImplementation("io.github.moehreag.hypixel:mod-api-fabric:1.0.2+build.1+mc1.8.9")!!)
 	include(implementation("com.mojang:brigadier:1.0.18")!!)
 }
 
@@ -115,16 +134,13 @@ publishing {
 		}
 	}
 
-	repositories {
-		maven {
-			name = "owlMaven"
-			val repository = if (project.version.toString().contains("beta") || project.version.toString()
-					.contains("alpha")
-			) "snapshots" else "releases"
-			url = uri("https://maven.axolotlclient.com/$repository")
-			credentials(PasswordCredentials::class)
-			authentication {
-				create<BasicAuthentication>("basic")
+	providers.gradleProperty("dolphinPublishUrl").orNull?.let { endpoint ->
+		repositories {
+			maven {
+				name = "dolphinMaven"
+				url = uri(endpoint)
+				credentials(PasswordCredentials::class)
+				authentication { create<BasicAuthentication>("basic") }
 			}
 		}
 	}
@@ -136,7 +152,6 @@ publishMods {
 	changelog.set(rootProject.layout.buildDirectory.file("changelog").map { it.asFile.readText() })
 	type.set(STABLE)
 	modLoaders.add("ornithe")
-
 
 	modrinth {
 		accessToken.set(providers.environmentVariable("MODRINTH_TOKEN"))

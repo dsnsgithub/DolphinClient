@@ -22,13 +22,13 @@
 
 package io.github.dolphinclient.bridge.mixin.util;
 
-import io.github.dolphinclient.bridge.util.AxoIdentifier;
+import io.github.dolphinclient.bridge.util.ClientIdentifier;
 import net.minecraft.resource.Identifier;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 
 @Mixin(Identifier.class)
-public abstract class IdentifierMixin implements AxoIdentifier {
+public abstract class IdentifierMixin implements ClientIdentifier {
 	@Shadow
 	public abstract String getPath();
 

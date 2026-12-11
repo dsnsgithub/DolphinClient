@@ -24,12 +24,12 @@ package io.github.dolphinclient.modules.hud.gui.entry;
 
 import java.util.List;
 
-import io.github.axolotlclient.AxolotlClientConfig.api.options.Option;
-import io.github.axolotlclient.AxolotlClientConfig.api.util.Color;
-import io.github.axolotlclient.AxolotlClientConfig.impl.options.BooleanOption;
-import io.github.axolotlclient.AxolotlClientConfig.impl.options.ColorOption;
-import io.github.axolotlclient.AxolotlClientConfig.impl.options.IntegerOption;
-import io.github.dolphinclient.bridge.render.AxoRenderContext;
+import io.github.dolphinclient.config.options.Option;
+import io.github.dolphinclient.config.value.Color;
+import io.github.dolphinclient.config.options.BooleanOption;
+import io.github.dolphinclient.config.options.ColorOption;
+import io.github.dolphinclient.config.options.IntegerOption;
+import io.github.dolphinclient.bridge.render.ClientRenderContext;
 import io.github.dolphinclient.modules.hud.util.DrawPosition;
 import io.github.dolphinclient.modules.hud.util.Rectangle;
 import io.github.dolphinclient.util.ClientColors;
@@ -104,7 +104,7 @@ public abstract class BoxHudEntry extends AbstractHudEntry {
 	}
 
 	@Override
-	public void render(AxoRenderContext ctx, float delta) {
+	public void render(ClientRenderContext ctx, float delta) {
 		ctx.br$pushMatrix();
 		scale(ctx);
 		if (backgroundAllowed) {
@@ -218,10 +218,10 @@ public abstract class BoxHudEntry extends AbstractHudEntry {
 		return getTrueHeight() + (int) (padding * getScale() * 2);
 	}
 
-	public abstract void renderComponent(AxoRenderContext ctx, float delta);
+	public abstract void renderComponent(ClientRenderContext ctx, float delta);
 
 	@Override
-	public void renderPlaceholder(AxoRenderContext ctx, float delta) {
+	public void renderPlaceholder(ClientRenderContext ctx, float delta) {
 		ctx.br$pushMatrix();
 		renderPlaceholderBackground(ctx);
 		scale(ctx);
@@ -231,5 +231,5 @@ public abstract class BoxHudEntry extends AbstractHudEntry {
 		hovered = false;
 	}
 
-	public abstract void renderPlaceholderComponent(AxoRenderContext ctx, float delta);
+	public abstract void renderPlaceholderComponent(ClientRenderContext ctx, float delta);
 }

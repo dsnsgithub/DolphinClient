@@ -45,7 +45,7 @@ public abstract class GameGuiMixin {
 
 	@ModifyVariable(method = "renderStatusBars", at = @At(value = "STORE", ordinal = 0), index = 4)
 	private boolean dolphinclient$useOldHealthLogic(boolean value) {
-		if (OldAnimationsConfig.isEnabled() && OldAnimationsConfig.instance.heartFlashing.get()) {
+		if (OldAnimationsConfig.instance.heartFlashing.get()) {
 			/* taken straight from 1.7 */
 			/* MC-2930 aimed to revert this... MC-73438 wants to bring this back.... there is no winning :/ */
 			/* this was originally a bug from 1.3.1 */
@@ -60,7 +60,7 @@ public abstract class GameGuiMixin {
 
 	@ModifyExpressionValue(method = "renderStatusBars", at = @At(value = "FIELD", opcode = Opcodes.GETFIELD, target = "Lnet/minecraft/client/gui/GameGui;displayHealth:I"))
 	private int dolphinclient$useLastHealthValue(int value) {
-		if (OldAnimationsConfig.isEnabled() && OldAnimationsConfig.instance.heartFlashing.get()) {
+		if (OldAnimationsConfig.instance.heartFlashing.get()) {
 			/* this was removed from 1.8... so i added it back :) */
 			return MathHelper.ceil(((ILivingEntity) minecraft.player).dolphinclient$getPrevHealth());
 		}
@@ -70,13 +70,13 @@ public abstract class GameGuiMixin {
 	@WrapOperation(method = "render", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/GameGui;hasCrosshair()Z"))
 	private boolean dolphinclient$enableCrosshair(GameGui instance, Operation<Boolean> original) {
 		boolean isCustomCrosshair = HudManager.getInstance().get(CrosshairHud.ID).isEnabled();
-		return (OldAnimationsConfig.isEnabled() && OldAnimationsConfig.instance.alwaysShowCrosshair.get() && !isCustomCrosshair) || original.call(instance);
+		return (OldAnimationsConfig.instance.alwaysShowCrosshair.get() && !isCustomCrosshair) || original.call(instance);
 	}
 
 	@ModifyExpressionValue(method = "render", at = @At(value = "FIELD", opcode = Opcodes.GETFIELD, target = "Lnet/minecraft/client/gui/GameGui;titleTime:I", ordinal = 0))
 	private int dolphinclient$skipTitleRendering(int original) {
 		/* 1.7 doesn't have titles */
-		if (OldAnimationsConfig.isEnabled() && OldAnimationsConfig.instance.disableTitles.get()) {
+		if (OldAnimationsConfig.instance.disableTitles.get()) {
 			return 0;
 		}
 		return original;

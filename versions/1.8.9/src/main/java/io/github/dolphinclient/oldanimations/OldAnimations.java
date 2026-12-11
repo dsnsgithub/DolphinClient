@@ -23,8 +23,7 @@ import io.github.dolphinclient.modules.AbstractModule;
 import io.github.dolphinclient.oldanimations.config.OldAnimationsConfig;
 
 /**
- * 1.7.10 animation/visual options, vendored from AxolotlClient OldAnimations
- * and shown in the Right Shift client menu.
+ * 1.7.10 animation and visual options shown in the client menu.
  */
 public class OldAnimations extends AbstractModule {
 

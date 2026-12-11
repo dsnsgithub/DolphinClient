@@ -32,7 +32,7 @@ import java.util.regex.Pattern;
 import com.llamalad7.mixinextras.sugar.Local;
 import com.llamalad7.mixinextras.sugar.ref.LocalRef;
 import io.github.dolphinclient.DolphinClientCommon;
-import io.github.axolotlclient.AxolotlClientConfig.api.util.Color;
+import io.github.dolphinclient.config.value.Color;
 import it.unimi.dsi.fastutil.objects.Object2ObjectOpenHashMap;
 import net.minecraft.client.render.TextRenderUtils;
 import net.minecraft.client.render.TextRenderer;

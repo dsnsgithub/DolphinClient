@@ -27,8 +27,8 @@ import java.util.Deque;
 import java.util.List;
 
 import com.google.common.collect.Queues;
-import io.github.dolphinclient.bridge.render.AxoRenderContext;
-import io.github.dolphinclient.bridge.render.AxoWindow;
+import io.github.dolphinclient.bridge.render.ClientRenderContext;
+import io.github.dolphinclient.bridge.render.ClientWindow;
 import io.github.dolphinclient.util.Util;
 import lombok.Getter;
 import net.fabricmc.api.EnvType;
@@ -68,7 +68,7 @@ public class ToastManager {
 			this.queued.removeIf(toast -> {
 				var toastHeight = toast.height();
 				var y = nextY();
-				var wHeight = AxoWindow.getWindow().br$getScaledHeight();
+				var wHeight = ClientWindow.getWindow().br$getScaledHeight();
 				if (visibleToasts.size() < SLOT_COUNT && y <= wHeight / 2f && y + toastHeight < wHeight) {
 					this.visibleToasts.add(new ToastInstance<>(toast));
 					return true;
@@ -83,7 +83,7 @@ public class ToastManager {
 		return visibleToasts.stream().map(ToastManager.ToastInstance::getToast).mapToInt(Toast::height).sum();
 	}
 
-	public void render(AxoRenderContext graphics) {
+	public void render(ClientRenderContext graphics) {
 		if (!this.minecraft.options.hideGui) {
 			int i = (int) Util.getWindow().getScaledWidth();
 
@@ -183,7 +183,7 @@ public class ToastManager {
 			}
 		}
 
-		public void render(AxoRenderContext graphics, int i) {
+		public void render(ClientRenderContext graphics, int i) {
 			GlStateManager.pushMatrix();
 			GlStateManager.translatef((float) i - (float) this.toast.width() * this.visiblePortion, y, 1000.0F);
 			this.toast.render(graphics, ToastManager.this.minecraft.textRenderer, this.fullyVisibleFor);

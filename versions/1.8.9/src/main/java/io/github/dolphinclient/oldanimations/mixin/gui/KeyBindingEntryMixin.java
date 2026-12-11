@@ -46,12 +46,10 @@ public class KeyBindingEntryMixin {
 
 	@Inject(method = "<init>(Lnet/minecraft/client/gui/screen/options/ControlsListWidget;Lnet/minecraft/client/options/KeyBinding;)V", at = @At(value = "TAIL"))
 	private void dolphinclient$oldButtonSize(ControlsListWidget controlsListWidget, KeyBinding keyBinding, CallbackInfo ci) {
-		if (OldAnimationsConfig.isEnabled() && OldAnimationsConfig.instance.controlsListButtonHeight.get()) {
+		if (OldAnimationsConfig.instance.controlsListButtonHeight.get()) {
 			/* MC-70308 */
-			/* because of axolotlclient's modifications to the buttonwidget, im sort of forced to create a copy */
 			/* of the button widget to use for the controlslistwidget. this new button will have the exact same */
 			/* properties as the buttons created before this injection. the only difference is the height like 1.7 */
-			/* took me like a week before i realized axolotlclient changed shit. lmfao */
 			keyBindingButton = new OldButtonWidget(
 				keyBindingButton.id,
 				keyBindingButton.x, keyBindingButton.y,

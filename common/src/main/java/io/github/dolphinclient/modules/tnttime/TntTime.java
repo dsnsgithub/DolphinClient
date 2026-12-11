@@ -26,9 +26,9 @@ package io.github.dolphinclient.modules.tnttime;
 import java.text.DecimalFormat;
 
 import io.github.dolphinclient.DolphinClientCommon;
-import io.github.axolotlclient.AxolotlClientConfig.api.options.OptionCategory;
-import io.github.axolotlclient.AxolotlClientConfig.impl.options.IntegerOption;
-import io.github.dolphinclient.bridge.util.AxoText;
+import io.github.dolphinclient.config.options.OptionCategory;
+import io.github.dolphinclient.config.options.IntegerOption;
+import io.github.dolphinclient.bridge.util.ClientText;
 import io.github.dolphinclient.modules.AbstractCommonModule;
 import io.github.dolphinclient.util.options.ForceableBooleanOption;
 import lombok.Getter;
@@ -62,29 +62,29 @@ public class TntTime extends AbstractCommonModule {
 		}
 	}
 
-	public AxoText getFuseTime(float time) {
+	public ClientText getFuseTime(float time) {
 		float secs = time / 20F;
-		return AxoText.literal(String.valueOf(format.format(secs)))
+		return ClientText.literal(String.valueOf(format.format(secs)))
 			.br$color(getCurrentColor(secs));
 	}
 
-	private AxoText.Color getCurrentColor(float seconds) {
+	private ClientText.Color getCurrentColor(float seconds) {
 		if (seconds > 7d) {
-			return AxoText.Color.DARK_AQUA;
+			return ClientText.Color.DARK_AQUA;
 		} else if (seconds > 6d) {
-			return AxoText.Color.AQUA;
+			return ClientText.Color.AQUA;
 		} else if (seconds > 4d) {
-			return AxoText.Color.DARK_GREEN;
+			return ClientText.Color.DARK_GREEN;
 		} else if (seconds > 3d) {
-			return AxoText.Color.GREEN;
+			return ClientText.Color.GREEN;
 		} else if (seconds > 2d) {
-			return AxoText.Color.GOLD;
+			return ClientText.Color.GOLD;
 		} else if (seconds > 1d) {
-			return AxoText.Color.RED;
+			return ClientText.Color.RED;
 		} else if (seconds > 0d) {
-			return AxoText.Color.DARK_RED;
+			return ClientText.Color.DARK_RED;
 		} else {
-			return AxoText.Color.WHITE;
+			return ClientText.Color.WHITE;
 		}
 	}
 }

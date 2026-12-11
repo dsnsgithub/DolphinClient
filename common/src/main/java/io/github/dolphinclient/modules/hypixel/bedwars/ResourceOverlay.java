@@ -28,15 +28,15 @@ import java.util.Map;
 import java.util.function.Function;
 
 import io.github.dolphinclient.DolphinClientCommon;
-import io.github.axolotlclient.AxolotlClientConfig.api.options.Option;
-import io.github.axolotlclient.AxolotlClientConfig.impl.options.BooleanOption;
-import io.github.axolotlclient.AxolotlClientConfig.impl.options.EnumOption;
+import io.github.dolphinclient.config.options.Option;
+import io.github.dolphinclient.config.options.BooleanOption;
+import io.github.dolphinclient.config.options.EnumOption;
 import io.github.dolphinclient.bridge.BridgeVersion;
-import io.github.dolphinclient.bridge.item.AxoItem;
-import io.github.dolphinclient.bridge.item.AxoItemStack;
-import io.github.dolphinclient.bridge.item.AxoItems;
-import io.github.dolphinclient.bridge.render.AxoRenderContext;
-import io.github.dolphinclient.bridge.util.AxoIdentifier;
+import io.github.dolphinclient.bridge.item.ClientItem;
+import io.github.dolphinclient.bridge.item.ClientItemStack;
+import io.github.dolphinclient.bridge.item.ClientItems;
+import io.github.dolphinclient.bridge.render.ClientRenderContext;
+import io.github.dolphinclient.bridge.util.ClientIdentifier;
 import io.github.dolphinclient.modules.hud.gui.component.DynamicallyPositionable;
 import io.github.dolphinclient.modules.hud.gui.entry.BoxHudEntry;
 import io.github.dolphinclient.modules.hud.gui.layout.AnchorPoint;
@@ -44,13 +44,13 @@ import io.github.dolphinclient.modules.hud.util.DefaultOptions;
 import io.github.dolphinclient.util.ItemUtil;
 
 public class ResourceOverlay extends BoxHudEntry implements DynamicallyPositionable {
-	public final static AxoIdentifier ID = AxoIdentifier.of(DolphinClientCommon.MODID, "bedwars_resources");
-	private static final List<AxoItem> RESOURCES = List.of(AxoItems.IRON_INGOT, AxoItems.GOLD_INGOT, AxoItems.DIAMOND, AxoItems.EMERALD);
-	private static final Map<AxoItem, Integer> PLACEHOLDER = Map.of(
-		AxoItems.IRON_INGOT, 43,
-		AxoItems.GOLD_INGOT, 7,
-		AxoItems.DIAMOND, 7,
-		AxoItems.EMERALD, 4
+	public final static ClientIdentifier ID = ClientIdentifier.of(DolphinClientCommon.MODID, "bedwars_resources");
+	private static final List<ClientItem> RESOURCES = List.of(ClientItems.IRON_INGOT, ClientItems.GOLD_INGOT, ClientItems.DIAMOND, ClientItems.EMERALD);
+	private static final Map<ClientItem, Integer> PLACEHOLDER = Map.of(
+		ClientItems.IRON_INGOT, 43,
+		ClientItems.GOLD_INGOT, 7,
+		ClientItems.DIAMOND, 7,
+		ClientItems.EMERALD, 4
 	);
 	private final BooleanOption renderWhenRelevant = new BooleanOption(ID.br$getPath() + ".renderWhenRelevant", true);
 	private final BooleanOption hideIfEmpty = DefaultOptions.getHideIfEmpty();
@@ -63,7 +63,7 @@ public class ResourceOverlay extends BoxHudEntry implements DynamicallyPositiona
 	}
 
 	@Override
-	public void render(AxoRenderContext context, float delta) {
+	public void render(ClientRenderContext context, float delta) {
 		if (!renderWhenRelevant.get() || mod.inGame()) {
 			if (hideIfEmpty.get() && RESOURCES.stream().mapToInt(s -> ItemUtil.getTotal(client, s)).noneMatch(i -> i > 0)) {
 				return;
@@ -73,17 +73,17 @@ public class ResourceOverlay extends BoxHudEntry implements DynamicallyPositiona
 	}
 
 	@Override
-	public void renderComponent(AxoRenderContext context, float delta) {
+	public void renderComponent(ClientRenderContext context, float delta) {
 		draw(context, s -> ItemUtil.getTotal(client, s));
 	}
 
-	private void draw(AxoRenderContext context, Function<AxoItem, Integer> countFunction) {
+	private void draw(ClientRenderContext context, Function<ClientItem, Integer> countFunction) {
 		var pos = getContentPos();
 		int x = pos.x() + 1;
 		int y = pos.y() + 1;
-		for (AxoItem item : RESOURCES) {
+		for (ClientItem item : RESOURCES) {
 			int amount = countFunction.apply(item);
-			final var stack = AxoItemStack.of(item, amount);
+			final var stack = ClientItemStack.of(item, amount);
 			if (amount > 0) {
 				context.br$renderGuiItemModel(stack, x, y);
 				context.br$renderGuiItemOverlay(stack, x, y, String.valueOf(amount), -1, true);
@@ -93,7 +93,7 @@ public class ResourceOverlay extends BoxHudEntry implements DynamicallyPositiona
 	}
 
 	@Override
-	public void renderPlaceholderComponent(AxoRenderContext context, float delta) {
+	public void renderPlaceholderComponent(ClientRenderContext context, float delta) {
 		if (BridgeVersion.is26OrLater()) {
 			if (client.br$getWorld() == null) {
 				var pos = getContentPos();
@@ -105,7 +105,7 @@ public class ResourceOverlay extends BoxHudEntry implements DynamicallyPositiona
 	}
 
 	@Override
-	public AxoIdentifier getId() {
+	public ClientIdentifier getId() {
 		return ID;
 	}
 

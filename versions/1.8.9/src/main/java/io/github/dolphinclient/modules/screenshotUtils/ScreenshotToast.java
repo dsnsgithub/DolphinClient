@@ -22,7 +22,7 @@
 
 package io.github.dolphinclient.modules.screenshotUtils;
 
-import io.github.dolphinclient.bridge.render.AxoRenderContext;
+import io.github.dolphinclient.bridge.render.ClientRenderContext;
 import io.github.dolphinclient.util.ClientColors;
 import io.github.dolphinclient.util.MathUtil;
 import io.github.dolphinclient.util.notifications.toasts.Toast;
@@ -67,7 +67,7 @@ public class ScreenshotToast implements Toast {
 	}
 
 	@Override
-	public void render(AxoRenderContext graphics, TextRenderer font, long visibilityTime) {
+	public void render(ClientRenderContext graphics, TextRenderer font, long visibilityTime) {
 		var color = ScreenshotUtils.getInstance().toastBorderColor.get().toInt();
 		graphics.br$fillRect(0, 0, width(), height(), color);
 		GlStateManager.enableTexture();

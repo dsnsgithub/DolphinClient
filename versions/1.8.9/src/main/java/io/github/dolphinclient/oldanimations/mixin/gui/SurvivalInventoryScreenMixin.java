@@ -33,7 +33,7 @@ public abstract class SurvivalInventoryScreenMixin {
 	private static void dolphinclient$disableShadowCheck(EntityRenderDispatcher instance, boolean renderShadow, Operation<Void> original) {
 		/* MC-47442 */
 		/* hello darkness my old friend */
-		if (!OldAnimationsConfig.isEnabled() || !OldAnimationsConfig.instance.showShadowInInventory.get()) {
+		if (!OldAnimationsConfig.instance.showShadowInInventory.get()) {
 			original.call(instance, renderShadow);
 		}
 	}

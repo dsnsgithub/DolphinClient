@@ -24,19 +24,19 @@ package io.github.dolphinclient.modules.hud.gui.hud;
 
 import java.util.List;
 
-import io.github.axolotlclient.AxolotlClientConfig.api.options.Option;
-import io.github.axolotlclient.AxolotlClientConfig.impl.options.BooleanOption;
-import io.github.axolotlclient.AxolotlClientConfig.impl.options.DoubleOption;
-import io.github.axolotlclient.AxolotlClientConfig.impl.options.EnumOption;
-import io.github.dolphinclient.bridge.render.AxoRenderContext;
-import io.github.dolphinclient.bridge.util.AxoIdentifier;
+import io.github.dolphinclient.config.options.Option;
+import io.github.dolphinclient.config.options.BooleanOption;
+import io.github.dolphinclient.config.options.DoubleOption;
+import io.github.dolphinclient.config.options.EnumOption;
+import io.github.dolphinclient.bridge.render.ClientRenderContext;
+import io.github.dolphinclient.bridge.util.ClientIdentifier;
 import io.github.dolphinclient.modules.hud.gui.component.DynamicallyPositionable;
 import io.github.dolphinclient.modules.hud.gui.entry.BoxHudEntry;
 import io.github.dolphinclient.modules.hud.gui.layout.AnchorPoint;
 import io.github.dolphinclient.modules.hud.util.DefaultOptions;
 
 public abstract class PlayerHudCommon extends BoxHudEntry implements DynamicallyPositionable {
-	public static final AxoIdentifier ID = AxoIdentifier.of("kronhud", "playerhud");
+	public static final ClientIdentifier ID = ClientIdentifier.of("kronhud", "playerhud");
 	protected final DoubleOption rotation = new DoubleOption("rotation", 0d, 0d, 360d);
 	protected final BooleanOption dynamicRotation = new BooleanOption("dynamicrotation", true);
 	protected final BooleanOption autoHide = new BooleanOption("autoHide", false);
@@ -64,7 +64,7 @@ public abstract class PlayerHudCommon extends BoxHudEntry implements Dynamically
 	}
 
 	@Override
-	public void render(AxoRenderContext ctx, float delta) {
+	public void render(ClientRenderContext ctx, float delta) {
 		if (autoHide.get()) {
 			if (isPerformingAction()) {
 				hide = -1;
@@ -80,19 +80,19 @@ public abstract class PlayerHudCommon extends BoxHudEntry implements Dynamically
 	}
 
 	@Override
-	public void renderComponent(AxoRenderContext ctx, float delta) {
+	public void renderComponent(ClientRenderContext ctx, float delta) {
 		renderPlayer(ctx, false, getRawTrueContentX(), getRawTrueContentY(), delta);
 	}
 
 	@Override
-	public void renderPlaceholderComponent(AxoRenderContext ctx, float delta) {
+	public void renderPlaceholderComponent(ClientRenderContext ctx, float delta) {
 		renderPlayer(ctx, true, getRawTrueContentX(), getRawTrueContentY(), 0);
 	}
 
-	protected abstract void renderPlayer(AxoRenderContext ctx, boolean placeholder, double x, double y, float delta);
+	protected abstract void renderPlayer(ClientRenderContext ctx, boolean placeholder, double x, double y, float delta);
 
 	@Override
-	public AxoIdentifier getId() {
+	public ClientIdentifier getId() {
 		return ID;
 	}
 

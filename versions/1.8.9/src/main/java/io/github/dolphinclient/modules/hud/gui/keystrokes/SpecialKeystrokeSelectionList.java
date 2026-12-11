@@ -26,12 +26,11 @@ import java.util.Arrays;
 import java.util.List;
 
 import com.google.common.collect.ImmutableList;
-import io.github.axolotlclient.AxolotlClientConfig.api.util.Colors;
-import io.github.axolotlclient.AxolotlClientConfig.impl.ui.ButtonWidget;
-import io.github.axolotlclient.AxolotlClientConfig.impl.ui.Element;
-import io.github.axolotlclient.AxolotlClientConfig.impl.ui.vanilla.ElementListWidget;
-import io.github.axolotlclient.AxolotlClientConfig.impl.ui.vanilla.widgets.VanillaButtonWidget;
-import io.github.dolphinclient.bridge.impl.AxoRenderContextImpl;
+import io.github.dolphinclient.config.value.Colors;
+import io.github.dolphinclient.config.ui.ButtonWidget;
+import io.github.dolphinclient.config.ui.Element;
+import io.github.dolphinclient.config.ui.ElementListWidget;
+import io.github.dolphinclient.bridge.impl.ClientRenderContextImpl;
 import io.github.dolphinclient.modules.hud.gui.hud.KeystrokeHud;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
@@ -81,7 +80,7 @@ public class SpecialKeystrokeSelectionList extends ElementListWidget<SpecialKeys
 		KeyEntry(final KeystrokeHud.SpecialKeystroke key) {
 			this.keystroke = keyBindsScreen.hud.newSpecialStroke(key);
 			this.boundKey = GameOptions.getKeyName(key.getKey().getKeyCode());
-			this.addButton = new VanillaButtonWidget(0, 0, 75, 20, I18n.translate("keystrokes.stroke.add"),
+			this.addButton = new ButtonWidget(0, 0, 75, 20, I18n.translate("keystrokes.stroke.add"),
 				button -> keyBindsScreen.hud.keystrokes.add(keyBindsScreen.hud.newSpecialStroke(key)));
 		}
 
@@ -98,7 +97,7 @@ public class SpecialKeystrokeSelectionList extends ElementListWidget<SpecialKeys
 			GlStateManager.translatef(left, top, 0);
 			GlStateManager.scalef(scale, scale, 1);
 			GlStateManager.translatef(-rect.x(), -rect.y(), 0);
-			keystroke.render(AxoRenderContextImpl.getInstance());
+			keystroke.render(ClientRenderContextImpl.getInstance());
 			GlStateManager.popMatrix();
 			client.textRenderer.drawWithShadow(boundKey, left + 110 + (k - left - 110) / 3f, top + height / 2f - 9 / 2f, Colors.GRAY.toInt());
 		}

@@ -35,7 +35,7 @@ public abstract class PlayerEntityMixin {
 
 	@ModifyExpressionValue(method = "tick", at = @At(value = "FIELD", opcode = Opcodes.GETFIELD, target = "Lnet/minecraft/entity/living/player/PlayerEntity;y:D", ordinal = 0))
 	private double dolphinclient$includeEyeHeight$Y(double original) {
-		if (OldAnimationsConfig.isEnabled() && OldAnimationsConfig.instance.thirdPersonSneaking.get()) {
+		if (OldAnimationsConfig.instance.thirdPersonSneaking.get()) {
 			/* sneaking moves the eyeheight down by 0.08 units... we must also make sure this applies to cape physics! */
 			original = original + getEyeHeight() - 1.62F;
 		}
@@ -44,7 +44,7 @@ public abstract class PlayerEntityMixin {
 
 	@ModifyExpressionValue(method = "tick", at = @At(value = "FIELD", opcode = Opcodes.GETFIELD, target = "Lnet/minecraft/entity/living/player/PlayerEntity;y:D", ordinal = 1))
 	private double dolphinclient$includeEyeHeight$Y2(double original) {
-		if (OldAnimationsConfig.isEnabled() && OldAnimationsConfig.instance.thirdPersonSneaking.get()) {
+		if (OldAnimationsConfig.instance.thirdPersonSneaking.get()) {
 			/* sneaking moves the eyeheight down by 0.08 units... we must also make sure this applies to cape physics! */
 			original = original + getEyeHeight() - 1.62F;
 		}
@@ -53,7 +53,7 @@ public abstract class PlayerEntityMixin {
 
 	@ModifyExpressionValue(method = "tick", at = @At(value = "FIELD", opcode = Opcodes.GETFIELD, target = "Lnet/minecraft/entity/living/player/PlayerEntity;y:D", ordinal = 2))
 	private double dolphinclient$includeEyeHeight$Y3(double original) {
-		if (OldAnimationsConfig.isEnabled() && OldAnimationsConfig.instance.thirdPersonSneaking.get()) {
+		if (OldAnimationsConfig.instance.thirdPersonSneaking.get()) {
 			/* sneaking moves the eyeheight down by 0.08 units... we must also make sure this applies to cape physics! */
 			original = original + getEyeHeight() - 1.62F;
 		}
@@ -63,7 +63,7 @@ public abstract class PlayerEntityMixin {
 	@ModifyExpressionValue(method = {"onConsumeItem", "dropItem(Lnet/minecraft/item/ItemStack;ZZ)Lnet/minecraft/entity/ItemEntity;"}, at = @At(value = "INVOKE", target = "Lnet/minecraft/entity/living/player/PlayerEntity;getEyeHeight()F"))
 	private float dolphinclient$weirdEyeHeightOffset(float original) {
 		/* this is really hard to see with the naked eye lol */
-		if (OldAnimationsConfig.isEnabled() && OldAnimationsConfig.instance.playerEyeHeightOffset.get()) {
+		if (OldAnimationsConfig.instance.playerEyeHeightOffset.get()) {
 			return original + PlayerUtil.INSTANCE.getPlayerEntityEyeHeight();
 		}
 		return original;

@@ -36,7 +36,7 @@ public abstract class EntityPickupParticleMixin {
 
 	@ModifyExpressionValue(method = "render", at = @At(value = "FIELD", opcode = Opcodes.GETFIELD, target = "Lnet/minecraft/entity/Entity;prevY:D"))
 	private double dolphinclient$includeEyeHeight$PrevTickY(double original) {
-		if (OldAnimationsConfig.isEnabled() && OldAnimationsConfig.instance.oldItemPickup.get()) {
+		if (OldAnimationsConfig.instance.oldItemPickup.get()) {
 			/* reverts 14w06a. taken from 1.7 */
 			original += (OldAnimationsConfig.instance.smoothSneaking.get() ? PlayerUtil.INSTANCE.getEyeHeight() : collector.getEyeHeight());
 		}
@@ -45,7 +45,7 @@ public abstract class EntityPickupParticleMixin {
 
 	@ModifyExpressionValue(method = "render", at = @At(value = "FIELD", opcode = Opcodes.GETFIELD, target = "Lnet/minecraft/entity/Entity;y:D", ordinal = 1))
 	private double dolphinclient$includeEyeHeight$Y(double original) {
-		if (OldAnimationsConfig.isEnabled() && OldAnimationsConfig.instance.oldItemPickup.get()) {
+		if (OldAnimationsConfig.instance.oldItemPickup.get()) {
 			/* taken from 1.7 */
 			original += (OldAnimationsConfig.instance.smoothSneaking.get() ? PlayerUtil.INSTANCE.getEyeHeight() : collector.getEyeHeight());
 		}

@@ -22,8 +22,8 @@
 
 package io.github.dolphinclient.modules.hud.gui.component;
 
-import io.github.dolphinclient.bridge.util.AxoI18n;
-import io.github.dolphinclient.bridge.util.AxoIdentifier;
+import io.github.dolphinclient.bridge.util.ClientI18n;
+import io.github.dolphinclient.bridge.util.ClientIdentifier;
 
 /**
  * This implementation of Hud modules is based on KronHUD.
@@ -41,7 +41,7 @@ public interface Identifiable {
 	 * @return String containing the name
 	 */
 	default String getName() {
-		return AxoI18n.translate(getNameKey());
+		return ClientI18n.translate(getNameKey());
 	}
 
 	/**
@@ -58,5 +58,5 @@ public interface Identifiable {
 	 *
 	 * @return The identifier
 	 */
-	AxoIdentifier getId();
+	ClientIdentifier getId();
 }

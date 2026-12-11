@@ -22,13 +22,13 @@
 
 package io.github.dolphinclient.bridge.mixin.util;
 
-import io.github.dolphinclient.bridge.util.AxoProfiler;
+import io.github.dolphinclient.bridge.util.ClientProfiler;
 import net.minecraft.util.profiler.Profiler;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 
 @Mixin(Profiler.class)
-public abstract class ProfilerMixin implements AxoProfiler {
+public abstract class ProfilerMixin implements ClientProfiler {
 	@Shadow
 	public abstract void push(String string);
 

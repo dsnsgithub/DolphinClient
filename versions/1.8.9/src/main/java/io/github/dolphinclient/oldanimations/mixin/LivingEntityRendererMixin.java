@@ -81,7 +81,7 @@ public abstract class LivingEntityRendererMixin<T extends LivingEntity> extends 
 	private void dolphinclient$cancelDamageBrightness(LivingEntityRenderer<?> instance, T entity, float walkAnimationProgress, float walkAnimationSpeed, float bob, float yaw, float pitch, float scale) {
 		renderModel(entity, walkAnimationProgress, walkAnimationSpeed, bob, yaw, pitch, scale);
 
-		if (!OldAnimationsConfig.isEnabled() || !OldAnimationsConfig.instance.damageTintColor.get()) {
+		if (!OldAnimationsConfig.instance.damageTintColor.get()) {
 			return;
 		}
 
@@ -94,7 +94,7 @@ public abstract class LivingEntityRendererMixin<T extends LivingEntity> extends 
 	@WrapOperation(method = "render(Lnet/minecraft/entity/living/LivingEntity;DDDFF)V", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/render/entity/LivingEntityRenderer;setupOverlayColor(Lnet/minecraft/entity/living/LivingEntity;F)Z"))
 	private boolean dolphinclient$cancelDamageBrightness(LivingEntityRenderer<?> instance, LivingEntity livingEntity, float f, Operation<Boolean> original) {
 		/* cancel model damage tint */
-		if (OldAnimationsConfig.isEnabled() && OldAnimationsConfig.instance.damageTintColor.get()) {
+		if (OldAnimationsConfig.instance.damageTintColor.get()) {
 			return false;
 		}
 		return original.call(instance, livingEntity, f);
@@ -103,7 +103,7 @@ public abstract class LivingEntityRendererMixin<T extends LivingEntity> extends 
 	@WrapOperation(method = "renderLayers", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/render/entity/LivingEntityRenderer;setupOverlayColor(Lnet/minecraft/entity/living/LivingEntity;FZ)Z"))
 	private boolean dolphinclient$cancelDamageBrightness2(LivingEntityRenderer<?> instance, LivingEntity livingEntity, float f, boolean bl, Operation<Boolean> original) {
 		/* cancel layer damage tint */
-		if (OldAnimationsConfig.isEnabled() && OldAnimationsConfig.instance.damageTintColor.get()) {
+		if (OldAnimationsConfig.instance.damageTintColor.get()) {
 			return false;
 		}
 		return original.call(instance, livingEntity, f, bl);
@@ -112,7 +112,7 @@ public abstract class LivingEntityRendererMixin<T extends LivingEntity> extends 
 	//TODO: this can probably be moved somewhere else like in the main entity rendering method
 	@Inject(method = "render(Lnet/minecraft/entity/living/LivingEntity;DDDFF)V", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/render/platform/GlStateManager;translatef(FFF)V"))
     private void dolphinclient$addSneakTranslation(LivingEntity livingEntity, double d, double e, double f, float g, float h, CallbackInfo ci) {
-		if (OldAnimationsConfig.isEnabled() && OldAnimationsConfig.instance.thirdPersonSneaking.get() && PlayerUtil.INSTANCE.isSelf(livingEntity)) {
+		if (OldAnimationsConfig.instance.thirdPersonSneaking.get() && PlayerUtil.INSTANCE.isSelf(livingEntity)) {
 			/* in order to match 1.7, we need to elevate the player model while sneaking */
 			/* the elevation will be the difference between the player's sneaking eyeheight and their actual eyeheight (1.62 meters) */
 			/* the player model should now move 1:1 with the crosshair */
@@ -122,7 +122,7 @@ public abstract class LivingEntityRendererMixin<T extends LivingEntity> extends 
 
 	@ModifyExpressionValue(method = "setupOverlayColor(Lnet/minecraft/entity/living/LivingEntity;FZ)Z", at = @At(value = "FIELD", opcode = Opcodes.GETFIELD, target = "Lnet/minecraft/entity/living/LivingEntity;damagedTimer:I"))
 	private int dolphinclient$oldDamageTick(int original) {
-		if (OldAnimationsConfig.isEnabled() && OldAnimationsConfig.instance.oldDamageTick.get()) {
+		if (OldAnimationsConfig.instance.oldDamageTick.get()) {
 			//todo: find source T-T
 			return Math.max(original - 1, 0);
 		}
@@ -131,7 +131,7 @@ public abstract class LivingEntityRendererMixin<T extends LivingEntity> extends 
 
 	@ModifyExpressionValue(method = "setupOverlayColor(Lnet/minecraft/entity/living/LivingEntity;FZ)Z", at = @At(value = "CONSTANT", args = "floatValue=1.0", ordinal = 0))
 	private float dolphinclient$damageTintLighting(float original, @Local(index = 4, ordinal = 1) float f) {
-		if (OldAnimationsConfig.isEnabled() && OldAnimationsConfig.instance.oldDamageTintLighting.get()) {
+		if (OldAnimationsConfig.instance.oldDamageTintLighting.get()) {
 			return f; /* this will basically make the tint influenced by lighting which reverts the change in MC-4222 */
 		}
 		return original;
@@ -139,7 +139,7 @@ public abstract class LivingEntityRendererMixin<T extends LivingEntity> extends 
 
 	@ModifyArg(method = "renderNameTag(Lnet/minecraft/entity/living/LivingEntity;DDD)V", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/render/platform/GlStateManager;translatef(FFF)V", ordinal = 0), index = 1)
 	private float dolphinclient$syncNameTag(float original, @Local(argsOnly = true) LivingEntity livingEntity) {
-		if (OldAnimationsConfig.isEnabled() && OldAnimationsConfig.instance.thirdPersonSneaking.get() && PlayerUtil.INSTANCE.isSelf(livingEntity)) {
+		if (OldAnimationsConfig.instance.thirdPersonSneaking.get() && PlayerUtil.INSTANCE.isSelf(livingEntity)) {
 			/* we must ensure the nametag is synced with the interpolated player model position */
 			original += PlayerUtil.INSTANCE.getEyeHeight() - 1.62F;
 		}
@@ -148,7 +148,7 @@ public abstract class LivingEntityRendererMixin<T extends LivingEntity> extends 
 
 	@ModifyArg(method = "renderNameTag(Lnet/minecraft/entity/living/LivingEntity;DDD)V", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/render/entity/LivingEntityRenderer;renderNameTag(Lnet/minecraft/entity/Entity;DDDLjava/lang/String;FD)V"), index = 2)
 	private double dolphinclient$syncNameTag2(double original, @Local(argsOnly = true) LivingEntity livingEntity) {
-		if (OldAnimationsConfig.isEnabled() && OldAnimationsConfig.instance.thirdPersonSneaking.get() && PlayerUtil.INSTANCE.isSelf(livingEntity)) {
+		if (OldAnimationsConfig.instance.thirdPersonSneaking.get() && PlayerUtil.INSTANCE.isSelf(livingEntity)) {
 			/* we must ensure the nametag is synced with the interpolated player model position once again */
 			original = original + PlayerUtil.INSTANCE.getEyeHeight() - 1.62F;
 		}
@@ -157,7 +157,7 @@ public abstract class LivingEntityRendererMixin<T extends LivingEntity> extends 
 
 	@ModifyExpressionValue(method = "renderNameTag(Lnet/minecraft/entity/living/LivingEntity;DDD)V", at = @At(value = "FIELD", opcode = Opcodes.GETFIELD, target = "Lnet/minecraft/entity/living/LivingEntity;height:F"))
 	private float dolphinclient$oldMobHeight(float original, @Local(argsOnly = true) LivingEntity livingEntity) {
-		if (OldAnimationsConfig.isEnabled() && OldAnimationsConfig.instance.mobSizeDimensions.get()) {
+		if (OldAnimationsConfig.instance.mobSizeDimensions.get()) {
 			/* since entity hitbox sizes are slightly different in 1.7, this is the closest we can get to emulating that */
 			/* without altering combat */
 			original = MobUtil.INSTANCE.oldMobHeight(livingEntity, original);
@@ -167,7 +167,7 @@ public abstract class LivingEntityRendererMixin<T extends LivingEntity> extends 
 
 	@ModifyExpressionValue(method = "applyRotation", at = @At(value = "FIELD", opcode = Opcodes.GETFIELD, target = "Lnet/minecraft/entity/living/LivingEntity;height:F"))
 	private float dolphinclient$oldMobHeight2(float original, @Local(argsOnly = true) LivingEntity livingEntity) {
-		if (OldAnimationsConfig.isEnabled() && OldAnimationsConfig.instance.mobSizeDimensions.get()) {
+		if (OldAnimationsConfig.instance.mobSizeDimensions.get()) {
 			original = MobUtil.INSTANCE.oldMobHeight(livingEntity, original);
 		}
 		return original;
@@ -185,7 +185,7 @@ public abstract class LivingEntityRendererMixin<T extends LivingEntity> extends 
 		final boolean flag = (i >> 24 & 0xFF) > 0;
 
 		int hurtTime = livingEntity.damagedTimer;
-		if (OldAnimationsConfig.isEnabled() && OldAnimationsConfig.instance.oldDamageTick.get()) {
+		if (OldAnimationsConfig.instance.oldDamageTick.get()) {
 			hurtTime = Math.max(hurtTime - 1, 0);
 		}
 		final boolean flag1 = hurtTime > 0 || livingEntity.deathTicks > 0;

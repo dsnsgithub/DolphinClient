@@ -22,9 +22,9 @@
 
 package io.github.dolphinclient.modules.hypixel.bedwars.upgrades;
 
-import io.github.dolphinclient.bridge.render.AxoRenderContext;
+import io.github.dolphinclient.bridge.render.ClientRenderContext;
 
 public interface TeamUpgradeRenderer {
 
-	void render(AxoRenderContext context, int x, int y, int width, int height, int upgradeLevel);
+	void render(ClientRenderContext context, int x, int y, int width, int height, int upgradeLevel);
 }

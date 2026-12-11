@@ -36,7 +36,7 @@ public class InventoryMenuScreenMixin extends Screen {
 	//TODO: This implementation is not perfect :(
 	@WrapOperation(method = "render", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/render/platform/Lighting;turnOff()V", ordinal = 1))
 	private void dolphinclient$changeLightingStateChange(Operation<Void> original) {
-		if (OldAnimationsConfig.isEnabled() && OldAnimationsConfig.instance.inventoryTextLighting.get() && dolphinclient$isValidState()) {
+		if (OldAnimationsConfig.instance.inventoryTextLighting.get() && dolphinclient$isValidState()) {
 			/* weird. MC-16608 */
 			GlStateManager.enableLighting();
 		} else {
@@ -46,7 +46,7 @@ public class InventoryMenuScreenMixin extends Screen {
 
 	@WrapOperation(method = "render", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/screen/inventory/menu/InventoryMenuScreen;renderLabels(II)V"))
 	private void dolphinclient$changeTextColor(InventoryMenuScreen instance, int i, int j, Operation<Void> original) {
-		if (OldAnimationsConfig.isEnabled() && OldAnimationsConfig.instance.inventoryTextLighting.get() && dolphinclient$isInSurvivalInventory()) {
+		if (OldAnimationsConfig.instance.inventoryTextLighting.get() && dolphinclient$isInSurvivalInventory()) {
 			/* this is not the right modification. forgive me :/ */
 			//todo: find source
 			j = 3552822;
@@ -57,7 +57,7 @@ public class InventoryMenuScreenMixin extends Screen {
 	@WrapWithCondition(method = "render", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/render/platform/Lighting;turnOnGui()V", ordinal = 1))
 	private boolean dolphinclient$removeLightingStateChange2() {
 		/* yup. goodbye */
-		return !OldAnimationsConfig.isEnabled() || !OldAnimationsConfig.instance.inventoryTextLighting.get() || !dolphinclient$isValidState();
+		return !OldAnimationsConfig.instance.inventoryTextLighting.get() || !dolphinclient$isValidState();
 	}
 
 	@Unique

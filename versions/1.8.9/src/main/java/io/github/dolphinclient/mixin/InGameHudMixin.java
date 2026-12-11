@@ -27,10 +27,10 @@ import com.llamalad7.mixinextras.injector.v2.WrapWithCondition;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import io.github.dolphinclient.DolphinClient;
-import io.github.dolphinclient.bridge.AxoMinecraftClient;
+import io.github.dolphinclient.bridge.MinecraftClientBridge;
 import io.github.dolphinclient.bridge.events.Events;
 import io.github.dolphinclient.bridge.events.types.ScoreboardRenderEvent;
-import io.github.dolphinclient.bridge.impl.AxoRenderContextImpl;
+import io.github.dolphinclient.bridge.impl.ClientRenderContextImpl;
 import io.github.dolphinclient.modules.hud.HudEditScreen;
 import io.github.dolphinclient.modules.hud.HudManager;
 import io.github.dolphinclient.modules.hud.gui.hud.vanilla.*;
@@ -69,8 +69,8 @@ public abstract class InGameHudMixin {
 
 	@Inject(method = "render", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/render/platform/GlStateManager;color4f(FFFF)V", ordinal = 0))
 	private void dolphinclient$onHudRender(float tickDelta, CallbackInfo ci) {
-		if (!(AxoMinecraftClient.getInstance().br$getScreen() instanceof HudEditScreen)) {
-			HudManager.getInstance().render(AxoRenderContextImpl.getInstance(), tickDelta);
+		if (!(MinecraftClientBridge.getInstance().br$getScreen() instanceof HudEditScreen)) {
+			HudManager.getInstance().render(ClientRenderContextImpl.getInstance(), tickDelta);
 		}
 	}
 
@@ -297,7 +297,7 @@ public abstract class InGameHudMixin {
 	private void translateTabOverlay(PlayerTabOverlay instance, int width, Scoreboard scoreboard, ScoreboardObjective displayObjective, Operation<Void> original) {
 		var hud = (PlayerTabOverlayHud) HudManager.getInstance().get(PlayerTabOverlayHud.ID);
 		if (!hud.isHidden()) {
-			var graphics = AxoRenderContextImpl.getInstance();
+			var graphics = ClientRenderContextImpl.getInstance();
 			graphics.br$pushMatrix();
 			if (hud.isEnabled()) {
 				graphics.br$translateMatrix(-graphics.br$guiWidth() / 2f, -9);

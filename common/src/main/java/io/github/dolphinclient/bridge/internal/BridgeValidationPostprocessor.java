@@ -36,11 +36,11 @@ import java.util.stream.Stream;
 import com.google.common.base.Preconditions;
 import io.github.dolphinclient.DolphinClientCommon;
 import io.github.dolphinclient.bridge.BridgeVersion;
-import io.github.dolphinclient.bridge.entity.effect.AxoStatusEffects;
-import io.github.dolphinclient.bridge.item.AxoEnchants;
-import io.github.dolphinclient.bridge.item.AxoItems;
-import io.github.dolphinclient.bridge.key.AxoKeys;
-import io.github.dolphinclient.bridge.render.AxoSprites;
+import io.github.dolphinclient.bridge.entity.effect.ClientStatusEffects;
+import io.github.dolphinclient.bridge.item.ClientEnchants;
+import io.github.dolphinclient.bridge.item.ClientItems;
+import io.github.dolphinclient.bridge.key.ClientKeys;
+import io.github.dolphinclient.bridge.render.ClientSprites;
 import lombok.SneakyThrows;
 import net.fabricmc.loader.api.FabricLoader;
 import org.objectweb.asm.Type;
@@ -124,11 +124,11 @@ public class BridgeValidationPostprocessor implements IMixinConfigPlugin {
 			.flatMap(x -> x.getRootPaths().stream())
 			.forEach(BridgeValidationPostprocessor::loadClasses);
 
-		validateFields(AxoStatusEffects.class);
-		validateFields(AxoItems.class);
-		validateFields(AxoSprites.class);
-		validateFields(AxoKeys.class);
-		validateFields(AxoEnchants.class);
+		validateFields(ClientStatusEffects.class);
+		validateFields(ClientItems.class);
+		validateFields(ClientSprites.class);
+		validateFields(ClientKeys.class);
+		validateFields(ClientEnchants.class);
 
 		remainingInjections.forEach((k, v) -> {
 			for (String ifc : v) {

@@ -24,8 +24,8 @@ package io.github.dolphinclient.modules.hud.gui.component;
 
 import java.util.List;
 
-import io.github.axolotlclient.AxolotlClientConfig.api.options.Option;
-import io.github.axolotlclient.AxolotlClientConfig.api.options.OptionCategory;
+import io.github.dolphinclient.config.options.Option;
+import io.github.dolphinclient.config.options.OptionCategory;
 
 /**
  * This implementation of Hud modules is based on KronHUD.

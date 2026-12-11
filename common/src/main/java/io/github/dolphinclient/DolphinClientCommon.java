@@ -26,19 +26,13 @@ package io.github.dolphinclient;
 
 import java.nio.file.Path;
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.List;
 
 import com.google.common.base.Preconditions;
-import io.github.axolotlclient.AxolotlClientConfig.api.AxolotlClientConfig;
-import io.github.axolotlclient.AxolotlClientConfig.api.manager.ConfigManager;
-import io.github.axolotlclient.AxolotlClientConfig.api.ui.ConfigUI;
-import io.github.axolotlclient.AxolotlClientConfig.impl.ui.StyleImpl;
-import io.github.axolotlclient.AxolotlClientConfig.impl.managers.JsonConfigManager;
 import io.github.dolphinclient.config.ProfileConfigManager;
 import io.github.dolphinclient.bridge.events.Events;
-import io.github.dolphinclient.bridge.util.AxoIdentifier;
-import io.github.dolphinclient.bridge.util.AxoProfiler;
+import io.github.dolphinclient.bridge.util.ClientIdentifier;
+import io.github.dolphinclient.bridge.util.ClientProfiler;
 import io.github.dolphinclient.config.profiles.ProfileAware;
 import io.github.dolphinclient.config.profiles.Profiles;
 import io.github.dolphinclient.modules.Module;
@@ -61,7 +55,7 @@ public abstract class DolphinClientCommon {
 	public static final String MODID = "dolphinclient";
 	public static final String COMMON_MODID = "dolphinclient-common";
 	public static final String KEY_CATEGORY = "category.dolphinclient";
-	public static final AxoIdentifier BADGE_PATH = AxoIdentifier.of(MODID, "textures/badge.png");
+	public static final ClientIdentifier BADGE_PATH = ClientIdentifier.of(MODID, "textures/badge.png");
 
 	// static utility methods
 	public static Path resolveConfigFile(String file) {
@@ -95,7 +89,7 @@ public abstract class DolphinClientCommon {
 	@Getter
 	private final Logger logger = new Logger.Slf4jLogger();
 	private NotificationProvider notificationProvider;
-	private JsonConfigManager configManager;
+	private ProfileConfigManager configManager;
 	private boolean initialized = false;
 	public final List<Module> modules = new ArrayList<>();
 
@@ -114,7 +108,7 @@ public abstract class DolphinClientCommon {
 	 * @implNote Do not use to save the config as files other than the main config need to be saved as well
 	 * @see #saveConfig()
 	 */
-	public ConfigManager getConfigManager() {
+	public ProfileConfigManager getConfigManager() {
 		Preconditions.checkState(initialized && configManager != null);
 		return configManager;
 	}
@@ -151,12 +145,7 @@ public abstract class DolphinClientCommon {
 	private void initConfig() {
 		configManager = new ProfileConfigManager(getMainConfigFile(), config.getConfig());
 
-		AxolotlClientConfig.getInstance().register(configManager);
 		configManager.load();
-
-		configManager.suppressName("x");
-		configManager.suppressName("y");
-		configManager.suppressName(config.hidden.getName());
 	}
 
 	protected final void init(NotificationProvider provider) {
@@ -175,22 +164,12 @@ public abstract class DolphinClientCommon {
 		earlyModuleInit();
 		initConfig();
 
-		ConfigUI.getInstance().runWhenLoaded(() -> {
-			var ui = ConfigUI.getInstance();
-			String widgets = "io.github.dolphinclient.util.options.vanilla.";
-			ui.addWidget("vanilla", "forceableboolean", widgets + "ForceableBooleanWidget");
-			ui.addWidget("vanilla", "generic", widgets + "GenericWidget");
-			ui.addWidget("vanilla", "graphics", widgets + "AxoGraphicsWidget");
-			ui.addStyle(new StyleImpl("vanilla-quicktoggles", new HashMap<>(), null, "vanilla"));
-			ui.addWidget("vanilla-quicktoggles", "category",
-				"io.github.dolphinclient.util.options.vanilla.QuickToggleCategoryWidget");
-			lateModuleInit();
-		});
+		Events.CLIENT_READY.register(this::lateModuleInit);
 
 		Events.TICK.register(() -> {
-			AxoProfiler.get().br$push("DolphinClient");
+			ClientProfiler.get().br$push("DolphinClient");
 			modules.forEach(Module::tick);
-			AxoProfiler.get().br$pop();
+			ClientProfiler.get().br$pop();
 		});
 
 		getFeatureDisabler().init();
@@ -210,7 +189,7 @@ public abstract class DolphinClientCommon {
 	// random stuff
 
 	public void saveConfig() {
-		AxolotlClientConfig.getInstance().saveAll();
+		configManager.save();
 		for (Module m : modules) {
 			if (m instanceof ProfileAware p) {
 				p.saveConfig();

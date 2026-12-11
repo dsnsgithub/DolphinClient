@@ -28,8 +28,8 @@ import java.util.Objects;
 import java.util.function.Consumer;
 import java.util.function.Supplier;
 
-import io.github.dolphinclient.bridge.AxoMinecraftClient;
-import io.github.dolphinclient.bridge.util.AxoText;
+import io.github.dolphinclient.bridge.MinecraftClientBridge;
+import io.github.dolphinclient.bridge.util.ClientText;
 
 public class CommonUtil {
 	public static String toRoman(int number) {
@@ -74,7 +74,7 @@ public class CommonUtil {
 	}
 
 	public static String getCurrentServerAddress() {
-		final var minecraft = AxoMinecraftClient.getInstance();
+		final var minecraft = MinecraftClientBridge.getInstance();
 
 		if (minecraft.br$isLocalServer()) {
 			return null;
@@ -87,9 +87,9 @@ public class CommonUtil {
 	public static String game;
 
 	public static String getGame() {
-		List<String> sidebar = AxoMinecraftClient.getInstance().br$getSidebar();
+		List<String> sidebar = MinecraftClientBridge.getInstance().br$getSidebar();
 
-		final var address = AxoMinecraftClient.getInstance().br$getServerAddress();
+		final var address = MinecraftClientBridge.getInstance().br$getServerAddress();
 
 		if (sidebar.isEmpty()) {
 			game = "";
@@ -117,6 +117,6 @@ public class CommonUtil {
 			game = "";
 		}
 
-		return AxoText.strip(game);
+		return ClientText.strip(game);
 	}
 }

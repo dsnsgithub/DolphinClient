@@ -21,11 +21,11 @@
  */
 package io.github.dolphinclient.bridge.impl;
 
-import io.github.dolphinclient.bridge.item.AxoItem;
-import io.github.dolphinclient.bridge.item.AxoItemClass;
+import io.github.dolphinclient.bridge.item.ClientItem;
+import io.github.dolphinclient.bridge.item.ClientItemClass;
 import lombok.Getter;
 
-public class AirItemImpl implements AxoItem {
+public class AirItemImpl implements ClientItem {
 	@Getter
 	public static final AirItemImpl instance = new AirItemImpl();
 
@@ -33,7 +33,7 @@ public class AirItemImpl implements AxoItem {
 	}
 
 	@Override
-	public boolean br$is(AxoItemClass itemClass) {
+	public boolean br$is(ClientItemClass itemClass) {
 		return false;
 	}
 }

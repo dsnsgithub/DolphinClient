@@ -22,15 +22,16 @@
 
 package io.github.dolphinclient.modules.hud.gui.keystrokes;
 
+import io.github.dolphinclient.config.ui.WidgetScreen;
 import java.util.List;
 
-import io.github.axolotlclient.AxolotlClientConfig.impl.ui.vanilla.widgets.VanillaButtonWidget;
+import io.github.dolphinclient.config.ui.ButtonWidget;
 import io.github.dolphinclient.modules.hud.gui.hud.KeystrokeHud;
 import net.minecraft.client.gui.screen.Screen;
 import net.minecraft.client.resource.language.I18n;
 import org.lwjgl.input.Keyboard;
 
-public class KeystrokesScreen extends io.github.axolotlclient.AxolotlClientConfig.impl.ui.Screen {
+public class KeystrokesScreen extends WidgetScreen {
 
 	private final List<KeystrokeHud.Keystroke> keys;
 	public final KeystrokeHud hud;
@@ -56,13 +57,13 @@ public class KeystrokesScreen extends io.github.axolotlclient.AxolotlClientConfi
 	public void init() {
 
 		var keyBindsList = addDrawableChild(new KeyBindsList(this));
-		addDrawableChild(new VanillaButtonWidget(width / 2 - 150 - 4, height - 33 / 2 - 10, 150, 20, I18n.translate("controls.resetAll"), button -> {
+		addDrawableChild(new ButtonWidget(width / 2 - 150 - 4, height - 33 / 2 - 10, 150, 20, I18n.translate("controls.resetAll"), button -> {
 			keys.clear();
 			hud.setDefaultKeystrokes();
 			keyBindsList.reload();
 			hud.saveKeystrokes();
 		}));
-		addDrawableChild(new VanillaButtonWidget(width / 2 + 4, height - 33 / 2 - 10, 150, 20, I18n.translate("gui.done"), button -> this.closeScreen()));
+		addDrawableChild(new ButtonWidget(width / 2 + 4, height - 33 / 2 - 10, 150, 20, I18n.translate("gui.done"), button -> this.closeScreen()));
 
 	}
 

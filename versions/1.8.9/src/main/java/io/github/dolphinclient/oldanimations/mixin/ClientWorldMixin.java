@@ -47,7 +47,7 @@ public abstract class ClientWorldMixin extends World {
 	@WrapOperation(method = "doRandomDisplayTicks", at = @At(value = "INVOKE", target = "Lnet/minecraft/block/Block;randomDisplayTick(Lnet/minecraft/world/World;Lnet/minecraft/util/math/BlockPos;Lnet/minecraft/block/state/BlockState;Ljava/util/Random;)V"))
 	private void dolphinclient$showDepthSuspendParticle(Block instance, World world, BlockPos blockPos, BlockState blockState, Random random, Operation<Void> original) {
 		/* renders the depth suspend particle */
-		if (OldAnimationsConfig.isEnabled() && OldAnimationsConfig.instance.voidFog.get()) {
+		if (OldAnimationsConfig.instance.voidFog.get()) {
 			if (world.isAir(blockPos)) {
 				if (random.nextInt(8) > blockPos.getY() &&
 					/* 1.7's hasFog() method */

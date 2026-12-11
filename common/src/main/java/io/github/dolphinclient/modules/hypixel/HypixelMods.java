@@ -26,9 +26,9 @@ package io.github.dolphinclient.modules.hypixel;
 import java.util.ArrayList;
 import java.util.List;
 
-import io.github.axolotlclient.AxolotlClientConfig.api.options.OptionCategory;
-import io.github.axolotlclient.AxolotlClientConfig.impl.options.BooleanOption;
-import io.github.axolotlclient.AxolotlClientConfig.impl.options.EnumOption;
+import io.github.dolphinclient.config.options.OptionCategory;
+import io.github.dolphinclient.config.options.BooleanOption;
+import io.github.dolphinclient.config.options.EnumOption;
 import io.github.dolphinclient.DolphinClientConfigCommon;
 import io.github.dolphinclient.bridge.events.Events;
 import io.github.dolphinclient.modules.AbstractCommonModule;

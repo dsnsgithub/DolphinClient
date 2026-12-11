@@ -41,7 +41,7 @@ public class WorldMixin {
 
 	@Inject(method = "addParticle(IZDDDDDD[I)V", at = @At("HEAD"), cancellable = true)
 	private void dolphinclient$disableServerSideSplashParticles(int type, boolean ignoreDistance, double x, double y, double z, double velocityX, double velocityY, double velocityZ, int[] parameters, CallbackInfo ci) {
-		if (OldAnimationsConfig.isEnabled() && OldAnimationsConfig.instance.disableItemEntitySplashParticles.get() &&
+		if (OldAnimationsConfig.instance.disableItemEntitySplashParticles.get() &&
 			(type == ParticleType.WATER_BUBBLE.getId() || type == ParticleType.WATER_SPLASH.getId())) {
 			/* this didnt come with a bug report or anything but its very much related to MC-3884 */
 			for (Entity entity : entities) {

@@ -46,7 +46,7 @@ public abstract class ServerPlayerEntityMixin extends PlayerEntity {
 
 	@Inject(method = "updateSettings", at = @At(value = "INVOKE", target = "Lnet/minecraft/entity/data/SyncedData;update(ILjava/lang/Object;)V"))
 	private void dolphinclient$syncDifficulty(ClientSettingsC2SPacket clientSettingsC2SPacket, CallbackInfo ci) {
-		if (OldAnimationsConfig.isEnabled() && OldAnimationsConfig.instance.difficultyLogic.get() &&
+		if (OldAnimationsConfig.instance.difficultyLogic.get() &&
 			server.isSingleplayer() && server.getUsername().equals(getName())) {
 			/* difficulty will be synced and updated anytime the player changes the difficulty */
 			server.setDifficulty(Minecraft.getInstance().options.difficulty);

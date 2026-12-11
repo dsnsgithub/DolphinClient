@@ -23,6 +23,8 @@
 
 package io.github.dolphinclient.modules.screenshotUtils;
 
+import io.github.dolphinclient.config.ui.WidgetScreen;
+import io.github.dolphinclient.config.ui.FilePickerScreen;
 import javax.imageio.ImageIO;
 import java.awt.image.BufferedImage;
 import java.io.ByteArrayOutputStream;
@@ -31,13 +33,11 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 
 import io.github.dolphinclient.DolphinClientCommon;
-import io.github.axolotlclient.AxolotlClientConfig.api.util.Colors;
-import io.github.axolotlclient.AxolotlClientConfig.impl.ui.ClickableWidget;
-import io.github.axolotlclient.AxolotlClientConfig.impl.ui.TextFieldWidget;
-import io.github.axolotlclient.AxolotlClientConfig.impl.util.CommonTexts;
-import io.github.axolotlclient.AxolotlClientConfig.impl.ui.vanilla.widgets.VanillaButtonWidget;
-import io.github.dolphinclient.bridge.impl.AxoRenderContextImpl;
-import io.github.dolphinclient.mixin.AxoConfigTextFieldWidgetAccessor;
+import io.github.dolphinclient.config.value.Colors;
+import io.github.dolphinclient.config.ui.ClickableWidget;
+import io.github.dolphinclient.config.ui.TextFieldWidget;
+import io.github.dolphinclient.config.ui.ButtonWidget;
+import io.github.dolphinclient.bridge.impl.ClientRenderContextImpl;
 import io.github.dolphinclient.util.CursorType;
 import io.github.dolphinclient.util.CursorTypes;
 import io.github.dolphinclient.util.DrawUtil;
@@ -49,14 +49,13 @@ import net.minecraft.client.render.TextRenderer;
 import net.minecraft.client.resource.language.I18n;
 import net.minecraft.client.sound.system.SoundManager;
 import org.jetbrains.annotations.Nullable;
-import org.lwjgl.system.MemoryStack;
-import org.lwjgl.util.tinyfd.TinyFileDialogs;
 
-public class CropImageScreen extends io.github.axolotlclient.AxolotlClientConfig.impl.ui.Screen {
+public class CropImageScreen extends WidgetScreen {
 	private final Screen parent;
 	private final ImageInstance image;
 	private final boolean freeOnClose;
 	private ImageWidget imageWidget;
+	private ImageWidget savedSelection;
 	private TextFieldWidget posX, posY, posW, posH;
 
 	public CropImageScreen(Screen parent, ImageInstance image) {
@@ -84,6 +83,10 @@ public class CropImageScreen extends io.github.axolotlclient.AxolotlClientConfig
 	@Override
 	public void init() {
 		imageWidget = addDrawableChild(new ImageWidget(0, 33, width, height - 33 - 80));
+		if (savedSelection != null) {
+			imageWidget.restore(savedSelection);
+			savedSelection = null;
+		}
 		var inputsY = height - 80 / 2 - (20 * 3 + 4 * 3) / 2;
 		var posWidget = addDrawableChild(textWidget(I18n.translate("gallery.image.crop.position"), textRenderer));
 		posWidget.setHeight(20);
@@ -100,10 +103,10 @@ public class CropImageScreen extends io.github.axolotlclient.AxolotlClientConfig
 		sizeWidget.setPosition(posY.getX() + posY.getWidth() + 4, inputsY);
 		posW.setPosition(sizeWidget.getX() + sizeWidget.getWidth() + 4, inputsY);
 		posH.setPosition(posW.getX() + posW.getWidth() + 4, inputsY);
-		posX.setTextPredicate(s -> s.matches("\\d*"));
-		posY.setTextPredicate(s -> s.matches("\\d*"));
-		posW.setTextPredicate(s -> s.matches("\\d*"));
-		posH.setTextPredicate(s -> s.matches("\\d*"));
+		posX.setTextPredicate(s -> s.matches("\\d{0,9}"));
+		posY.setTextPredicate(s -> s.matches("\\d{0,9}"));
+		posW.setTextPredicate(s -> s.matches("\\d{0,9}"));
+		posH.setTextPredicate(s -> s.matches("\\d{0,9}"));
 		posX.setChangedListener(s -> imageWidget.updateFromTextFieldWidgets());
 		posY.setChangedListener(s -> imageWidget.updateFromTextFieldWidgets());
 		posW.setChangedListener(s -> imageWidget.updateFromTextFieldWidgets());
@@ -111,31 +114,25 @@ public class CropImageScreen extends io.github.axolotlclient.AxolotlClientConfig
 		imageWidget.updateTextFieldWidgetContents();
 		var footerLine2Y = inputsY + 24;
 		var footerLine3Y = footerLine2Y + 24;
-		addDrawableChild(new VanillaButtonWidget(width / 2 - (100 * 3 + 4 * 2) / 2, footerLine2Y, 100, 20, I18n.translate("gallery.image.crop.save_as"), btn -> {
-			String result = null;
-			try (MemoryStack stack = MemoryStack.stackPush()) {
-				var crop = imageWidget.getCopyOfSelection();
-				var pointers = stack.mallocPointer(1);
-				pointers.put(stack.UTF8("*.png"));
-				pointers.flip();
-				var defaultPath = image instanceof ImageInstance.Local loc ? loc.location().getParent() : FabricLoader.getInstance().getGameDir();
-				result = TinyFileDialogs.tinyfd_saveFileDialog("Choose destination",
-					defaultPath.resolve(image.filename().replace(".png", "_cropped-" + Util.getFilenameFormattedDateTime() + ".png"))
-						.toAbsolutePath().toString(),
-					pointers, "PNG Images");
-				if (result != null) {
-					var dest = Path.of(result);
-					try (var out = Files.newOutputStream(dest)) {
-						ImageIO.write(crop, "png", out);
-						DolphinClientCommon.getInstance().getNotificationProvider().addStatus("gallery.image.crop.save_as.success", "gallery.image.crop.save_as.success.description", dest.getFileName());
-					}
+		addDrawableChild(new ButtonWidget(width / 2 - (100 * 3 + 4 * 2) / 2, footerLine2Y, 100, 20, I18n.translate("gallery.image.crop.save_as"), btn -> {
+			var defaultPath = image instanceof ImageInstance.Local loc ? loc.location().getParent() : FabricLoader.getInstance().getGameDir();
+			var destination = defaultPath.resolve(image.filename().replace(".png", "_cropped-" + Util.getFilenameFormattedDateTime() + ".png"));
+			var crop = imageWidget.getCopyOfSelection();
+			savedSelection = imageWidget;
+			CursorType.DEFAULT.select();
+			minecraft.openScreen(FilePickerScreen.save(this, btn.getMessage(), destination, ".png", dest -> {
+				try (var out = Files.newOutputStream(dest)) {
+					ImageIO.write(crop, "png", out);
+					DolphinClientCommon.getInstance().getNotificationProvider().addStatus(
+						"gallery.image.crop.save_as.success", "gallery.image.crop.save_as.success.description", dest.getFileName());
+				} catch (IOException e) {
+					DolphinClientCommon.getInstance().getLogger().error("Failed to save cropped image!", e);
+					DolphinClientCommon.getInstance().getNotificationProvider().addStatus(
+						"gallery.image.crop.save_as.failure", "gallery.image.crop.save_as.failure.description", dest);
 				}
-			} catch (IOException e) {
-				DolphinClientCommon.getInstance().getLogger().error("Failed to save cropped image!", e);
-				DolphinClientCommon.getInstance().getNotificationProvider().addStatus("gallery.image.crop.save_as.failure", "gallery.image.crop.save_as.failure.description", result);
-			}
+			}));
 		}));
-		addDrawableChild(new VanillaButtonWidget(width / 2 - (100 * 3 + 4 * 2) / 2 + 100 + 4, footerLine2Y, 100, 20, I18n.translate("gallery.image.crop.save"), btn -> {
+		addDrawableChild(new ButtonWidget(width / 2 - (100 * 3 + 4 * 2) / 2 + 100 + 4, footerLine2Y, 100, 20, I18n.translate("gallery.image.crop.save"), btn -> {
 			var p = image instanceof ImageInstance.Local loc ? loc.location().getParent() : FabricLoader.getInstance().getGameDir().resolve("screenshots");
 			var dest = p.resolve(image.filename().replace(".png", "_cropped-" + Util.getFilenameFormattedDateTime() + ".png"));
 			try {
@@ -149,7 +146,7 @@ public class CropImageScreen extends io.github.axolotlclient.AxolotlClientConfig
 				DolphinClientCommon.getInstance().getNotificationProvider().addStatus("gallery.image.crop.save.failure", "gallery.image.crop.save.failure.description", dest.getFileName());
 			}
 		}));
-		addDrawableChild(new VanillaButtonWidget(width / 2 - (100 * 3 + 4 * 2) / 2 + 100 + 4 + 100 + 4, footerLine2Y, 100, 20, I18n.translate("gallery.image.crop.copy"), btn -> {
+		addDrawableChild(new ButtonWidget(width / 2 - (100 * 3 + 4 * 2) / 2 + 100 + 4 + 100 + 4, footerLine2Y, 100, 20, I18n.translate("gallery.image.crop.copy"), btn -> {
 			try {
 				var crop = imageWidget.getCopyOfSelection();
 				var baos = new ByteArrayOutputStream();
@@ -161,7 +158,7 @@ public class CropImageScreen extends io.github.axolotlclient.AxolotlClientConfig
 				DolphinClientCommon.getInstance().getNotificationProvider().addStatus("gallery.image.crop.copy.failure", "gallery.image.crop.save.copy.description");
 			}
 		}));
-		addDrawableChild(new VanillaButtonWidget(width / 2 - 150 / 2, footerLine3Y, 150, 20, CommonTexts.back(), btn -> closeScreen()));
+		addDrawableChild(new ButtonWidget(width / 2 - 150 / 2, footerLine3Y, 150, 20, I18n.translate("gui.back"), btn -> closeScreen()));
 	}
 
 	@Override
@@ -169,7 +166,7 @@ public class CropImageScreen extends io.github.axolotlclient.AxolotlClientConfig
 		super.render(mouseX, mouseY, delta);
 		fillGradient(0, 33 - 2, width, 33 - 2 + 4, -16777216, 0);
 		fillGradient(0, height - 80 - 4, width, height - 80, 0, -16777216);
-		AxoRenderContextImpl.getInstance().br$drawCenteredString(getTitle(), width / 2, 33 / 2 - textRenderer.fontHeight / 2, -1);
+		ClientRenderContextImpl.getInstance().br$drawCenteredString(getTitle(), width / 2, 33 / 2 - textRenderer.fontHeight / 2, -1);
 	}
 
 	@Override
@@ -180,18 +177,11 @@ public class CropImageScreen extends io.github.axolotlclient.AxolotlClientConfig
 
 	@Override
 	public void removed() {
-		if (freeOnClose) {
+		if (freeOnClose && savedSelection == null) {
 			minecraft.getTextureManager().close(image.id());
 		}
 	}
 
-	@Override
-	protected void mouseReleased(int mouseX, int mouseY, int button) {
-		super.mouseReleased(mouseX, mouseY, button);
-		if (imageWidget != null) {
-			imageWidget.mouseReleased(mouseX, mouseY, button);
-		}
-	}
 
 	private class ImageWidget extends ClickableWidget {
 		private static final int DRAG_HANDLE_RADIUS = 7;
@@ -209,6 +199,16 @@ public class CropImageScreen extends io.github.axolotlclient.AxolotlClientConfig
 			dragY = imgY;
 			dragX1 = dragX + imgWidth;
 			dragY1 = dragY + imgHeight;
+		}
+
+		private void restore(ImageWidget previous) {
+			dragX = imgX + (previous.dragX - previous.imgX) / previous.imgWidth * imgWidth;
+			dragY = imgY + (previous.dragY - previous.imgY) / previous.imgHeight * imgHeight;
+			dragX1 = imgX + (previous.dragX1 - previous.imgX) / previous.imgWidth * imgWidth;
+			dragY1 = imgY + (previous.dragY1 - previous.imgY) / previous.imgHeight * imgHeight;
+			scale = previous.scale;
+			translateX = previous.translateX;
+			translateY = previous.translateY;
 		}
 
 		@Override
@@ -259,7 +259,7 @@ public class CropImageScreen extends io.github.axolotlclient.AxolotlClientConfig
 
 		@Override
 		protected void drawWidget(int mouseX, int mouseY, float partialTick) {
-			var guiGraphics = AxoRenderContextImpl.getInstance();
+			var guiGraphics = ClientRenderContextImpl.getInstance();
 			guiGraphics.br$pushMatrix();
 			guiGraphics.br$pushScissor(getX(), getY(), getWidth(), getHeight());
 			guiGraphics.br$translateMatrix(CropImageScreen.this.width / 2f, CropImageScreen.this.height / 2f);
@@ -292,7 +292,7 @@ public class CropImageScreen extends io.github.axolotlclient.AxolotlClientConfig
 				} else {
 					hoveredHandle = getHandle(getTransformedX(mouseX), getTransformedY(mouseY));
 					if (hoveredHandle != null) {
-						currentHandle.cursor.select();
+						hoveredHandle.cursor.select();
 					} else {
 						CursorType.DEFAULT.select();
 					}
@@ -340,11 +340,6 @@ public class CropImageScreen extends io.github.axolotlclient.AxolotlClientConfig
 		@Override
 		public void playDownSound(SoundManager soundManager) {
 
-		}
-
-		@Override
-		public SelectionType getType() {
-			return SelectionType.NONE;
 		}
 
 		public BufferedImage getCopyOfSelection() {
@@ -574,28 +569,16 @@ public class CropImageScreen extends io.github.axolotlclient.AxolotlClientConfig
 			var trueDragY = Math.round((dragY - imgY) / imgHeight * image.image().getHeight());
 			var trueDragY1 = Math.round((dragY1 - imgY) / imgHeight * image.image().getHeight());
 			if (posX != null && !posX.isFocused()) {
-				var res = ((AxoConfigTextFieldWidgetAccessor) posX).getResponder();
-				posX.setChangedListener(null);
 				posX.setText(String.valueOf(trueDragX));
-				posX.setChangedListener(res);
 			}
 			if (posY != null && !posY.isFocused()) {
-				var res = ((AxoConfigTextFieldWidgetAccessor) posY).getResponder();
-				posY.setChangedListener(null);
 				posY.setText(String.valueOf(trueDragY));
-				posY.setChangedListener(res);
 			}
 			if (posW != null && !posW.isFocused()) {
-				var res = ((AxoConfigTextFieldWidgetAccessor) posW).getResponder();
-				posW.setChangedListener(null);
 				posW.setText(String.valueOf(trueDragX1 - trueDragX));
-				posW.setChangedListener(res);
 			}
 			if (posH != null && !posH.isFocused()) {
-				var res = ((AxoConfigTextFieldWidgetAccessor) posH).getResponder();
-				posH.setChangedListener(null);
 				posH.setText(String.valueOf(trueDragY1 - trueDragY));
-				posH.setChangedListener(res);
 			}
 		}
 

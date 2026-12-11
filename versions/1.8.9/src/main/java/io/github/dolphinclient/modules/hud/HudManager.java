@@ -24,15 +24,14 @@
 package io.github.dolphinclient.modules.hud;
 
 import io.github.dolphinclient.DolphinClient;
-import io.github.axolotlclient.AxolotlClientConfig.impl.ui.Screen;
-import io.github.dolphinclient.bridge.render.AxoRenderContext;
+import io.github.dolphinclient.config.ui.WidgetScreen;
+import io.github.dolphinclient.bridge.render.ClientRenderContext;
 import io.github.dolphinclient.modules.hud.gui.hud.ChatHud;
 import io.github.dolphinclient.modules.hud.gui.hud.KeystrokeHud;
 import io.github.dolphinclient.modules.hud.gui.hud.PackDisplayHud;
 import io.github.dolphinclient.modules.hud.gui.hud.PlayerHud;
 import io.github.dolphinclient.modules.hud.gui.hud.vanilla.*;
 import lombok.Getter;
-import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.render.platform.GlStateManager;
 
@@ -70,15 +69,7 @@ public class HudManager extends HudManagerCommon {
 	}
 
 	@Override
-	public void lateInit() {
-		super.lateInit();
-		if (!FabricLoader.getInstance().isModLoaded("soundfix")) {
-			DolphinClient.getInstance().getConfigManager().suppressName(SubtitlesHudHud.ID.br$getPath());
-		}
-	}
-
-	@Override
-	public void render(AxoRenderContext context, float delta) {
+	public void render(ClientRenderContext context, float delta) {
 		final var mc = ((Minecraft) client);
 		mc.profiler.push("Hud render");
 		if (!(mc.screen instanceof HudEditScreen)) {
@@ -92,7 +83,7 @@ public class HudManager extends HudManagerCommon {
 	@Override
 	public void closeScreen() {
 		var screen = Minecraft.getInstance().screen;
-		if (screen instanceof Screen s) {
+		if (screen instanceof WidgetScreen s) {
 			s.closeScreen();
 			return;
 		}

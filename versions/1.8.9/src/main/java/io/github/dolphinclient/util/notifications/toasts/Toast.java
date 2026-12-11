@@ -24,7 +24,7 @@
 package io.github.dolphinclient.util.notifications.toasts;
 
 import io.github.dolphinclient.DolphinClientCommon;
-import io.github.dolphinclient.bridge.render.AxoRenderContext;
+import io.github.dolphinclient.bridge.render.ClientRenderContext;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
 import net.minecraft.client.render.TextRenderer;
@@ -43,7 +43,7 @@ public interface Toast {
 
 	void update(ToastManager toastManager, long l);
 
-	void render(AxoRenderContext graphics, TextRenderer font, long l);
+	void render(ClientRenderContext graphics, TextRenderer font, long l);
 
 	default Object getToken() {
 		return NO_TOKEN;

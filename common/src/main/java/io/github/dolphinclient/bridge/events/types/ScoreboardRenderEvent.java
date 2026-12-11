@@ -22,12 +22,12 @@
 
 package io.github.dolphinclient.bridge.events.types;
 
-import io.github.dolphinclient.bridge.scores.AxoObjective;
+import io.github.dolphinclient.bridge.scores.ClientObjective;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 
 @EqualsAndHashCode(callSuper = true)
 @Data
 public class ScoreboardRenderEvent extends CancellableEvent {
-	private final AxoObjective objective;
+	private final ClientObjective objective;
 }

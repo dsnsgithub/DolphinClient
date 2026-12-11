@@ -24,8 +24,8 @@
 package io.github.dolphinclient.modules.hud.gui.hud.simple;
 
 import io.github.dolphinclient.DolphinClientCommon;
-import io.github.dolphinclient.bridge.util.AxoI18n;
-import io.github.dolphinclient.bridge.util.AxoIdentifier;
+import io.github.dolphinclient.bridge.util.ClientI18n;
+import io.github.dolphinclient.bridge.util.ClientIdentifier;
 import io.github.dolphinclient.modules.hud.gui.entry.SimpleTextHudEntry;
 
 /**
@@ -37,14 +37,14 @@ import io.github.dolphinclient.modules.hud.gui.entry.SimpleTextHudEntry;
 
 public class PlayerCountHud extends SimpleTextHudEntry {
 
-	public static final AxoIdentifier ID = AxoIdentifier.of(DolphinClientCommon.MODID, "playercounthud");
+	public static final ClientIdentifier ID = ClientIdentifier.of(DolphinClientCommon.MODID, "playercounthud");
 
 	public PlayerCountHud() {
 		super(true);
 	}
 
 	@Override
-	public AxoIdentifier getId() {
+	public ClientIdentifier getId() {
 		return ID;
 	}
 
@@ -64,6 +64,6 @@ public class PlayerCountHud extends SimpleTextHudEntry {
 
 	@Override
 	public String getLabel() {
-		return AxoI18n.translate("players");
+		return ClientI18n.translate("players");
 	}
 }

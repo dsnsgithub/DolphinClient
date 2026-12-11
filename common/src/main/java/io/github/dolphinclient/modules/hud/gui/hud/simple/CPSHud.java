@@ -24,9 +24,9 @@ package io.github.dolphinclient.modules.hud.gui.hud.simple;
 
 import java.util.List;
 
-import io.github.axolotlclient.AxolotlClientConfig.api.options.Option;
-import io.github.axolotlclient.AxolotlClientConfig.impl.options.BooleanOption;
-import io.github.dolphinclient.bridge.util.AxoIdentifier;
+import io.github.dolphinclient.config.options.Option;
+import io.github.dolphinclient.config.options.BooleanOption;
+import io.github.dolphinclient.bridge.util.ClientIdentifier;
 import io.github.dolphinclient.modules.hud.ClickInputTracker;
 import io.github.dolphinclient.modules.hud.gui.entry.SimpleTextHudEntry;
 
@@ -39,7 +39,7 @@ import io.github.dolphinclient.modules.hud.gui.entry.SimpleTextHudEntry;
 
 public class CPSHud extends SimpleTextHudEntry {
 
-	public static final AxoIdentifier ID = AxoIdentifier.of("kronhud", "cpshud");
+	public static final ClientIdentifier ID = ClientIdentifier.of("kronhud", "cpshud");
 
 	private final BooleanOption fromKeybindings = new BooleanOption("cpskeybind", false);
 	private final BooleanOption rmb = new BooleanOption("rightcps", false);
@@ -49,7 +49,7 @@ public class CPSHud extends SimpleTextHudEntry {
 	}
 
 	@Override
-	public AxoIdentifier getId() {
+	public ClientIdentifier getId() {
 		return ID;
 	}
 

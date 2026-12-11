@@ -31,6 +31,6 @@ public class ZombieVillagerModelMixin {
 	private int dolphinclient$zombieVillagerHelmet(int sizeY) {
 		/* yet another barely visible change lol */
 		/* how often does a zombie villager have a helmet??? */
-		return OldAnimationsConfig.isEnabled() && OldAnimationsConfig.instance.zombieVillagerHelmetOffset.get() ? 6 : sizeY;
+		return OldAnimationsConfig.instance.zombieVillagerHelmetOffset.get() ? 6 : sizeY;
 	}
 }

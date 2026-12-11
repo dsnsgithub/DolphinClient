@@ -38,11 +38,11 @@ public abstract class TextureAtlasMixin extends AbstractTexture {
 	private BufferedImage dolphinclient$revertOptiFineMipmapScale(BufferedImage bi, int w2, Operation<BufferedImage> original) {
 		/* i didnt want to do this but i had to */
 		/* optifine breaks mipmapping :/ */
-		return OldAnimationsConfig.isEnabled() ? bi : original.call(bi, w2);
+		return bi;
 	}
 
 	@ModifyArg(method = "loadAndStitch", at = @At(value = "INVOKE", target = "Lnet/minecraft/util/math/MathHelper;log2(I)I", ordinal = 2))
 	private int dolphinclient$oldMipmapScale(int original) {
-		return OldAnimationsConfig.isEnabled() && OldAnimationsConfig.instance.mipmapPrecision.get() ? Integer.MAX_VALUE : original;
+		return OldAnimationsConfig.instance.mipmapPrecision.get() ? Integer.MAX_VALUE : original;
 	}
 }

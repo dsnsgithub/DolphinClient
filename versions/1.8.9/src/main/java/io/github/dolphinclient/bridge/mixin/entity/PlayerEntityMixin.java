@@ -23,10 +23,10 @@
 package io.github.dolphinclient.bridge.mixin.entity;
 
 import com.mojang.authlib.GameProfile;
-import io.github.dolphinclient.bridge.entity.AxoPlayer;
-import io.github.dolphinclient.bridge.item.AxoItem;
-import io.github.dolphinclient.bridge.item.AxoItems;
-import io.github.dolphinclient.bridge.item.AxoPlayerInventory;
+import io.github.dolphinclient.bridge.entity.ClientPlayer;
+import io.github.dolphinclient.bridge.item.ClientItem;
+import io.github.dolphinclient.bridge.item.ClientItems;
+import io.github.dolphinclient.bridge.item.ClientPlayerInventory;
 import net.minecraft.entity.living.player.PlayerEntity;
 import net.minecraft.entity.living.player.PlayerInventory;
 import org.jetbrains.annotations.Nullable;
@@ -34,7 +34,7 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 
 @Mixin(PlayerEntity.class)
-public abstract class PlayerEntityMixin implements AxoPlayer {
+public abstract class PlayerEntityMixin implements ClientPlayer {
 	@Shadow
 	public PlayerInventory inventory;
 
@@ -48,13 +48,13 @@ public abstract class PlayerEntityMixin implements AxoPlayer {
 	public float xpProgress;
 
 	@Override
-	public AxoPlayerInventory br$getInventory() {
+	public ClientPlayerInventory br$getInventory() {
 		return this.inventory;
 	}
 
 	@Override
-	public @Nullable AxoItem br$getProjectileItem() {
-		return AxoItems.ARROW;
+	public @Nullable ClientItem br$getProjectileItem() {
+		return ClientItems.ARROW;
 	}
 
 	@Override

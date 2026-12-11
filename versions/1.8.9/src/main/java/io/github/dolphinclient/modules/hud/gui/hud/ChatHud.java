@@ -26,13 +26,13 @@ package io.github.dolphinclient.modules.hud.gui.hud;
 import java.util.List;
 
 import io.github.dolphinclient.DolphinClientCommon;
-import io.github.axolotlclient.AxolotlClientConfig.api.options.Option;
-import io.github.axolotlclient.AxolotlClientConfig.api.util.Color;
-import io.github.axolotlclient.AxolotlClientConfig.impl.options.BooleanOption;
-import io.github.axolotlclient.AxolotlClientConfig.impl.options.ColorOption;
-import io.github.axolotlclient.AxolotlClientConfig.impl.options.IntegerOption;
-import io.github.dolphinclient.bridge.render.AxoRenderContext;
-import io.github.dolphinclient.bridge.render.AxoWindow;
+import io.github.dolphinclient.config.options.Option;
+import io.github.dolphinclient.config.value.Color;
+import io.github.dolphinclient.config.options.BooleanOption;
+import io.github.dolphinclient.config.options.ColorOption;
+import io.github.dolphinclient.config.options.IntegerOption;
+import io.github.dolphinclient.bridge.render.ClientRenderContext;
+import io.github.dolphinclient.bridge.render.ClientWindow;
 import io.github.dolphinclient.mixin.ChatHudAccessor;
 import io.github.dolphinclient.modules.hud.gui.entry.TextHudEntry;
 import io.github.dolphinclient.modules.hud.util.DrawPosition;
@@ -103,7 +103,7 @@ public class ChatHud extends TextHudEntry {
 	}
 
 	@Override
-	public void render(AxoRenderContext context, float delta) {
+	public void render(ClientRenderContext context, float delta) {
 		long current = System.currentTimeMillis();
 		long diff = current - prevMillis;
 		prevMillis = current;
@@ -188,11 +188,11 @@ public class ChatHud extends TextHudEntry {
 	}
 
 	@Override
-	public void renderComponent(AxoRenderContext context, float delta) {
+	public void renderComponent(ClientRenderContext context, float delta) {
 	}
 
 	@Override
-	public void renderPlaceholderComponent(AxoRenderContext context, float delta) {
+	public void renderPlaceholderComponent(ClientRenderContext context, float delta) {
 		DrawPosition pos = getPos();
 		if (Minecraft.getInstance().player != null) {
 			client.textRenderer.drawWithShadow(Minecraft.getInstance().player.getDisplayName().getFormattedString()
@@ -231,7 +231,7 @@ public class ChatHud extends TextHudEntry {
 	}
 
 	private void applyVanillaPosition() {
-		var window = AxoWindow.getWindow();
+		var window = ClientWindow.getWindow();
 		if (window == null) {
 			return;
 		}

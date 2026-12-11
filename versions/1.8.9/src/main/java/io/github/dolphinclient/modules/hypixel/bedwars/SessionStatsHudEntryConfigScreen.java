@@ -23,19 +23,20 @@
 
 package io.github.dolphinclient.modules.hypixel.bedwars;
 
+import io.github.dolphinclient.config.ui.WidgetScreen;
 import java.util.List;
 
 import io.github.dolphinclient.DolphinClientCommon;
-import io.github.axolotlclient.AxolotlClientConfig.impl.ui.Element;
-import io.github.axolotlclient.AxolotlClientConfig.impl.ui.vanilla.ElementListWidget;
-import io.github.axolotlclient.AxolotlClientConfig.impl.ui.vanilla.widgets.VanillaButtonWidget;
-import io.github.dolphinclient.bridge.impl.AxoRenderContextImpl;
+import io.github.dolphinclient.config.ui.Element;
+import io.github.dolphinclient.config.ui.ElementListWidget;
+import io.github.dolphinclient.config.ui.ButtonWidget;
+import io.github.dolphinclient.bridge.impl.ClientRenderContextImpl;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screen.Screen;
 import net.minecraft.client.resource.language.I18n;
 
 
-public class SessionStatsHudEntryConfigScreen extends io.github.axolotlclient.AxolotlClientConfig.impl.ui.Screen {
+public class SessionStatsHudEntryConfigScreen extends WidgetScreen {
 	private final Screen parent;
 	private final SessionStatisticsOverlay hud = BedwarsMod.getInstance().getSessionStatsOverlay();
 
@@ -59,7 +60,7 @@ public class SessionStatsHudEntryConfigScreen extends io.github.axolotlclient.Ax
 		addDrawableChild(new EntryList(minecraft, width, height, 33, height - 33, 24));
 		addDrawable((mX, mY, partialTick) ->
 			textRenderer.drawWithShadow(getTitle(), width / 2f - textRenderer.getWidth(getTitle()) / 2f, 33 / 2f - textRenderer.fontHeight / 2f, -1));
-		addDrawableChild(new VanillaButtonWidget(width / 2 - 150 / 2, height - 33 / 2 - 20 / 2, 150, 20, I18n.translate("gui.back"), btn -> closeScreen()));
+		addDrawableChild(new ButtonWidget(width / 2 - 150 / 2, height - 33 / 2 - 20 / 2, 150, 20, I18n.translate("gui.back"), btn -> closeScreen()));
 	}
 
 	private class EntryList extends ElementListWidget<ListEntry> {
@@ -68,7 +69,7 @@ public class SessionStatsHudEntryConfigScreen extends io.github.axolotlclient.Ax
 
 		public EntryList(Minecraft minecraft, int width, int height, int top, int bottom, int itemHeight) {
 			super(minecraft, width, height, top, bottom, itemHeight);
-			rowWidth = hud.getEntries().stream().mapToInt(e -> AxoRenderContextImpl.getInstance().br$getFont().br$getWidth(e.name())).max().orElse(100) + 180;
+			rowWidth = hud.getEntries().stream().mapToInt(e -> ClientRenderContextImpl.getInstance().br$getFont().br$getWidth(e.name())).max().orElse(100) + 180;
 			hud.getEntries().forEach(e -> addEntry(new ListEntry(e, this)));
 		}
 
@@ -95,22 +96,22 @@ public class SessionStatsHudEntryConfigScreen extends io.github.axolotlclient.Ax
 	}
 
 	private class ListEntry extends ElementListWidget.Entry<ListEntry> {
-		private final VanillaButtonWidget showHide;
+		private final ButtonWidget showHide;
 		private final SessionStatisticsOverlay.SessionStatsEntry entry;
 		private final EntryList list;
-		private final VanillaButtonWidget up, down;
+		private final ButtonWidget up, down;
 
 		private ListEntry(SessionStatisticsOverlay.SessionStatsEntry entry, EntryList list) {
 			this.entry = entry;
 			this.list = list;
-			showHide = new VanillaButtonWidget(0, 0, 50, 20,
+			showHide = new ButtonWidget(0, 0, 50, 20,
 				entry.enabled().get() ? tr("entry.hide") : tr("entry.show"), btn -> {
 				entry.enabled().toggle();
 				btn.setMessage(entry.enabled().get() ? tr("entry.hide") : tr("entry.show"));
 			});
-			up = new VanillaButtonWidget(0, 0, 50, 20, tr("entry.move_up"), btn ->
+			up = new ButtonWidget(0, 0, 50, 20, tr("entry.move_up"), btn ->
 				minecraft.executeTask(() -> list.moveEntry(this, -1)));
-			down = new VanillaButtonWidget(0, 0, 50, 20, tr("entry.move_down"), btn ->
+			down = new ButtonWidget(0, 0, 50, 20, tr("entry.move_down"), btn ->
 				minecraft.executeTask(() -> list.moveEntry(this, 1)));
 		}
 
@@ -129,7 +130,7 @@ public class SessionStatsHudEntryConfigScreen extends io.github.axolotlclient.Ax
 			down.active = index != size - 1;
 			up.active = index != 0;
 
-			AxoRenderContextImpl.getInstance().br$drawString(entry.name(), x, y + (entryHeight - 4) / 2 - textRenderer.fontHeight / 2, -1);
+			ClientRenderContextImpl.getInstance().br$drawString(entry.name(), x, y + (entryHeight - 4) / 2 - textRenderer.fontHeight / 2, -1);
 			down.render(mouseX, mouseY, partialTick);
 			up.render(mouseX, mouseY, partialTick);
 			showHide.render(mouseX, mouseY, partialTick);

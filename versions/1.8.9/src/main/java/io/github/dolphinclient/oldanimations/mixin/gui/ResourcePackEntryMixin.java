@@ -30,7 +30,7 @@ public class ResourcePackEntryMixin {
 
 	@WrapOperation(method = { "render", "mouseClicked" }, at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/screen/resourcepack/ResourcePackEntry;getFormat()I"))
 	private int dolphinclient$removePackFormatWarning(ResourcePackEntry instance, Operation<Integer> original) {
-		if (OldAnimationsConfig.isEnabled() && OldAnimationsConfig.instance.packFormatWarning.get()) {
+		if (OldAnimationsConfig.instance.packFormatWarning.get()) {
 			/* this will make all packs, including incompatible ones, appear to be compatible */
 			return 1;
 		}

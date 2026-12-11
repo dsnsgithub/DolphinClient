@@ -44,7 +44,7 @@ public abstract class FishingBobberEntityRendererMixin extends EntityRenderer<Fi
 
 	@ModifyArgs(method = "render(Lnet/minecraft/entity/FishingBobberEntity;DDDFF)V", at = @At(value = "INVOKE", target = "Lnet/minecraft/util/math/Vec3d;<init>(DDD)V"))
 	private void dolphinclient$modifyLinePosition(Args args) {
-		if (OldAnimationsConfig.isEnabled() && OldAnimationsConfig.instance.firstPersonPositions.get()) {
+		if (OldAnimationsConfig.instance.firstPersonPositions.get()) {
 			/* modified to match original values from 1.7 */
 			args.set(0, (double) args.get(0) - 0.14D);
 			args.set(2, (double) args.get(2) + 0.45D);
@@ -54,17 +54,17 @@ public abstract class FishingBobberEntityRendererMixin extends EntityRenderer<Fi
 	@ModifyExpressionValue(method = "render(Lnet/minecraft/entity/FishingBobberEntity;DDDFF)V", at = @At(value = "CONSTANT", args = "doubleValue=0.8D"))
 	private double dolphinclient$moveLinePosition(double constant) {
 		/* modified to match original values from 1.7 */
-		return constant + (OldAnimationsConfig.isEnabled() && OldAnimationsConfig.instance.stickRod.get() ? 0.05D : 0.0D);
+		return constant + (OldAnimationsConfig.instance.stickRod.get() ? 0.05D : 0.0D);
 	}
 
 	@WrapOperation(method = "render(Lnet/minecraft/entity/FishingBobberEntity;DDDFF)V", at = @At(value = "INVOKE", target = "Lnet/minecraft/entity/living/player/PlayerEntity;isSneaking()Z"))
 	private boolean dolphinclient$removeSneakTranslation(PlayerEntity instance, Operation<Boolean> original) {
-		return (!OldAnimationsConfig.isEnabled() || !OldAnimationsConfig.instance.stopLineTranslateSneak.get()) && original.call(instance);
+		return (!OldAnimationsConfig.instance.stopLineTranslateSneak.get()) && original.call(instance);
 	}
 
 	@WrapOperation(method = "render(Lnet/minecraft/entity/FishingBobberEntity;DDDFF)V", at = @At(value = "INVOKE", target = "Lnet/minecraft/entity/living/player/PlayerEntity;getEyeHeight()F"))
 	private float dolphinclient$useLerpEyeHeight_Fish(PlayerEntity instance, Operation<Float> original) {
-		if (OldAnimationsConfig.isEnabled() && OldAnimationsConfig.instance.smoothSneaking.get()) {
+		if (OldAnimationsConfig.instance.smoothSneaking.get()) {
 			return PlayerUtil.INSTANCE.getEyeHeight();
 		}
 		return original.call(instance);
@@ -74,7 +74,7 @@ public abstract class FishingBobberEntityRendererMixin extends EntityRenderer<Fi
 	private double dolphinclient$weirdEyeHeightOffset(double original, @Local(argsOnly = true) FishingBobberEntity fishingBobberEntity) {
 		/* this offset is so insignificant to the point where there was like no point in me adding it */
 		/* subtracting here so that the final result is addition */
-		if (OldAnimationsConfig.isEnabled() && OldAnimationsConfig.instance.playerEyeHeightOffset.get()) {
+		if (OldAnimationsConfig.instance.playerEyeHeightOffset.get()) {
 			return original - (fishingBobberEntity.thrower == Minecraft.getInstance().player ? 0.0F : PlayerUtil.INSTANCE.getPlayerEntityEyeHeight());
 		}
 		return original;

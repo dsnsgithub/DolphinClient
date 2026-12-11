@@ -19,7 +19,6 @@
 package io.github.dolphinclient.oldanimations.mixin;
 
 import com.llamalad7.mixinextras.sugar.Local;
-import io.github.dolphinclient.oldanimations.config.OldAnimationsConfig;
 import net.minecraft.client.entity.living.player.ClientPlayerEntity;
 import net.minecraft.client.render.entity.PlayerRenderer;
 import net.minecraft.client.render.model.entity.PlayerModel;
@@ -36,8 +35,6 @@ public abstract class PlayerRendererMixin {
 	private void legarity$fixVehicleArm(ClientPlayerEntity clientPlayerEntity, CallbackInfo ci, @Local PlayerModel playerModel) {
 		/* fixes MC-1349 */
 		/* this is probably the only one of the few bug fixes that im open to adding */
-		if (OldAnimationsConfig.isEnabled()) {
-			playerModel.riding = false;
-		}
+		playerModel.riding = false;
 	}
 }

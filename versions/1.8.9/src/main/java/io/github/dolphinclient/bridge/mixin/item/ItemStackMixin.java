@@ -23,11 +23,11 @@
 package io.github.dolphinclient.bridge.mixin.item;
 
 import com.google.common.base.Preconditions;
-import io.github.dolphinclient.bridge.item.AxoEnchant;
-import io.github.dolphinclient.bridge.item.AxoItem;
-import io.github.dolphinclient.bridge.item.AxoItemStack;
-import io.github.dolphinclient.bridge.item.AxoItems;
-import io.github.dolphinclient.bridge.util.AxoText;
+import io.github.dolphinclient.bridge.item.ClientEnchant;
+import io.github.dolphinclient.bridge.item.ClientItem;
+import io.github.dolphinclient.bridge.item.ClientItemStack;
+import io.github.dolphinclient.bridge.item.ClientItems;
+import io.github.dolphinclient.bridge.util.ClientText;
 import net.minecraft.enchantment.Enchantment;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
@@ -39,7 +39,7 @@ import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.Unique;
 
 @Mixin(ItemStack.class)
-public abstract class ItemStackMixin implements AxoItemStack {
+public abstract class ItemStackMixin implements ClientItemStack {
 	@Shadow
 	public abstract Item getItem();
 
@@ -68,16 +68,16 @@ public abstract class ItemStackMixin implements AxoItemStack {
 	public abstract String getHoverName();
 
 	@Override
-	public AxoItem br$getItem() {
+	public ClientItem br$getItem() {
 		if (size == 0) {
-			return AxoItems.AIR;
+			return ClientItems.AIR;
 		}
 
 		return getItem();
 	}
 
 	@Override
-	public AxoItemStack br$copy() {
+	public ClientItemStack br$copy() {
 		return copy();
 	}
 
@@ -120,14 +120,14 @@ public abstract class ItemStackMixin implements AxoItemStack {
 	}
 
 	@Override
-	public int br$getEnchantment(AxoEnchant enchant) {
+	public int br$getEnchantment(ClientEnchant enchant) {
 		Preconditions.checkArgument(enchant != null, "enchant != null");
 		final var data = dolphinclient$getEnchantment(((Enchantment) enchant).id);
 		return data == null ? 0 : data.getShort("lvl");
 	}
 
 	@Override
-	public void br$setEnchantment(AxoEnchant enchant, int level) {
+	public void br$setEnchantment(ClientEnchant enchant, int level) {
 		Preconditions.checkArgument(enchant != null, "enchant != null");
 		Preconditions.checkArgument(level > 1, "level > 1");
 
@@ -142,7 +142,7 @@ public abstract class ItemStackMixin implements AxoItemStack {
 	}
 
 	@Override
-	public void br$removeEnchantment(AxoEnchant enchant) {
+	public void br$removeEnchantment(ClientEnchant enchant) {
 		final var enchants = getEnchantments();
 		if (enchants == null) {
 			return;
@@ -159,7 +159,7 @@ public abstract class ItemStackMixin implements AxoItemStack {
 	}
 
 	@Override
-	public AxoText br$getHoverName() {
-		return AxoText.literal(getHoverName());
+	public ClientText br$getHoverName() {
+		return ClientText.literal(getHoverName());
 	}
 }

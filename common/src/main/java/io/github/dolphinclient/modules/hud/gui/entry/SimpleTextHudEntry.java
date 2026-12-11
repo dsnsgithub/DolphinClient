@@ -25,14 +25,14 @@ package io.github.dolphinclient.modules.hud.gui.entry;
 import java.util.List;
 import java.util.Locale;
 
-import io.github.axolotlclient.AxolotlClientConfig.api.options.Option;
-import io.github.axolotlclient.AxolotlClientConfig.api.util.Color;
-import io.github.axolotlclient.AxolotlClientConfig.impl.options.BooleanOption;
-import io.github.axolotlclient.AxolotlClientConfig.impl.options.EnumOption;
-import io.github.axolotlclient.AxolotlClientConfig.impl.options.IntegerOption;
-import io.github.axolotlclient.AxolotlClientConfig.impl.options.StringOption;
-import io.github.dolphinclient.bridge.render.AxoRenderContext;
-import io.github.dolphinclient.bridge.util.AxoI18n;
+import io.github.dolphinclient.config.options.Option;
+import io.github.dolphinclient.config.value.Color;
+import io.github.dolphinclient.config.options.BooleanOption;
+import io.github.dolphinclient.config.options.EnumOption;
+import io.github.dolphinclient.config.options.IntegerOption;
+import io.github.dolphinclient.config.options.StringOption;
+import io.github.dolphinclient.bridge.render.ClientRenderContext;
+import io.github.dolphinclient.bridge.util.ClientI18n;
 import io.github.dolphinclient.modules.hud.gui.layout.Justification;
 import io.github.dolphinclient.modules.hud.util.DrawPosition;
 import lombok.RequiredArgsConstructor;
@@ -74,7 +74,7 @@ public abstract class SimpleTextHudEntry extends TextHudEntry {
 	}
 
 	@Override
-	public void renderComponent(AxoRenderContext render, float delta) {
+	public void renderComponent(ClientRenderContext render, float delta) {
 		DrawPosition pos = getContentPos();
 		String value = applyOptions(getValue(), getLabel());
 
@@ -86,7 +86,7 @@ public abstract class SimpleTextHudEntry extends TextHudEntry {
 	}
 
 	@Override
-	public void renderPlaceholderComponent(AxoRenderContext ctx, float delta) {
+	public void renderPlaceholderComponent(ClientRenderContext ctx, float delta) {
 		DrawPosition pos = getContentPos();
 		String value = applyOptions(getPlaceholderValue(), getPlaceholderLabel());
 		int valueWidth = ctx.br$getFont().br$getWidth(value);
@@ -129,7 +129,7 @@ public abstract class SimpleTextHudEntry extends TextHudEntry {
 		String s;
 		if (hasOrder) s = order.get().func.apply(value, desc, separator.get());
 		else s = value;
-		if (showBrackets.get()) return AxoI18n.translate("bracket_format", s);
+		if (showBrackets.get()) return ClientI18n.translate("bracket_format", s);
 		return s;
 	}
 

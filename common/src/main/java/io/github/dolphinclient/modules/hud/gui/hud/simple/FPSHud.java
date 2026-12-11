@@ -22,8 +22,8 @@
 
 package io.github.dolphinclient.modules.hud.gui.hud.simple;
 
-import io.github.dolphinclient.bridge.AxoMinecraftClient;
-import io.github.dolphinclient.bridge.util.AxoIdentifier;
+import io.github.dolphinclient.bridge.MinecraftClientBridge;
+import io.github.dolphinclient.bridge.util.ClientIdentifier;
 import io.github.dolphinclient.modules.hud.gui.entry.SimpleTextHudEntry;
 
 /**
@@ -35,20 +35,20 @@ import io.github.dolphinclient.modules.hud.gui.entry.SimpleTextHudEntry;
 
 public class FPSHud extends SimpleTextHudEntry {
 
-	public static final AxoIdentifier ID = AxoIdentifier.of("kronhud", "fpshud");
+	public static final ClientIdentifier ID = ClientIdentifier.of("kronhud", "fpshud");
 
 	public FPSHud() {
 		super(true);
 	}
 
 	@Override
-	public AxoIdentifier getId() {
+	public ClientIdentifier getId() {
 		return ID;
 	}
 
 	@Override
 	public String getValue() {
-		return String.valueOf(AxoMinecraftClient.getCurrentFps());
+		return String.valueOf(MinecraftClientBridge.getCurrentFps());
 	}
 
 	@Override

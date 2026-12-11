@@ -26,12 +26,12 @@ package io.github.dolphinclient.modules.hud.gui.hud.vanilla;
 import java.util.List;
 
 import io.github.dolphinclient.DolphinClientCommon;
-import io.github.axolotlclient.AxolotlClientConfig.api.options.Option;
-import io.github.axolotlclient.AxolotlClientConfig.impl.options.BooleanOption;
-import io.github.axolotlclient.AxolotlClientConfig.impl.options.EnumOption;
+import io.github.dolphinclient.config.options.Option;
+import io.github.dolphinclient.config.options.BooleanOption;
+import io.github.dolphinclient.config.options.EnumOption;
 import io.github.dolphinclient.bridge.BridgeVersion;
-import io.github.dolphinclient.bridge.render.AxoRenderContext;
-import io.github.dolphinclient.bridge.util.AxoIdentifier;
+import io.github.dolphinclient.bridge.render.ClientRenderContext;
+import io.github.dolphinclient.bridge.util.ClientIdentifier;
 import io.github.dolphinclient.modules.hud.gui.component.DynamicallyPositionable;
 import io.github.dolphinclient.modules.hud.gui.entry.BoxHudEntry;
 import io.github.dolphinclient.modules.hud.gui.layout.AnchorPoint;
@@ -39,7 +39,7 @@ import io.github.dolphinclient.modules.hud.util.DefaultOptions;
 import net.fabricmc.loader.api.FabricLoader;
 
 public class SubtitlesHudHud extends BoxHudEntry implements DynamicallyPositionable {
-	public static final AxoIdentifier ID = AxoIdentifier.of(DolphinClientCommon.MODID, "subtitleshud");
+	public static final ClientIdentifier ID = ClientIdentifier.of(DolphinClientCommon.MODID, "subtitleshud");
 	private final EnumOption<AnchorPoint> anchor = DefaultOptions.getAnchorPoint(AnchorPoint.BOTTOM_RIGHT, this);
 	// only relevant to 1.8.9
 	private static final boolean SOUNDFIX_INSTALLED = FabricLoader.getInstance().isModLoaded("soundfix");
@@ -60,20 +60,20 @@ public class SubtitlesHudHud extends BoxHudEntry implements DynamicallyPositiona
 	}
 
 	@Override
-	public void render(AxoRenderContext ctx, float delta) {
+	public void render(ClientRenderContext ctx, float delta) {
 	}
 
-	public void renderHud(AxoRenderContext ctx, float delta) {
+	public void renderHud(ClientRenderContext ctx, float delta) {
 		super.render(ctx, delta);
 	}
 
 	@Override
-	public void renderComponent(AxoRenderContext ctx, float delta) {
+	public void renderComponent(ClientRenderContext ctx, float delta) {
 		// handled externally
 	}
 
 	@Override
-	public void renderPlaceholder(AxoRenderContext ctx, float delta) {
+	public void renderPlaceholder(ClientRenderContext ctx, float delta) {
 		if (BridgeVersion.V1_8.isCurrent() && !SOUNDFIX_INSTALLED) {
 			hovered = false;
 			return;
@@ -96,7 +96,7 @@ public class SubtitlesHudHud extends BoxHudEntry implements DynamicallyPositiona
 	}
 
 	@Override
-	public void renderPlaceholderComponent(AxoRenderContext ctx, float delta) {
+	public void renderPlaceholderComponent(ClientRenderContext ctx, float delta) {
 		ctx.br$drawCenteredString(getName(), getContentX() + getContentWidth() / 2, getContentY() + getContentHeight() / 2 - ctx.br$getFont().br$getFontHeight()/2 + 1, -1);
 	}
 
@@ -109,7 +109,7 @@ public class SubtitlesHudHud extends BoxHudEntry implements DynamicallyPositiona
 	}
 
 	@Override
-	public AxoIdentifier getId() {
+	public ClientIdentifier getId() {
 		return ID;
 	}
 

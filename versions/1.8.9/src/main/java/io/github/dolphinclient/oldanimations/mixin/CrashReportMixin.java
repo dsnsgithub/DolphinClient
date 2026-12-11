@@ -33,7 +33,7 @@ public class CrashReportMixin {
 
 	@WrapOperation(method = "fillSystemDetails", at = @At(value = "INVOKE", target = "Lnet/minecraft/util/crash/CrashReportCategory;add(Ljava/lang/String;Ljava/util/concurrent/Callable;)V", ordinal = 0))
 	private void dolphinclient$spoofCrashVersion(CrashReportCategory instance, String string, Callable<String> callable, Operation<Void> original) {
-		if (OldAnimationsConfig.isEnabled() && OldAnimationsConfig.instance.show1_7_10.get()) {
+		if (OldAnimationsConfig.instance.show1_7_10.get()) {
 			/* blame me for any future confusions ;) */
 			/* on a real note, this injection is kinda poop */
 			callable = () -> "1.7.10";

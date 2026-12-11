@@ -22,8 +22,8 @@
 
 package io.github.dolphinclient.util;
 
-import io.github.axolotlclient.AxolotlClientConfig.api.util.Color;
-import io.github.axolotlclient.AxolotlClientConfig.api.util.Colors;
+import io.github.dolphinclient.config.value.Color;
+import io.github.dolphinclient.config.value.Colors;
 import lombok.experimental.UtilityClass;
 
 @UtilityClass

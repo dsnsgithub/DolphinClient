@@ -25,9 +25,9 @@ package io.github.dolphinclient.bridge.mixin.world;
 import java.util.Collections;
 import java.util.List;
 
-import io.github.dolphinclient.bridge.entity.AxoPlayer;
+import io.github.dolphinclient.bridge.entity.ClientPlayer;
 import io.github.dolphinclient.bridge.math.Vec3;
-import io.github.dolphinclient.bridge.world.AxoWorld;
+import io.github.dolphinclient.bridge.world.WorldBridge;
 import net.minecraft.entity.living.player.PlayerEntity;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.World;
@@ -40,7 +40,7 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 
 @Mixin(World.class)
-public abstract class WorldMixin implements AxoWorld {
+public abstract class WorldMixin implements WorldBridge {
 	@Shadow
 	public abstract long getTimeOfDay();
 
@@ -61,7 +61,7 @@ public abstract class WorldMixin implements AxoWorld {
 	}
 
 	@Override
-	public List<? extends AxoPlayer> br$getPlayers() {
+	public List<? extends ClientPlayer> br$getPlayers() {
 		return Collections.unmodifiableList(this.players);
 	}
 

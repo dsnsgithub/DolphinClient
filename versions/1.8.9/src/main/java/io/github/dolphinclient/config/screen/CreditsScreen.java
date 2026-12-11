@@ -23,16 +23,17 @@
 
 package io.github.dolphinclient.config.screen;
 
+import io.github.dolphinclient.config.ui.WidgetScreen;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 
 import io.github.dolphinclient.DolphinClient;
-import io.github.axolotlclient.AxolotlClientConfig.impl.ui.Element;
-import io.github.axolotlclient.AxolotlClientConfig.impl.ui.vanilla.ElementListWidget;
-import io.github.axolotlclient.AxolotlClientConfig.impl.ui.vanilla.widgets.PlainTextButtonWidget;
-import io.github.axolotlclient.AxolotlClientConfig.impl.ui.vanilla.widgets.VanillaButtonWidget;
-import io.github.dolphinclient.bridge.util.AxoText;
+import io.github.dolphinclient.config.ui.Element;
+import io.github.dolphinclient.config.ui.ElementListWidget;
+import io.github.dolphinclient.config.ui.PlainTextButtonWidget;
+import io.github.dolphinclient.config.ui.ButtonWidget;
+import io.github.dolphinclient.bridge.util.ClientText;
 import io.github.dolphinclient.credits.Credits;
 import io.github.dolphinclient.util.DrawUtil;
 import io.github.dolphinclient.util.RenderUtil;
@@ -48,7 +49,7 @@ import net.minecraft.text.LiteralText;
 import net.minecraft.text.Style;
 import net.minecraft.text.Text;
 
-public class CreditsScreen extends io.github.axolotlclient.AxolotlClientConfig.impl.ui.Screen {
+public class CreditsScreen extends WidgetScreen {
 
 	public static final HashMap<String, String[]> externalModuleCredits = new HashMap<>();
 	private final Screen parent;
@@ -84,10 +85,10 @@ public class CreditsScreen extends io.github.axolotlclient.AxolotlClientConfig.i
 	public void init() {
 		addDrawableChild(new CreditsList(minecraft, width, height, height - 33 - 33, 33, 25));
 
-		var back = addDrawableChild(new VanillaButtonWidget(width / 2 - 75, height - 33 / 2 - 20 / 2, 150, 20,
+		var back = addDrawableChild(new ButtonWidget(width / 2 - 75, height - 33 / 2 - 20 / 2, 150, 20,
 			I18n.translate("gui.back"), buttonWidget -> closeScreen()));
 
-		addDrawableChild(new VanillaButtonWidget(6, back.getY(), 100, 20, I18n.translate("creditsBGM") + ": "
+		addDrawableChild(new ButtonWidget(6, back.getY(), 100, 20, I18n.translate("creditsBGM") + ": "
 			+ I18n.translate(DolphinClient.config().creditsBGM.get() ? "options.on" : "options.off"),
 			buttonWidget -> {
 				DolphinClient.config().creditsBGM.toggle();
@@ -145,19 +146,20 @@ public class CreditsScreen extends io.github.axolotlclient.AxolotlClientConfig.i
 
 		private final String name;
 		private final String[] things;
-		private final VanillaButtonWidget c;
+		private final ButtonWidget c;
 
 		public Credit(String name, String... things) {
 			this.name = name;
 			this.things = things;
-			c = new VanillaButtonWidget(0, 0, 200, 20, name, buttonWidget -> minecraft.openScreen(new CreditOverlay(this))) {
+			c = new ButtonWidget(0, 0, 200, 20, name, buttonWidget -> minecraft.openScreen(new CreditOverlay(this))) {
 				@Override
 				protected void drawWidget(int mouseX, int mouseY, float delta) {
 					if (isHovered()) {
 						RenderUtil.drawOutline(getX(), getY(), getWidth(), getHeight(), ClientColors.ERROR.toInt());
 					}
 					var i = this.active ? (isHovered() ? ClientColors.SELECTOR_RED : ClientColors.WHITE) : ClientColors.GRAY;
-					this.drawScrollingText(textRenderer, 2, i);
+					DrawUtil.drawScrollableText(textRenderer, getMessage(), getX() + 2, getY(),
+						getX() + getWidth() - 2, getY() + getHeight(), i.toInt());
 				}
 			};
 		}
@@ -175,7 +177,7 @@ public class CreditsScreen extends io.github.axolotlclient.AxolotlClientConfig.i
 		}
 	}
 
-	private class CreditOverlay extends io.github.axolotlclient.AxolotlClientConfig.impl.ui.Screen {
+	private class CreditOverlay extends WidgetScreen {
 		private final Credit credit;
 		private final List<Runnable> lines = new ArrayList<>();
 
@@ -196,8 +198,8 @@ public class CreditsScreen extends io.github.axolotlclient.AxolotlClientConfig.i
 				int textWidth = textRenderer.br$getWidth(t);
 				if (t.startsWith("http")) {
 					addDrawableChild(new PlainTextButtonWidget(width / 2 - textWidth / 2, startY, textWidth, 12,
-						((Text) AxoText.literal(t).br$color(ClientColors.SELECTOR_GREEN)).getFormattedString(), btn ->
-						handleClickEvent(new LiteralText("").setStyle(new Style().setClickEvent(new ClickEvent(ClickEvent.Action.OPEN_URL, t)))), textRenderer));
+						((Text) ClientText.literal(t).br$color(ClientColors.SELECTOR_GREEN)).getFormattedString(), btn ->
+						handleClickEvent(new LiteralText("").setStyle(new Style().setClickEvent(new ClickEvent(ClickEvent.Action.OPEN_URL, t))))));
 				} else {
 					int y = startY;
 					lines.add(() -> textRenderer.draw(t, width / 2 - textWidth / 2, y,
@@ -205,7 +207,7 @@ public class CreditsScreen extends io.github.axolotlclient.AxolotlClientConfig.i
 				}
 				startY += 12;
 			}
-			addDrawableChild(new VanillaButtonWidget(width / 2 - 75, height - 33 / 2 - 10, 150, 20, I18n.translate("gui.back"), buttonWidget -> closeScreen()));
+			addDrawableChild(new ButtonWidget(width / 2 - 75, height - 33 / 2 - 10, 150, 20, I18n.translate("gui.back"), buttonWidget -> closeScreen()));
 		}
 
 		@Override

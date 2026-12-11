@@ -22,8 +22,8 @@
 
 package io.github.dolphinclient.modules.hud.gui.layout;
 
-import io.github.dolphinclient.bridge.AxoMinecraftClient;
-import io.github.dolphinclient.bridge.util.AxoText;
+import io.github.dolphinclient.bridge.MinecraftClientBridge;
+import io.github.dolphinclient.bridge.util.ClientText;
 import lombok.AllArgsConstructor;
 
 /**
@@ -38,11 +38,11 @@ public enum Justification {
 
 	LEFT, CENTER, RIGHT;
 
-	public int getXOffset(AxoText text, int width) {
+	public int getXOffset(ClientText text, int width) {
 		if (this == LEFT) {
 			return 0;
 		}
-		return getXOffset(AxoMinecraftClient.getInstance().br$getFont().br$getWidth(text), width);
+		return getXOffset(MinecraftClientBridge.getInstance().br$getFont().br$getWidth(text), width);
 	}
 
 	public int getXOffset(int textWidth, int width) {
@@ -59,6 +59,6 @@ public enum Justification {
 		if (this == LEFT) {
 			return 0;
 		}
-		return getXOffset(AxoMinecraftClient.getInstance().br$getFont().br$getWidth(text), width);
+		return getXOffset(MinecraftClientBridge.getInstance().br$getFont().br$getWidth(text), width);
 	}
 }

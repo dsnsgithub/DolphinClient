@@ -25,7 +25,7 @@ package io.github.dolphinclient.modules.hypixel.bedwars.upgrades;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-import io.github.dolphinclient.bridge.render.AxoRenderContext;
+import io.github.dolphinclient.bridge.render.ClientRenderContext;
 import io.github.dolphinclient.modules.hypixel.bedwars.BedwarsMessages;
 import io.github.dolphinclient.modules.hypixel.bedwars.BedwarsMode;
 import lombok.Getter;
@@ -53,7 +53,7 @@ public abstract class TeamUpgrade {
 		return BedwarsMessages.matched(regex, unformatedMessage, matcher -> onMatch(this, matcher));
 	}
 
-	public abstract void draw(AxoRenderContext context, int x, int y, int width, int height);
+	public abstract void draw(ClientRenderContext context, int x, int y, int width, int height);
 
 	public boolean isMultiUpgrade() {
 		// Basically only trap

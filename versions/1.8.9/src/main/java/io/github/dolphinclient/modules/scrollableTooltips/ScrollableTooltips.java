@@ -26,9 +26,9 @@ package io.github.dolphinclient.modules.scrollableTooltips;
 import java.util.List;
 
 import io.github.dolphinclient.DolphinClient;
-import io.github.axolotlclient.AxolotlClientConfig.api.options.OptionCategory;
-import io.github.axolotlclient.AxolotlClientConfig.impl.options.BooleanOption;
-import io.github.axolotlclient.AxolotlClientConfig.impl.options.IntegerOption;
+import io.github.dolphinclient.config.options.OptionCategory;
+import io.github.dolphinclient.config.options.BooleanOption;
+import io.github.dolphinclient.config.options.IntegerOption;
 import io.github.dolphinclient.modules.AbstractModule;
 import io.github.dolphinclient.util.Util;
 import lombok.Getter;

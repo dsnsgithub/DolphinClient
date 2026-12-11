@@ -26,13 +26,13 @@ import java.io.BufferedReader;
 import java.io.InputStream;
 import java.io.InputStreamReader;
 
-import io.github.dolphinclient.bridge.resource.AxoResource;
+import io.github.dolphinclient.bridge.resource.ClientResource;
 import net.minecraft.client.resource.Resource;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 
 @Mixin(Resource.class)
-public interface ResourceMixin extends AxoResource {
+public interface ResourceMixin extends ClientResource {
 
 	@Shadow
 	InputStream asStream();

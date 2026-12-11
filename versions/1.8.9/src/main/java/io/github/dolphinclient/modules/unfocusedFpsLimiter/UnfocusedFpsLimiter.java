@@ -26,10 +26,10 @@ package io.github.dolphinclient.modules.unfocusedFpsLimiter;
 import java.util.concurrent.locks.LockSupport;
 
 import io.github.dolphinclient.DolphinClient;
-import io.github.axolotlclient.AxolotlClientConfig.api.options.OptionCategory;
-import io.github.axolotlclient.AxolotlClientConfig.impl.options.BooleanOption;
-import io.github.axolotlclient.AxolotlClientConfig.impl.options.FloatOption;
-import io.github.axolotlclient.AxolotlClientConfig.impl.options.IntegerOption;
+import io.github.dolphinclient.config.options.OptionCategory;
+import io.github.dolphinclient.config.options.BooleanOption;
+import io.github.dolphinclient.config.options.FloatOption;
+import io.github.dolphinclient.config.options.IntegerOption;
 import io.github.dolphinclient.modules.AbstractModule;
 import lombok.Getter;
 import net.minecraft.client.Minecraft;

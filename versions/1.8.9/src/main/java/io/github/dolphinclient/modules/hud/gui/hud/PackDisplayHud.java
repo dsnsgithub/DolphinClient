@@ -29,10 +29,10 @@ import java.util.List;
 import java.util.concurrent.atomic.AtomicInteger;
 
 import io.github.dolphinclient.DolphinClientCommon;
-import io.github.axolotlclient.AxolotlClientConfig.api.options.Option;
-import io.github.axolotlclient.AxolotlClientConfig.impl.options.BooleanOption;
-import io.github.dolphinclient.bridge.impl.AxoRenderContextImpl;
-import io.github.dolphinclient.bridge.render.AxoRenderContext;
+import io.github.dolphinclient.config.options.Option;
+import io.github.dolphinclient.config.options.BooleanOption;
+import io.github.dolphinclient.bridge.impl.ClientRenderContextImpl;
+import io.github.dolphinclient.bridge.render.ClientRenderContext;
 import io.github.dolphinclient.modules.hud.gui.entry.TextHudEntry;
 import io.github.dolphinclient.modules.hud.util.DrawPosition;
 import lombok.Getter;
@@ -66,7 +66,7 @@ public class PackDisplayHud extends TextHudEntry {
 	}
 
 	@Override
-	public void renderComponent(AxoRenderContext context, float f) {
+	public void renderComponent(ClientRenderContext context, float f) {
 		DrawPosition pos = getContentPos();
 
 		if (widgets.isEmpty())
@@ -111,7 +111,7 @@ public class PackDisplayHud extends TextHudEntry {
 	}
 
 	@Override
-	public void renderPlaceholderComponent(AxoRenderContext context, float delta) {
+	public void renderPlaceholderComponent(ClientRenderContext context, float delta) {
 		boolean updateBounds = false;
 		if (getContentHeight() < 18) {
 			setContentHeight(18);
@@ -164,7 +164,7 @@ public class PackDisplayHud extends TextHudEntry {
 				GlStateManager.bindTexture(texture);
 				GuiElement.drawTexture(x, y, 0, 0, 16, 16, 16, 16);
 			}
-			AxoRenderContextImpl.getInstance().br$drawString(name, x + 18, y + 16 / 2 - 9 / 2, textColor.get().toInt(), shadow.get());
+			ClientRenderContextImpl.getInstance().br$drawString(name, x + 18, y + 16 / 2 - 9 / 2, textColor.get().toInt(), shadow.get());
 		}
 	}
 }

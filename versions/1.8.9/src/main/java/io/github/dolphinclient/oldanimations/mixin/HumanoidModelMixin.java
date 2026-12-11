@@ -45,14 +45,14 @@ public abstract class HumanoidModelMixin {
 		)
 	)
 	private void dolphinclient$oldArmPosition(float limbSwing, float limbSwingAmount, float ageInTicks, float netHeadYaw, float headPitch, float scaleFactor, Entity entityIn, CallbackInfo ci) {
-		if (OldAnimationsConfig.isEnabled() && OldAnimationsConfig.instance.blockingArm.get()) {
+		if (OldAnimationsConfig.instance.blockingArm.get()) {
 			rightArm.rotationY = 0.0f;
 		}
 	}
 
 	@WrapOperation(method = "render", at = @At(value = "INVOKE", target = "Lnet/minecraft/entity/Entity;isSneaking()Z"))
 	private boolean dolphinclient$disableSneakTranslation(Entity instance, Operation<Boolean> original) {
-		if (OldAnimationsConfig.isEnabled() && OldAnimationsConfig.instance.thirdPersonSneaking.get()) {
+		if (OldAnimationsConfig.instance.thirdPersonSneaking.get()) {
 			/* we need to remove the sneaking offset since we will be using our own */
 			return false;
 		}

@@ -18,20 +18,19 @@
 
 package io.github.dolphinclient.oldanimations.config;
 
-import java.util.function.BooleanSupplier;
+import java.util.List;
 
-import io.github.axolotlclient.AxolotlClientConfig.api.options.OptionCategory;
-import io.github.axolotlclient.AxolotlClientConfig.impl.options.BooleanOption;
+import io.github.dolphinclient.config.options.OptionCategory;
+import io.github.dolphinclient.config.options.BooleanOption;
 import io.github.dolphinclient.oldanimations.OldAnimations;
 import lombok.Getter;
-import net.minecraft.client.Minecraft;
 import net.ornithemc.osl.lifecycle.api.client.MinecraftClientEvents;
 
 public class OldAnimationsConfig {
 
 	private boolean configLoaded;
 
-	public static OldAnimationsConfig instance = new OldAnimationsConfig();
+	public static final OldAnimationsConfig instance = new OldAnimationsConfig();
 
 	/* reloading resources does not reload certain niche things like the potion color cache */
 	public boolean reloadPotionColors;
@@ -184,52 +183,16 @@ public class OldAnimationsConfig {
 	public final BooleanOption fastGrassItem = new BooleanOption("fastGrassItem", true);
 	public final BooleanOption framedItemRotationOffset = new BooleanOption("framedItemRotationOffset", true);
 
-	private final BooleanSupplier[] suppliers = new BooleanSupplier[]{
-		skullModel::get,
-		fastGrass::get,
-		fire::get,
-		oldJumpBoostPotionColor::get,
-		fastSmoothLighting::get,
-		modelShadeAndAmbientOcclusion::get,
-		fenceGateItemModel::get,
-		fenceGateWallMode::get,
-		itemModelSideQuadRendering::get,
-		opaqueLeavesTextures::get,
-		guiBlockItemsMipmap::get,
-		mipmapPrecision::get,
-//		creeperOffset::get,
-//		zombieVillagerHelmetOffset::get,
-		inventoryPressurePlateDimensions::get,
-		mipmapAllBlocks::get,
-		trapDoorItemPosition::get
-	};
-	private final boolean[] previousStates = {
-		skullModel.get(),
-		fastGrass.get(),
-		fire.get(),
-		oldJumpBoostPotionColor.get(),
-		fastSmoothLighting.get(),
-		modelShadeAndAmbientOcclusion.get(),
-		fenceGateItemModel.get(),
-		fenceGateWallMode.get(),
-		itemModelSideQuadRendering.get(),
-		opaqueLeavesTextures.get(),
-		guiBlockItemsMipmap.get(),
-		mipmapPrecision.get(),
-//		creeperOffset.get(),
-//		zombieVillagerHelmetOffset.get(),
-		inventoryPressurePlateDimensions.get(),
-		mipmapAllBlocks.get(),
-		trapDoorItemPosition.get()
-	};
-
-	/**
-	 * The 1.7 features no longer have a master switch: every one of them is
-	 * individually configurable, which makes a global toggle redundant.
-	 */
-	public static boolean isEnabled() {
-		return true;
-	}
+	private final List<BooleanOption> resourceOptions = List.of(
+		skullModel, fire, fenceGateItemModel, itemModelSideQuadRendering, guiBlockItemsMipmap,
+		mipmapPrecision, modelShadeAndAmbientOcclusion, inventoryPressurePlateDimensions, mipmapAllBlocks, trapDoorItemPosition
+	);
+	private final List<BooleanOption> worldOptions = List.of(
+		fastGrass, fastSmoothLighting, fenceGateWallMode, opaqueLeavesTextures
+	);
+	private int resourceState;
+	private int worldState;
+	private boolean potionState;
 
 	public void initConfig() {
 		category.add(blockingItemUsing);
@@ -420,40 +383,38 @@ public class OldAnimationsConfig {
 			return;
 		}
 		configLoaded = true;
-		/* attempt to prevent calling resourcereload during game init */
-		for (int i = 0; i < suppliers.length; i++) {
-			previousStates[i] = suppliers[i].getAsBoolean();
-		}
+		resourceState = optionStates(resourceOptions);
+		worldState = optionStates(worldOptions);
+		potionState = oldJumpBoostPotionColor.get();
 	}
 
-	//todo: rewrite this to be more readable. also need to better document whats going on here
+	private static int optionStates(List<BooleanOption> options) {
+		int state = 0;
+		for (var option : options) {
+			state = (state << 1) | (option.get() ? 1 : 0);
+		}
+		return state;
+	}
+
 	private void reloadResources() {
 		MinecraftClientEvents.TICK_END.register(client -> {
 			if (!configLoaded) {
 				return;
 			}
-			boolean needsReload = false;
-			boolean reloadPotionCache = false;
-			boolean reloadWorld = false;
-			for (int i = 0; i < suppliers.length; i++) {
-				boolean current = suppliers[i].getAsBoolean();
-				if (current != previousStates[i]) {
-					previousStates[i] = current;
-					if (i == 3) {
-						reloadPotionCache = true;
-					} else if (i == 1 || i == 4 || i == 7 || i == 9) {
-						reloadWorld = true;
-					} else {
-						needsReload = true;
-					}
-				}
-			}
-			if (needsReload) {
-				Minecraft.getInstance().reloadResources();
-				reloadPotionColors = true;
-			} else {
-				if (reloadPotionCache) reloadPotionColors = true;
-				if (reloadWorld) Minecraft.getInstance().worldRenderer.reload();
+			int resources = optionStates(resourceOptions);
+			int world = optionStates(worldOptions);
+			boolean potion = oldJumpBoostPotionColor.get();
+			boolean reloadResources = resources != resourceState;
+			boolean reloadWorld = world != worldState;
+
+			reloadPotionColors |= reloadResources || potion != potionState;
+			resourceState = resources;
+			worldState = world;
+			potionState = potion;
+			if (reloadResources) {
+				client.reloadResources();
+			} else if (reloadWorld) {
+				client.worldRenderer.reload();
 			}
 		});
 	}

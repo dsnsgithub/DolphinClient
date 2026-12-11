@@ -34,10 +34,10 @@ import java.util.regex.Pattern;
 import java.util.stream.Collectors;
 
 import io.github.dolphinclient.DolphinClientCommon;
-import io.github.axolotlclient.AxolotlClientConfig.api.options.OptionCategory;
-import io.github.axolotlclient.AxolotlClientConfig.impl.options.BooleanOption;
-import io.github.axolotlclient.AxolotlClientConfig.impl.options.StringArrayOption;
-import io.github.dolphinclient.bridge.AxoMinecraftClient;
+import io.github.dolphinclient.config.options.OptionCategory;
+import io.github.dolphinclient.config.options.BooleanOption;
+import io.github.dolphinclient.config.options.StringArrayOption;
+import io.github.dolphinclient.bridge.MinecraftClientBridge;
 import io.github.dolphinclient.bridge.PlatformDispatch;
 import io.github.dolphinclient.util.ThreadExecuter;
 import io.github.dolphinclient.util.options.GenericOption;
@@ -60,9 +60,9 @@ public class AutoBoop implements AbstractHypixelMod {
 				if (FilterListMode.fromId(filterListMode.get())
 					.getFunc().apply(player, filters)) {
 					CompletableFuture.runAsync(() -> {
-						AxoMinecraftClient.getInstance().br$sendToServer("/boop " + player);
+						MinecraftClientBridge.getInstance().br$sendToServer("/boop " + player);
 						DolphinClientCommon.getInstance().getLogger().info("Booped " + player);
-					}, CompletableFuture.delayedExecutor(1, TimeUnit.SECONDS, AxoMinecraftClient.getInstance()));
+					}, CompletableFuture.delayedExecutor(1, TimeUnit.SECONDS, MinecraftClientBridge.getInstance()));
 				}
 			}
 		});

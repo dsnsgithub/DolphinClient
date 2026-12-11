@@ -21,7 +21,6 @@
 		"issues": "https://github.com/dsnsgithub/DolphinClient/issues"
 	},
 	"license": "LGPL-3.0-or-later",
-	"icon": "assets/dolphinclient/icon.png",
 	"environment": "client",
 	"entrypoints": {
 	},
@@ -29,8 +28,7 @@
 		"modmenu": {
 			"parent": {
 				"id": "dolphinclient",
-				"name": "DolphinClient",
-				"icon": "assets/dolphinclient/icon.png"
+				"name": "DolphinClient"
 			},
 			"badges": ["library"]
 		}

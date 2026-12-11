@@ -24,9 +24,9 @@ package io.github.dolphinclient.modules.hypixel;
 
 import java.util.regex.Pattern;
 
-import io.github.axolotlclient.AxolotlClientConfig.api.options.OptionCategory;
-import io.github.axolotlclient.AxolotlClientConfig.impl.options.BooleanOption;
-import io.github.dolphinclient.bridge.AxoMinecraftClient;
+import io.github.dolphinclient.config.options.OptionCategory;
+import io.github.dolphinclient.config.options.BooleanOption;
+import io.github.dolphinclient.bridge.MinecraftClientBridge;
 import io.github.dolphinclient.bridge.events.Events;
 import io.github.dolphinclient.bridge.events.types.ReceiveChatMessageEvent;
 import lombok.Getter;
@@ -63,8 +63,8 @@ public class AutoTip implements AbstractHypixelMod {
 	@Override
 	public void tick() {
 		if (init) {
-			final var client = AxoMinecraftClient.getInstance();
-			final var serverAddress = AxoMinecraftClient.getInstance().br$getServerAddress();
+			final var client = MinecraftClientBridge.getInstance();
+			final var serverAddress = MinecraftClientBridge.getInstance().br$getServerAddress();
 			final var isHypixel = serverAddress != null && serverAddress.contains("hypixel");
 
 			if (System.currentTimeMillis() - lastTime > 1200000 && isHypixel && enabled.get() && client.br$getPlayer() != null) {

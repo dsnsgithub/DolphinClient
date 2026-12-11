@@ -27,12 +27,12 @@ import java.text.NumberFormat;
 import java.util.List;
 import java.util.Objects;
 
-import io.github.axolotlclient.AxolotlClientConfig.api.options.Option;
-import io.github.axolotlclient.AxolotlClientConfig.impl.options.BooleanOption;
-import io.github.dolphinclient.bridge.entity.AxoEntity;
-import io.github.dolphinclient.bridge.entity.AxoPlayer;
+import io.github.dolphinclient.config.options.Option;
+import io.github.dolphinclient.config.options.BooleanOption;
+import io.github.dolphinclient.bridge.entity.ClientEntity;
+import io.github.dolphinclient.bridge.entity.ClientPlayer;
 import io.github.dolphinclient.bridge.math.Vec3;
-import io.github.dolphinclient.bridge.util.AxoIdentifier;
+import io.github.dolphinclient.bridge.util.ClientIdentifier;
 import io.github.dolphinclient.modules.hud.gui.entry.SimpleTextHudEntry;
 
 /**
@@ -42,7 +42,7 @@ import io.github.dolphinclient.modules.hud.gui.entry.SimpleTextHudEntry;
  * <p>License: GPL-3.0</p>
  */
 public class SpeedHud extends SimpleTextHudEntry {
-	private static final AxoIdentifier ID = AxoIdentifier.of("kronhud", "speedhud");
+	private static final ClientIdentifier ID = ClientIdentifier.of("kronhud", "speedhud");
 	private final static NumberFormat FORMATTER = new DecimalFormat("#0.00");
 	private final BooleanOption horizontal = new BooleanOption("horizontal", true);
 
@@ -51,7 +51,7 @@ public class SpeedHud extends SimpleTextHudEntry {
 	}
 
 	@Override
-	public AxoIdentifier getId() {
+	public ClientIdentifier getId() {
 		return ID;
 	}
 
@@ -64,13 +64,13 @@ public class SpeedHud extends SimpleTextHudEntry {
 
 	@Override
 	public String getValue() {
-		AxoPlayer player = client.br$getPlayer();
+		ClientPlayer player = client.br$getPlayer();
 
 		if (player == null) {
 			return getPlaceholderValue();
 		}
 
-		AxoEntity entity = Objects.requireNonNullElse(player.br$getVehicle(), player);
+		ClientEntity entity = Objects.requireNonNullElse(player.br$getVehicle(), player);
 
 		Vec3 vec = entity.br$getVelocity();
 		if (horizontal.get() || entity.br$isOnGround() && vec.y() < 0) {

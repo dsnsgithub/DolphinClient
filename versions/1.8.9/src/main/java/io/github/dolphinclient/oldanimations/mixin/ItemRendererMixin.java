@@ -110,9 +110,6 @@ public abstract class ItemRendererMixin {
 
 	@ModifyArgs(method = "applyNormal", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/render/vertex/BufferBuilder;postNormal(FFF)V"))
 	private void dolphinclient$modifyNormals(Args args) {
-		if (!OldAnimationsConfig.isEnabled()) {
-			return;
-		}
 		if (dolphinclient$model == null || dolphinclient$model.isGui3d()) {
 			/* please dont crash ;-; */
 			return;
@@ -124,10 +121,6 @@ public abstract class ItemRendererMixin {
 
 	@ModifyExpressionValue(method = "render(Lnet/minecraft/client/resource/model/BakedModel;ILnet/minecraft/item/ItemStack;)V", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/resource/model/BakedModel;getQuads()Ljava/util/List;"))
 	private List<BakedQuad> dolphinclient$changeToSprite(List<BakedQuad> quads, @Local(argsOnly = true) BakedModel model) {
-		if (!OldAnimationsConfig.isEnabled()) {
-			return quads;
-		}
-
 		if (!model.isGui3d() && (dolphinclient$transform == ModelTransformations.Type.GUI || dolphinclient$shouldBeSpriteOrSwapNormal(false))) {
 			/* this is the easiest way to have fast items with the 1.8 model system */
 			/* even forge does this xD */
@@ -144,27 +137,23 @@ public abstract class ItemRendererMixin {
 
 	@ModifyArg(method = "renderItem", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/render/entity/ItemRenderer;renderEnchantmentGlint(Lnet/minecraft/client/resource/model/BakedModel;)V"))
 	public BakedModel dolphinclient$replaceModel(BakedModel model) {
-		return OldAnimationsConfig.isEnabled() && OldAnimationsConfig.instance.oldGlint.get() ? GlintHandler.getModel(model) : model;
+		return OldAnimationsConfig.instance.oldGlint.get() ? GlintHandler.getModel(model) : model;
 	}
 
 	@ModifyArg(method = "render(Lnet/minecraft/client/resource/model/BakedModel;I)V", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/render/entity/ItemRenderer;render(Lnet/minecraft/client/resource/model/BakedModel;ILnet/minecraft/item/ItemStack;)V"), index = 1)
 	private int dolphinclient$replaceColor(int color) {
 		dolphinclient$glintColor = color;
-		return OldAnimationsConfig.isEnabled() && OldAnimationsConfig.instance.oldGlintColor.get() &&
+		return OldAnimationsConfig.instance.oldGlintColor.get() &&
 			dolphinclient$transform != ModelTransformations.Type.GUI ? -10407781 : color;
 	}
 
 	@WrapWithCondition(method = "renderItem", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/render/entity/ItemRenderer;renderEnchantmentGlint(Lnet/minecraft/client/resource/model/BakedModel;)V"))
 	private boolean dolphinclient$disableBlocksGlint(ItemRenderer instance, BakedModel bakedModel, @Local(argsOnly = true) ItemStack itemStack) {
-		return !OldAnimationsConfig.isEnabled() || !OldAnimationsConfig.instance.disableGlintOnBlocks.get() || !isGui3d(itemStack);
+		return !OldAnimationsConfig.instance.disableGlintOnBlocks.get() || !isGui3d(itemStack);
 	}
 
 	@Inject(method = "renderEnchantmentGlint", at = @At("HEAD"), cancellable = true)
 	private void dolphinclient$disableDefaultGlint(CallbackInfo ci) {
-		if (!OldAnimationsConfig.isEnabled()) {
-			return;
-		}
-
 		boolean isGui = OldAnimationsConfig.instance.oldGuiGlint.get() && dolphinclient$transform == ModelTransformations.Type.GUI;
 		if (isGui || dolphinclient$shouldBeSpriteOrSwapNormal(false)) {
 			ci.cancel();
@@ -173,16 +162,12 @@ public abstract class ItemRendererMixin {
 
 	@ModifyExpressionValue(method = "renderEnchantmentGlint", at = @At(value = "CONSTANT", args = "floatValue=8.0F"))
 	private float dolphinclient$modifyScale(float original) {
-		return OldAnimationsConfig.isEnabled() && OldAnimationsConfig.instance.oldGlint.get() ? 1.0F / original : original;
+		return OldAnimationsConfig.instance.oldGlint.get() ? 1.0F / original : original;
 	}
 
 	@Inject(method = "renderItemInHand(Lnet/minecraft/item/ItemStack;Lnet/minecraft/client/render/model/block/ModelTransformations$Type;)V", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/render/entity/ItemRenderer;renderItemInHand(Lnet/minecraft/item/ItemStack;Lnet/minecraft/client/resource/model/BakedModel;Lnet/minecraft/client/render/model/block/ModelTransformations$Type;)V"))
 	private void dolphinclient$fastItemOffset(ItemStack stack, ModelTransformations.Type transformationType, CallbackInfo ci) {
 		//todo: is this really needed? im not so sure anymore
-
-		if (!OldAnimationsConfig.isEnabled()) {
-			return;
-		}
 
 		if (dolphinclient$shouldBeSpriteOrSwapNormal(false)) {
 			GlStateManager.translatef(0.0F, 0.0F, -0.0625F);
@@ -191,7 +176,7 @@ public abstract class ItemRendererMixin {
 
 	@Inject(method = "renderGuiItemModel", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/render/entity/ItemRenderer;renderItem(Lnet/minecraft/item/ItemStack;Lnet/minecraft/client/resource/model/BakedModel;)V", shift = At.Shift.AFTER))
 	private void dolphinclient$renderGuiGlint(ItemStack stack, int x, int y, CallbackInfo ci) {
-		if (OldAnimationsConfig.isEnabled() && OldAnimationsConfig.instance.oldGuiGlint.get() && stack.hasEnchantmentGlint()) {
+		if (OldAnimationsConfig.instance.oldGuiGlint.get() && stack.hasEnchantmentGlint()) {
 			if (OldAnimationsConfig.instance.disableGlintOnBlocks.get() && isGui3d(stack)) {
 				return;
 			}
@@ -220,7 +205,7 @@ public abstract class ItemRendererMixin {
 
 	@ModifyVariable(method = "renderQuads", at = @At(value = "HEAD"), argsOnly = true)
 	private List<BakedQuad> dolphinclient$filterModelQuads(List<BakedQuad> original, @Local(argsOnly = true) ItemStack itemStack) {
-		if (OldAnimationsConfig.isEnabled() && OldAnimationsConfig.instance.oldGlintLayer.get() &&
+		if (OldAnimationsConfig.instance.oldGlintLayer.get() &&
 			/* just to be safe, let's skip rendering while projectiles and dropped items are 2d */
 			(!OldAnimationsConfig.instance.droppedItemSprite.get() ||
 				dolphinclient$transform == ModelTransformations.Type.FIRST_PERSON ||
@@ -240,7 +225,7 @@ public abstract class ItemRendererMixin {
 
 	@Inject(method = "renderItem", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/render/platform/GlStateManager;popMatrix()V"))
 	private void dolphinclient$renderAdditionalModelLayers(ItemStack itemStack, BakedModel bakedModel, CallbackInfo ci) {
-		if (OldAnimationsConfig.isEnabled() && OldAnimationsConfig.instance.oldGlintLayer.get() && !bakedModel.isCustomRenderer()
+		if (OldAnimationsConfig.instance.oldGlintLayer.get() && !bakedModel.isCustomRenderer()
 			&& !bakedModel.isGui3d() && /* gotta make sure we aren't rendering extra crap */
 			(!OldAnimationsConfig.instance.droppedItemSprite.get() ||
 				dolphinclient$transform == ModelTransformations.Type.FIRST_PERSON ||
@@ -255,7 +240,7 @@ public abstract class ItemRendererMixin {
 	//todo: can this feature be more concise? i have like 4 mixin injections. hmmm
 	@Inject(method = "renderItemInHand(Lnet/minecraft/item/ItemStack;Lnet/minecraft/client/resource/model/BakedModel;Lnet/minecraft/client/render/model/block/ModelTransformations$Type;)V", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/render/platform/GlStateManager;blendFuncSeparate(IIII)V", shift = At.Shift.AFTER))
 	private void dolphinclient$fastGraphicsLeavesPre$held(ItemStack item, BakedModel model, ModelTransformations.Type transform, CallbackInfo ci) {
-		if (!OldAnimationsConfig.isEnabled() || !OldAnimationsConfig.instance.oldFastLeaves.get()
+		if (!OldAnimationsConfig.instance.oldFastLeaves.get()
 			|| OldAnimationsConfig.instance.opaqueLeavesTextures.get()) {
 			return;
 		}
@@ -274,7 +259,7 @@ public abstract class ItemRendererMixin {
 
 	@Inject(method = "renderItemInHand(Lnet/minecraft/item/ItemStack;Lnet/minecraft/client/resource/model/BakedModel;Lnet/minecraft/client/render/model/block/ModelTransformations$Type;)V", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/render/entity/ItemRenderer;renderItem(Lnet/minecraft/item/ItemStack;Lnet/minecraft/client/resource/model/BakedModel;)V", shift = At.Shift.AFTER))
 	private void dolphinclient$fastGraphicsLeavesPost$held(ItemStack item, BakedModel model, ModelTransformations.Type transform, CallbackInfo ci) {
-		if (!OldAnimationsConfig.isEnabled() || !OldAnimationsConfig.instance.oldFastLeaves.get()
+		if (!OldAnimationsConfig.instance.oldFastLeaves.get()
 			|| OldAnimationsConfig.instance.opaqueLeavesTextures.get()) {
 			return;
 		}
@@ -287,7 +272,7 @@ public abstract class ItemRendererMixin {
 
 	@Inject(method = "renderGuiItemModel", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/render/platform/GlStateManager;blendFunc(II)V", shift = At.Shift.AFTER))
 	private void dolphinclient$fastGraphicsLeavesPre$gui(ItemStack item, int x, int y, CallbackInfo ci) {
-		if (!OldAnimationsConfig.isEnabled() || !OldAnimationsConfig.instance.oldFastLeaves.get()
+		if (!OldAnimationsConfig.instance.oldFastLeaves.get()
 			|| OldAnimationsConfig.instance.opaqueLeavesTextures.get()) {
 			return;
 		}
@@ -302,7 +287,7 @@ public abstract class ItemRendererMixin {
 
 	@Inject(method = "renderGuiItemModel", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/render/entity/ItemRenderer;renderItem(Lnet/minecraft/item/ItemStack;Lnet/minecraft/client/resource/model/BakedModel;)V", shift = At.Shift.AFTER))
 	private void dolphinclient$fastGraphicsLeavesPost$gui(ItemStack item, int x, int y, CallbackInfo ci) {
-		if (!OldAnimationsConfig.isEnabled() || !OldAnimationsConfig.instance.oldFastLeaves.get()
+		if (!OldAnimationsConfig.instance.oldFastLeaves.get()
 			|| OldAnimationsConfig.instance.opaqueLeavesTextures.get()) {
 			return;
 		}
@@ -320,21 +305,19 @@ public abstract class ItemRendererMixin {
 		/* in 1.7, the gui block items had mipmapping affect them since they were the same blocks used for world rendering */
 		/* in 1.8, there is a distinction between block items and actual world rendered blocks */
 		/* luckily it's easy to turn on mipmapping for rendered items */
-		return OldAnimationsConfig.isEnabled() && OldAnimationsConfig.instance.guiBlockItemsMipmap.get() ?
+		return OldAnimationsConfig.instance.guiBlockItemsMipmap.get() ?
 			Minecraft.getInstance().options.mipmapLevels > 0 : original;
 	}
 
 	@Inject(method = "renderGuiItem", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/render/entity/ItemRenderer;renderGuiItemModel(Lnet/minecraft/item/ItemStack;II)V"))
 	private void dolphinclient$addDepth(ItemStack stack, int xPosition, int yPosition, CallbackInfo ci) {
 		/* this fixes that shiny glint effect at the root */
-		if (OldAnimationsConfig.isEnabled()) {
-			GlStateManager.enableDepthTest();
-		}
+		GlStateManager.enableDepthTest();
 	}
 
 	@WrapWithCondition(method = "renderItemInHand(Lnet/minecraft/item/ItemStack;Lnet/minecraft/client/resource/model/BakedModel;Lnet/minecraft/client/render/model/block/ModelTransformations$Type;)V", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/render/model/block/ModelTransformations;apply(Lnet/minecraft/client/render/model/block/ModelTransformations$Type;)V"))
 	private boolean dolphinclient$disableResourcePackTransformations(ModelTransformations instance, ModelTransformations.Type type, @Local(argsOnly = true) ItemStack item) {
-		if (!OldAnimationsConfig.isEnabled() || ItemUtil.INSTANCE.isCustomRenderer(item)) {
+		if (ItemUtil.INSTANCE.isCustomRenderer(item)) {
 			return true;
 		}
 

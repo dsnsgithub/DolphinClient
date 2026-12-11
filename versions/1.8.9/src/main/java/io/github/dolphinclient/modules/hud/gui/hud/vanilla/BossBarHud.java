@@ -24,10 +24,10 @@ package io.github.dolphinclient.modules.hud.gui.hud.vanilla;
 
 import java.util.List;
 
-import io.github.axolotlclient.AxolotlClientConfig.api.options.Option;
-import io.github.axolotlclient.AxolotlClientConfig.api.util.Color;
-import io.github.axolotlclient.AxolotlClientConfig.impl.options.BooleanOption;
-import io.github.dolphinclient.bridge.render.AxoRenderContext;
+import io.github.dolphinclient.config.options.Option;
+import io.github.dolphinclient.config.value.Color;
+import io.github.dolphinclient.config.options.BooleanOption;
+import io.github.dolphinclient.bridge.render.ClientRenderContext;
 import io.github.dolphinclient.modules.hud.gui.entry.TextHudEntry;
 import io.github.dolphinclient.modules.hud.gui.layout.AnchorPoint;
 import io.github.dolphinclient.modules.hud.util.DrawPosition;
@@ -63,7 +63,7 @@ public class BossBarHud extends TextHudEntry {
 	}
 
 	@Override
-	public void renderComponent(AxoRenderContext context, float delta) {
+	public void renderComponent(ClientRenderContext context, float delta) {
 		GlStateManager.enableAlphaTest();
 		DrawPosition pos = getContentPos();
 		if (BossBar.name != null && BossBar.timer > 0) {
@@ -91,7 +91,7 @@ public class BossBarHud extends TextHudEntry {
 	}
 
 	@Override
-	public void renderPlaceholderComponent(AxoRenderContext context, float delta) {
+	public void renderPlaceholderComponent(ClientRenderContext context, float delta) {
 		DrawPosition pos = getContentPos();
 		placeholder.render(pos.x, pos.y + 14);
 	}

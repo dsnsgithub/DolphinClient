@@ -22,22 +22,21 @@
 
 package io.github.dolphinclient.modules.hud.gui.keystrokes;
 
+import io.github.dolphinclient.config.ui.WidgetScreen;
+import io.github.dolphinclient.config.ui.GraphicsEditorScreen;
 import java.util.Collection;
 import java.util.List;
 import java.util.function.BooleanSupplier;
 import java.util.function.Function;
 
 import com.google.common.collect.ImmutableList;
-import io.github.axolotlclient.AxolotlClientConfig.api.util.Colors;
-import io.github.axolotlclient.AxolotlClientConfig.impl.options.IntegerOption;
-import io.github.axolotlclient.AxolotlClientConfig.impl.ui.ButtonWidget;
-import io.github.axolotlclient.AxolotlClientConfig.impl.ui.ClickableWidget;
-import io.github.axolotlclient.AxolotlClientConfig.impl.ui.TextFieldWidget;
-import io.github.axolotlclient.AxolotlClientConfig.impl.ui.vanilla.widgets.IntegerWidget;
-import io.github.axolotlclient.AxolotlClientConfig.impl.ui.vanilla.widgets.SliderWidget;
-import io.github.axolotlclient.AxolotlClientConfig.impl.ui.vanilla.widgets.VanillaButtonWidget;
-import io.github.axolotlclient.AxolotlClientConfig.impl.util.ConfigStyles;
-import io.github.dolphinclient.bridge.impl.AxoRenderContextImpl;
+import io.github.dolphinclient.config.value.Colors;
+import io.github.dolphinclient.config.options.IntegerOption;
+import io.github.dolphinclient.config.ui.ButtonWidget;
+import io.github.dolphinclient.config.ui.ClickableWidget;
+import io.github.dolphinclient.config.ui.TextFieldWidget;
+import io.github.dolphinclient.config.ui.SliderWidget;
+import io.github.dolphinclient.bridge.impl.ClientRenderContextImpl;
 import io.github.dolphinclient.modules.hud.gui.hud.KeystrokeHud;
 import io.github.dolphinclient.modules.hud.gui.layout.Justification;
 import io.github.dolphinclient.util.DrawUtil;
@@ -51,7 +50,7 @@ import net.minecraft.util.math.MathHelper;
 import org.jetbrains.annotations.Nullable;
 import org.lwjgl.input.Keyboard;
 
-public class ConfigureKeyBindScreen extends io.github.axolotlclient.AxolotlClientConfig.impl.ui.Screen {
+public class ConfigureKeyBindScreen extends WidgetScreen {
 
 	private final Screen parent;
 	private final KeystrokeHud hud;
@@ -93,7 +92,7 @@ public class ConfigureKeyBindScreen extends io.github.axolotlclient.AxolotlClien
 				GlStateManager.scalef(scale, scale, 1);
 				GlStateManager.translatef(-rect.x(), -rect.y(), 0);
 				DrawUtil.fillRect(rect, Colors.WHITE.withAlpha(128));
-				stroke.render(AxoRenderContextImpl.getInstance());
+				stroke.render(ClientRenderContextImpl.getInstance());
 				GlStateManager.popMatrix();
 			}
 		}).active = false;
@@ -120,7 +119,7 @@ public class ConfigureKeyBindScreen extends io.github.axolotlclient.AxolotlClien
 			label.setChangedListener(stroke::setLabel);
 			if (supportsSynchronization) {
 				var s = (KeystrokeHud.LabelKeystroke) stroke;
-				ButtonWidget synchronizeButton = addDrawableChild(new VanillaButtonWidget(rightColX + 30 + 4, rightColY, 58, 20, I18n.translate("keystrokes.stroke.label.synchronize_with_key", s.isSynchronizeLabel() ? I18n.translate("options.on") : I18n.translate("options.off")), b -> {
+				ButtonWidget synchronizeButton = addDrawableChild(new ButtonWidget(rightColX + 30 + 4, rightColY, 58, 20, I18n.translate("keystrokes.stroke.label.synchronize_with_key", s.isSynchronizeLabel() ? I18n.translate("options.on") : I18n.translate("options.off")), b -> {
 					s.setSynchronizeLabel(!s.isSynchronizeLabel());
 					b.setMessage(I18n.translate("keystrokes.stroke.label.synchronize_with_key", s.isSynchronizeLabel() ? I18n.translate("options.on") : I18n.translate("options.off")));
 					label.setEditable(!s.isSynchronizeLabel());
@@ -149,35 +148,34 @@ public class ConfigureKeyBindScreen extends io.github.axolotlclient.AxolotlClien
 			};
 			sizeSlider.setMessage("" + customRender.getSize());
 			addDrawableChild(sizeSlider);
-			var widget = (ButtonWidget) ConfigStyles.createWidget(rightColX + 98 + 4, rightColY, 48, 20, customRender.getGraphics());
-			addDrawableChild(new VanillaButtonWidget(rightColX + 98 + 4, rightColY, 48, 20, I18n.translate("keystrokes.stroke.configure_graphics"), btn ->
-				widget.onPress()));
+			addDrawableChild(new ButtonWidget(rightColX + 98 + 4, rightColY, 48, 20, I18n.translate("keystrokes.stroke.configure_graphics"), btn ->
+				minecraft.openScreen(new GraphicsEditorScreen(this, customRender.getGraphics()))));
 			rightColY += 28;
 		}
 		addDrawableChild(textWidget(leftColX, leftColY, 150, 20, I18n.translate("keystrokes.stroke.width"), textRenderer));
 		leftColY += 28;
-		addDrawableChild(new IntegerWidget(rightColX, rightColY, 150, 20, width));
+		addDrawableChild(new SliderWidget<>(rightColX, rightColY, 150, 20, width));
 		rightColY += 28;
 		addDrawableChild(textWidget(leftColX, leftColY, 150, 20, I18n.translate("keystrokes.stroke.height"), textRenderer));
 		leftColY += 28;
-		addDrawableChild(new IntegerWidget(rightColX, rightColY, 150, 20, height));
+		addDrawableChild(new SliderWidget<>(rightColX, rightColY, 150, 20, height));
 
 		rightColY += 28;
 
-		addDrawableChild(new VanillaButtonWidget(super.width / 2 - 150 - 4, rightColY, 150, 20, I18n.translate("keystrokes.stroke.configure_key"), b ->
+		addDrawableChild(new ButtonWidget(super.width / 2 - 150 - 4, rightColY, 150, 20, I18n.translate("keystrokes.stroke.configure_key"), b ->
 			minecraft.openScreen(new KeyBindSelectionScreen(this, stroke))));
-		addDrawableChild(new VanillaButtonWidget(super.width / 2 + 4, rightColY, 150, 20, I18n.translate("keystrokes.stroke.configure_position"), b ->
+		addDrawableChild(new ButtonWidget(super.width / 2 + 4, rightColY, 150, 20, I18n.translate("keystrokes.stroke.configure_position"), b ->
 			minecraft.openScreen(new KeystrokePositioningScreen(this, hud, stroke))));
 
 
 		if (isAddScreen) {
-			ButtonWidget addButton = addDrawableChild(new VanillaButtonWidget(super.width / 2 - 150 - 4, super.height - 33 / 2 - 10, 150, 20, I18n.translate("keystrokes.stroke.add"), b -> {
+			ButtonWidget addButton = addDrawableChild(new ButtonWidget(super.width / 2 - 150 - 4, super.height - 33 / 2 - 10, 150, 20, I18n.translate("keystrokes.stroke.add"), b -> {
 				hud.keystrokes.add(stroke);
 				closeScreen();
 			}));
 			addButton.active = stroke.getKey() != null;
 		}
-		addDrawableChild(new VanillaButtonWidget(isAddScreen ? super.width / 2 + 4 : super.width / 2 - 75, super.height - 33 / 2 - 10, 150, 20, isAddScreen ? I18n.translate("gui.cancel") : I18n.translate("gui.back"), b -> closeScreen()));
+		addDrawableChild(new ButtonWidget(isAddScreen ? super.width / 2 + 4 : super.width / 2 - 75, super.height - 33 / 2 - 10, 150, 20, isAddScreen ? I18n.translate("gui.cancel") : I18n.translate("gui.back"), b -> closeScreen()));
 	}
 
 	@Override
@@ -211,7 +209,7 @@ public class ConfigureKeyBindScreen extends io.github.axolotlclient.AxolotlClien
 	}
 }
 
-class CyclingButtonWidget<T> extends VanillaButtonWidget {
+class CyclingButtonWidget<T> extends ButtonWidget {
 	private final String optionText;
 	private int index;
 	@Getter
@@ -234,7 +232,7 @@ class CyclingButtonWidget<T> extends VanillaButtonWidget {
 	}
 
 	@Override
-	public void onPress() {
+	public void onClick(double x, double y) {
 		if (Screen.isShiftDown()) {
 			this.cycle(-1);
 		} else {
@@ -252,6 +250,7 @@ class CyclingButtonWidget<T> extends VanillaButtonWidget {
 
 	@Override
 	public boolean mouseScrolled(double mouseX, double mouseY, double amountX, double amount) {
+		if (!isMouseOver(mouseX, mouseY)) return false;
 		if (amount > 0.0) {
 			this.cycle(-1);
 		} else if (amount < 0.0) {

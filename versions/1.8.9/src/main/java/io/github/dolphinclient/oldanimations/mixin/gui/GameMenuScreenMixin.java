@@ -31,7 +31,7 @@ public class GameMenuScreenMixin {
 
 	@WrapOperation(method = "buttonClicked", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/Minecraft;isIntegratedServerRunning()Z"))
 	private boolean dolphinclient$openTitleScreenAlways(Minecraft instance, Operation<Boolean> original) {
-		if (OldAnimationsConfig.isEnabled() && OldAnimationsConfig.instance.disconnectServerToTitleScreen.get()) {
+		if (OldAnimationsConfig.instance.disconnectServerToTitleScreen.get()) {
 			/* MC-13057 */
 			/* this will send your ass back to the title screen every time u disconnect from a multiplayer server :p */
 			return true;

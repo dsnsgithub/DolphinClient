@@ -27,15 +27,15 @@ import java.math.RoundingMode;
 import java.text.DecimalFormat;
 import java.util.List;
 
-import io.github.axolotlclient.AxolotlClientConfig.api.options.Option;
-import io.github.axolotlclient.AxolotlClientConfig.impl.options.BooleanOption;
-import io.github.axolotlclient.AxolotlClientConfig.impl.options.ColorOption;
-import io.github.axolotlclient.AxolotlClientConfig.impl.options.IntegerOption;
-import io.github.axolotlclient.AxolotlClientConfig.impl.options.StringOption;
+import io.github.dolphinclient.config.options.Option;
+import io.github.dolphinclient.config.options.BooleanOption;
+import io.github.dolphinclient.config.options.ColorOption;
+import io.github.dolphinclient.config.options.IntegerOption;
+import io.github.dolphinclient.config.options.StringOption;
 import io.github.dolphinclient.bridge.math.Vec3;
-import io.github.dolphinclient.bridge.render.AxoRenderContext;
-import io.github.dolphinclient.bridge.util.AxoI18n;
-import io.github.dolphinclient.bridge.util.AxoIdentifier;
+import io.github.dolphinclient.bridge.render.ClientRenderContext;
+import io.github.dolphinclient.bridge.util.ClientI18n;
+import io.github.dolphinclient.bridge.util.ClientIdentifier;
 import io.github.dolphinclient.modules.hud.gui.entry.TextHudEntry;
 import io.github.dolphinclient.modules.hud.gui.layout.AnchorPoint;
 import io.github.dolphinclient.modules.hud.util.DrawPosition;
@@ -50,7 +50,7 @@ import io.github.dolphinclient.util.ClientColors;
 
 public class CoordsHud extends TextHudEntry {
 
-	public static final AxoIdentifier ID = AxoIdentifier.of("kronhud", "coordshud");
+	public static final ClientIdentifier ID = ClientIdentifier.of("kronhud", "coordshud");
 
 	private final ColorOption secondColor = new ColorOption("secondtextcolor", ClientColors.WHITE);
 	private final ColorOption firstColor = new ColorOption("firsttextcolor", ClientColors.SELECTOR_BLUE);
@@ -141,7 +141,7 @@ public class CoordsHud extends TextHudEntry {
 		};
 	}
 
-	private void doRender(AxoRenderContext context, double yaw, Vec3 playerPos, String biomeName, boolean isOverworld, boolean isNether, String chunkDebug, String entityDebug, String particleDebug) {
+	private void doRender(ClientRenderContext context, double yaw, Vec3 playerPos, String biomeName, boolean isOverworld, boolean isNether, String chunkDebug, String entityDebug, String particleDebug) {
 		DrawPosition pos = getContentPos();
 
 		int dir = getDirection(yaw);
@@ -169,7 +169,7 @@ public class CoordsHud extends TextHudEntry {
 			width = currPos - pos.x() + 2;
 			height = 11;
 			if (showNetherConversions.get() && (isNether || isOverworld)) {
-				var name = AxoI18n.translate(isNether ? "coordshud.dimension.overworld" : "coordshud.dimension.nether");
+				var name = ClientI18n.translate(isNether ? "coordshud.dimension.overworld" : "coordshud.dimension.nether");
 				var factor = isNether ? 8f : 1 / 8f;
 				currPos = xStart;
 				currPos = context.br$drawString(name + del, currPos, pos.y() + 2, firstColor.get(), shadow.get());
@@ -211,7 +211,7 @@ public class CoordsHud extends TextHudEntry {
 			xEnd += 14;
 
 			if (showNetherConversions.get() && (isNether || isOverworld)) {
-				var name = AxoI18n.translate(isNether ? "coordshud.dimension.overworld" : "coordshud.dimension.nether");
+				var name = ClientI18n.translate(isNether ? "coordshud.dimension.overworld" : "coordshud.dimension.nether");
 				var offset = context.br$getFont().br$getWidth(name + del);
 				var factor = isNether ? 8f : 1 / 8f;
 				nextX = context.br$drawString(name + del + "X" + del, xStart, yEnd, firstColor.get(), shadow.get());
@@ -232,7 +232,7 @@ public class CoordsHud extends TextHudEntry {
 		}
 
 		if (biome.get()) {
-			int bX = context.br$drawString(AxoI18n.translate("coordshud.biome") + del, xStart, height + pos.y(), firstColor.get(), shadow.get());
+			int bX = context.br$drawString(ClientI18n.translate("coordshud.biome") + del, xStart, height + pos.y(), firstColor.get(), shadow.get());
 			width = Math.max(width + pos.x() - 1, context.br$drawString(biomeName, bX, height + pos.y(), secondColor.get(), shadow.get())) - pos.x() + 1;
 			height += 10;
 		}
@@ -262,7 +262,7 @@ public class CoordsHud extends TextHudEntry {
 	}
 
 	@Override
-	public void renderComponent(AxoRenderContext context, float delta) {
+	public void renderComponent(ClientRenderContext context, float delta) {
 		if (client.br$getPlayer() == null) {
 			return;
 		}
@@ -273,7 +273,7 @@ public class CoordsHud extends TextHudEntry {
 			showPCount.get() ? client.br$getParticleDebugInfo() : null);
 	}
 
-	private void appendDebugLine(AxoRenderContext context, int xStart, DrawPosition pos, int[] size, String line) {
+	private void appendDebugLine(ClientRenderContext context, int xStart, DrawPosition pos, int[] size, String line) {
 		if (line == null || line.isEmpty()) {
 			return;
 		}
@@ -298,7 +298,7 @@ public class CoordsHud extends TextHudEntry {
 	}
 
 	@Override
-	public void renderPlaceholderComponent(AxoRenderContext context, float delta) {
+	public void renderPlaceholderComponent(ClientRenderContext context, float delta) {
 		doRender(context, 180, new Vec3(109.2325, 180.8981, -5098.32698), "Plains", true, false,
 			showCCount.get() ? "C: 186/15000 (s) D: 10, pC: 000, pU: 00, aB: 20" : null,
 			showECount.get() ? "E: 695/3001, SD: 12" : null,
@@ -325,7 +325,7 @@ public class CoordsHud extends TextHudEntry {
 	}
 
 	@Override
-	public AxoIdentifier getId() {
+	public ClientIdentifier getId() {
 		return ID;
 	}
 

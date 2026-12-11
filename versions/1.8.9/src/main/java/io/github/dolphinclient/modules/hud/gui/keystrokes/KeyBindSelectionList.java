@@ -28,11 +28,10 @@ import java.util.List;
 import java.util.function.Consumer;
 
 import com.google.common.collect.ImmutableList;
-import io.github.axolotlclient.AxolotlClientConfig.api.util.Colors;
-import io.github.axolotlclient.AxolotlClientConfig.impl.ui.ButtonWidget;
-import io.github.axolotlclient.AxolotlClientConfig.impl.ui.Element;
-import io.github.axolotlclient.AxolotlClientConfig.impl.ui.vanilla.ElementListWidget;
-import io.github.axolotlclient.AxolotlClientConfig.impl.ui.vanilla.widgets.VanillaButtonWidget;
+import io.github.dolphinclient.config.value.Colors;
+import io.github.dolphinclient.config.ui.ButtonWidget;
+import io.github.dolphinclient.config.ui.Element;
+import io.github.dolphinclient.config.ui.ElementListWidget;
 import io.github.dolphinclient.util.DrawUtil;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
@@ -112,7 +111,7 @@ public class KeyBindSelectionList extends ElementListWidget<KeyBindSelectionList
 		KeyEntry(final KeyBinding key, final String name) {
 			this.name = name;
 			this.boundKey = GameOptions.getKeyName(key.getKeyCode());
-			this.changeButton = new VanillaButtonWidget(0, 0, 75, 20, I18n.translate("keystrokes.key.select"), button -> {
+			this.changeButton = new ButtonWidget(0, 0, 75, 20, I18n.translate("keystrokes.key.select"), button -> {
 				selectionConsumer.accept(key);
 				keyBindsScreen.closeScreen();
 			});

@@ -29,14 +29,14 @@ import java.util.function.Supplier;
 import java.util.stream.Collectors;
 
 import io.github.dolphinclient.DolphinClientCommon;
-import io.github.axolotlclient.AxolotlClientConfig.api.options.Option;
-import io.github.axolotlclient.AxolotlClientConfig.api.util.Color;
-import io.github.axolotlclient.AxolotlClientConfig.impl.options.ColorOption;
-import io.github.axolotlclient.AxolotlClientConfig.impl.options.GraphicsOption;
-import io.github.axolotlclient.AxolotlClientConfig.impl.options.IntegerOption;
-import io.github.axolotlclient.AxolotlClientConfig.impl.util.GraphicsImpl;
-import io.github.dolphinclient.bridge.impl.AxoRenderContextImpl;
-import io.github.dolphinclient.bridge.render.AxoRenderContext;
+import io.github.dolphinclient.config.options.Option;
+import io.github.dolphinclient.config.value.Color;
+import io.github.dolphinclient.config.options.ColorOption;
+import io.github.dolphinclient.config.options.GraphicsOption;
+import io.github.dolphinclient.config.value.Graphics;
+import io.github.dolphinclient.config.options.IntegerOption;
+import io.github.dolphinclient.bridge.impl.ClientRenderContextImpl;
+import io.github.dolphinclient.bridge.render.ClientRenderContext;
 import io.github.dolphinclient.config.profiles.ProfileAware;
 import io.github.dolphinclient.config.profiles.ProfileFile;
 import io.github.dolphinclient.config.profiles.Profiles;
@@ -160,7 +160,7 @@ public class KeystrokeHud extends TextHudEntry implements ProfileAware {
 	}
 
 	@Override
-	public void render(AxoRenderContext context, float delta) {
+	public void render(ClientRenderContext context, float delta) {
 		GlStateManager.pushMatrix();
 		scale(context);
 		renderComponent(context, delta);
@@ -168,7 +168,7 @@ public class KeystrokeHud extends TextHudEntry implements ProfileAware {
 	}
 
 	@Override
-	public void renderComponent(AxoRenderContext context, float delta) {
+	public void renderComponent(ClientRenderContext context, float delta) {
 		if (keystrokes == null) {
 			setKeystrokes();
 		}
@@ -178,7 +178,7 @@ public class KeystrokeHud extends TextHudEntry implements ProfileAware {
 	}
 
 	@Override
-	public void renderPlaceholderComponent(AxoRenderContext context, float delta) {
+	public void renderPlaceholderComponent(ClientRenderContext context, float delta) {
 		renderComponent(context, delta);
 	}
 
@@ -244,7 +244,7 @@ public class KeystrokeHud extends TextHudEntry implements ProfileAware {
 
 	public interface KeystrokeRenderer {
 
-		void render(Keystroke stroke, AxoRenderContextImpl graphics);
+		void render(Keystroke stroke, ClientRenderContextImpl graphics);
 	}
 
 	public abstract class Keystroke {
@@ -288,12 +288,12 @@ public class KeystrokeHud extends TextHudEntry implements ProfileAware {
 			return start == -1 ? 1 : MathHelper.clamp((float) (System.currentTimeMillis() - start) / getAnimTime(), 0, 1);
 		}
 
-		public void render(AxoRenderContext ctx) {
+		public void render(ClientRenderContext ctx) {
 			renderStroke(ctx);
-			render.render(this, (AxoRenderContextImpl) ctx);
+			render.render(this, (ClientRenderContextImpl) ctx);
 		}
 
-		public void renderStroke(AxoRenderContext matrices) {
+		public void renderStroke(ClientRenderContext matrices) {
 			if (isKeyDown() != wasPressed) {
 				start = System.currentTimeMillis();
 			}
@@ -432,7 +432,7 @@ public class KeystrokeHud extends TextHudEntry implements ProfileAware {
 
 		public void setSize(int size) {
 			if (size != getSize()) {
-				var newGraphics = new GraphicsImpl(size, size);
+				var newGraphics = new Graphics(size, size);
 				graphics.get().copyTo(newGraphics);
 				graphics.set(newGraphics);
 			}

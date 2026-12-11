@@ -26,27 +26,27 @@ package io.github.dolphinclient.bridge.mixin.internal;
 import java.util.Objects;
 
 import io.github.dolphinclient.DolphinClientCommon;
-import io.github.axolotlclient.AxolotlClientConfig.impl.options.GraphicsOption;
-import io.github.dolphinclient.bridge.AxoMinecraftClient;
-import io.github.dolphinclient.bridge.AxoPlayerListEntry;
-import io.github.dolphinclient.bridge.entity.effect.AxoStatusEffect;
-import io.github.dolphinclient.bridge.entity.effect.AxoStatusEffectInstance;
-import io.github.dolphinclient.bridge.impl.AxoKeyImpl;
-import io.github.dolphinclient.bridge.impl.AxoSpriteImpl;
+import io.github.dolphinclient.config.options.GraphicsOption;
+import io.github.dolphinclient.bridge.MinecraftClientBridge;
+import io.github.dolphinclient.bridge.ClientPlayerListEntry;
+import io.github.dolphinclient.bridge.entity.effect.ClientStatusEffect;
+import io.github.dolphinclient.bridge.entity.effect.ClientStatusEffectInstance;
+import io.github.dolphinclient.bridge.impl.ClientKeyImpl;
+import io.github.dolphinclient.bridge.impl.ClientSpriteImpl;
 import io.github.dolphinclient.bridge.impl.Bridge;
 import io.github.dolphinclient.bridge.internal.PlatformImplInternal;
-import io.github.dolphinclient.bridge.item.AxoItem;
-import io.github.dolphinclient.bridge.item.AxoItemStack;
-import io.github.dolphinclient.bridge.item.AxoItems;
-import io.github.dolphinclient.bridge.key.AxoKey;
-import io.github.dolphinclient.bridge.key.AxoKeybinding;
-import io.github.dolphinclient.bridge.key.AxoKeys;
-import io.github.dolphinclient.bridge.render.AxoSprite;
-import io.github.dolphinclient.bridge.render.AxoWindow;
-import io.github.dolphinclient.bridge.scores.AxoTeam;
-import io.github.dolphinclient.bridge.util.AxoIdentifier;
-import io.github.dolphinclient.bridge.util.AxoProfiler;
-import io.github.dolphinclient.bridge.util.AxoText;
+import io.github.dolphinclient.bridge.item.ClientItem;
+import io.github.dolphinclient.bridge.item.ClientItemStack;
+import io.github.dolphinclient.bridge.item.ClientItems;
+import io.github.dolphinclient.bridge.key.ClientKey;
+import io.github.dolphinclient.bridge.key.ClientKeybinding;
+import io.github.dolphinclient.bridge.key.ClientKeys;
+import io.github.dolphinclient.bridge.render.ClientSprite;
+import io.github.dolphinclient.bridge.render.ClientWindow;
+import io.github.dolphinclient.bridge.scores.ClientTeam;
+import io.github.dolphinclient.bridge.util.ClientIdentifier;
+import io.github.dolphinclient.bridge.util.ClientProfiler;
+import io.github.dolphinclient.bridge.util.ClientText;
 import io.github.dolphinclient.util.Util;
 import net.minecraft.block.Blocks;
 import net.minecraft.client.Minecraft;
@@ -76,7 +76,7 @@ public abstract class PlatformImplInternalMixin {
 	 * @reason Implement bridge platform.
 	 */
 	@Overwrite
-	public static @Nullable AxoWindow getWindow() {
+	public static @Nullable ClientWindow getWindow() {
 		return Util.getWindow();
 	}
 
@@ -85,7 +85,7 @@ public abstract class PlatformImplInternalMixin {
 	 * @reason Implement bridge platform.
 	 */
 	@Overwrite
-	public static AxoMinecraftClient getMinecraftClientInstance() {
+	public static MinecraftClientBridge getMinecraftClientInstance() {
 		return Minecraft.getInstance();
 	}
 
@@ -94,7 +94,7 @@ public abstract class PlatformImplInternalMixin {
 	 * @reason Implement bridge platform.
 	 */
 	@Overwrite
-	public static AxoProfiler getProfiler() {
+	public static ClientProfiler getProfiler() {
 		return Minecraft.getInstance().profiler;
 	}
 
@@ -130,8 +130,8 @@ public abstract class PlatformImplInternalMixin {
 	 * @reason Implement bridge platform.
 	 */
 	@Overwrite
-	public static AxoKeybinding createKeyBinding(AxoKey defaultKey, String name) {
-		final var id = ((AxoKeyImpl) Objects.requireNonNullElse(defaultKey, AxoKeys.KEY_UNKNOWN)).id();
+	public static ClientKeybinding createKeyBinding(ClientKey defaultKey, String name) {
+		final var id = ((ClientKeyImpl) Objects.requireNonNullElse(defaultKey, ClientKeys.KEY_UNKNOWN)).id();
 		final var binding = new KeyBinding(name, id, DolphinClientCommon.KEY_CATEGORY);
 		Bridge.addKeybind(binding);
 		return binding;
@@ -142,7 +142,7 @@ public abstract class PlatformImplInternalMixin {
 	 * @reason Implement bridge platform.
 	 */
 	@Overwrite
-	public static AxoIdentifier createIdentifier(String ns, String path) {
+	public static ClientIdentifier createIdentifier(String ns, String path) {
 		return new Identifier(ns, path);
 	}
 
@@ -151,7 +151,7 @@ public abstract class PlatformImplInternalMixin {
 	 * @reason Implement bridge platform.
 	 */
 	@Overwrite
-	public static AxoIdentifier parseIdentifier(String id) {
+	public static ClientIdentifier parseIdentifier(String id) {
 		return new Identifier(id);
 	}
 
@@ -160,7 +160,7 @@ public abstract class PlatformImplInternalMixin {
 	 * @reason Implement bridge platform.
 	 */
 	@Overwrite
-	public static AxoStatusEffectInstance createStatusEffectInstance(AxoStatusEffect effect, int duration) {
+	public static ClientStatusEffectInstance createStatusEffectInstance(ClientStatusEffect effect, int duration) {
 		return new StatusEffectInstance(((StatusEffect) effect).getId(), duration);
 	}
 
@@ -169,8 +169,8 @@ public abstract class PlatformImplInternalMixin {
 	 * @reason Implement bridge platform.
 	 */
 	@Overwrite
-	public static AxoItemStack createItemStack(AxoItem item, int count) {
-		if (count == 0 || item == AxoItems.AIR) {
+	public static ClientItemStack createItemStack(ClientItem item, int count) {
+		if (count == 0 || item == ClientItems.AIR) {
 			return new ItemStack(Item.byBlock(Blocks.STONE), 0);
 		}
 
@@ -182,8 +182,8 @@ public abstract class PlatformImplInternalMixin {
 	 * @reason Implement bridge platform.
 	 */
 	@Overwrite
-	public static AxoSprite createTexture(GraphicsOption option) {
-		return new AxoSpriteImpl.Config(option);
+	public static ClientSprite createTexture(GraphicsOption option) {
+		return new ClientSpriteImpl.Config(option);
 	}
 
 	/**
@@ -191,7 +191,7 @@ public abstract class PlatformImplInternalMixin {
 	 * @reason Implement bridge platform.
 	 */
 	@Overwrite
-	public static AxoText.Mutable createLiteral(String text) {
+	public static ClientText.Mutable createLiteral(String text) {
 		return new LiteralText(text);
 	}
 
@@ -200,7 +200,7 @@ public abstract class PlatformImplInternalMixin {
 	 * @reason Implement bridge platform.
 	 */
 	@Overwrite
-	public static AxoText.Mutable createTranslatable(String key, Object... args) {
+	public static ClientText.Mutable createTranslatable(String key, Object... args) {
 		return new TranslatableText(key, args);
 	}
 
@@ -227,7 +227,7 @@ public abstract class PlatformImplInternalMixin {
 	 * @reason Implement bridge platform.
 	 */
 	@Overwrite
-	public static String getTabNameFor(AxoPlayerListEntry player) {
+	public static String getTabNameFor(ClientPlayerListEntry player) {
 		// Inlined PlayerTabOverlay#getDisplayName to avoid StackOverflowError due to mixin
 		var p = (PlayerInfo) player;
 		var displayName = p.getDisplayName();
@@ -239,7 +239,7 @@ public abstract class PlatformImplInternalMixin {
 	 * @reason Implement bridge platform.
 	 */
 	@Overwrite
-	public static void setTabListHeader(AxoText text) {
+	public static void setTabListHeader(ClientText text) {
 		Minecraft.getInstance().gui.getPlayerTabOverlay().setHeader((Text) text);
 	}
 
@@ -248,7 +248,7 @@ public abstract class PlatformImplInternalMixin {
 	 * @reason Implement bridge platform.
 	 */
 	@Overwrite
-	public static String getTeamMemberDisplayName(AxoTeam team, String s) {
+	public static String getTeamMemberDisplayName(ClientTeam team, String s) {
 		return Team.getMemberDisplayName((AbstractTeam) team, s);
 	}
 }

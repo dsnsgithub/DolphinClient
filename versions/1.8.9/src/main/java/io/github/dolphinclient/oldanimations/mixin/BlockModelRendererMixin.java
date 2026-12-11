@@ -38,7 +38,7 @@ public class BlockModelRendererMixin {
 
 	@Inject(method = "render(Lnet/minecraft/world/WorldView;Lnet/minecraft/client/resource/model/BakedModel;Lnet/minecraft/block/state/BlockState;Lnet/minecraft/util/math/BlockPos;Lnet/minecraft/client/render/vertex/BufferBuilder;Z)Z", at = @At("HEAD"), cancellable = true)
 	private void dolphinclient$fixDoubleBlockDestroyModelDelay(WorldView worldView, BakedModel bakedModel, BlockState blockState, BlockPos blockPos, BufferBuilder bufferBuilder, boolean bl, CallbackInfoReturnable<Boolean> cir) {
-		if (OldAnimationsConfig.isEnabled() && OldAnimationsConfig.instance.tallBlockBreakSync.get()) {
+		if (OldAnimationsConfig.instance.tallBlockBreakSync.get()) {
 			/* finally, i have fixed MC-53439 */
 			Block block = blockState.getBlock();
 			int metadata = block.getMetadataFromState(blockState);

@@ -45,7 +45,7 @@ public abstract class EntityRenderDispatcherMixin {
 	@Expression("? instanceof LivingEntity")
 	@ModifyExpressionValue(method = "renderHitbox", at = @At(value = "MIXINEXTRAS:EXPRESSION"))
 	private boolean dolphinclient$disableEyeBox(boolean original) {
-		if (OldAnimationsConfig.isEnabled() && OldAnimationsConfig.instance.removeHitboxEyeLine.get()) {
+		if (OldAnimationsConfig.instance.removeHitboxEyeLine.get()) {
 			/* this doesn't exist in 1.7 */
 			return false;
 		}
@@ -54,7 +54,7 @@ public abstract class EntityRenderDispatcherMixin {
 
 	@WrapOperation(method = "renderHitbox", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/render/vertex/Tesselator;end()V"))
 	private void dolphinclient$cancelDraw(Tesselator instance, Operation<Void> original) {
-		if (OldAnimationsConfig.isEnabled() && OldAnimationsConfig.instance.removeHitboxEyeVector.get()) {
+		if (OldAnimationsConfig.instance.removeHitboxEyeVector.get()) {
 			/* this is a neat trick to cancel rendering... although maybe i should remove the unused code at that */
 			instance.getBuffer().end();
 		} else {
@@ -64,7 +64,7 @@ public abstract class EntityRenderDispatcherMixin {
 
 	@ModifyArgs(method = "renderHitbox", at = @At(value = "INVOKE", target = "Lnet/minecraft/util/math/Box;<init>(DDDDDD)V"))
 	private void dolphinclient$oldHitboxBehavior(Args args, @Local(argsOnly = true) Entity entity) {
-		if (OldAnimationsConfig.isEnabled() && PlayerUtil.INSTANCE.isSelf(entity)) {
+		if (PlayerUtil.INSTANCE.isSelf(entity)) {
 			/* sneaking compatibility! */
 			double eyeHeightOffset = OldAnimationsConfig.instance.thirdPersonSneaking.get() ? PlayerUtil.INSTANCE.getEyeHeight() - 1.62F : 0.0F;
 			/* man there were a lot of eyeheight bugs back in the day LOOOL - MC-4077 */
@@ -77,7 +77,7 @@ public abstract class EntityRenderDispatcherMixin {
 	@WrapOperation(method = "renderHitbox", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/render/world/WorldRenderer;renderOutlineShape(Lnet/minecraft/util/math/Box;IIII)V", ordinal = 0))
 	private void dolphinclient$oldHitboxDimensions(Box shape, int r, int g, int b, int a, Operation<Void> original, Entity entity, double dx, double dy, double dz, float yaw, float tickDelta, @Local(index = 10) float f) {
 		/* although this could be two features, i think it's best to combine it with the mob size/dimensions feature */
-		if (OldAnimationsConfig.isEnabled() && OldAnimationsConfig.instance.mobSizeDimensions.get()) {
+		if (OldAnimationsConfig.instance.mobSizeDimensions.get()) {
 			/* taken from 1.7 */
 			shape = new Box(dx - f, dy, dz - f, dx + f, dy + MobUtil.INSTANCE.oldMobHeight(entity, entity.height), dz + f);
 		}
@@ -86,7 +86,7 @@ public abstract class EntityRenderDispatcherMixin {
 
 	@ModifyExpressionValue(method = "renderHitbox", at = @At(value = "FIELD", opcode = Opcodes.GETFIELD, target = "Lnet/minecraft/entity/Entity;width:F"))
 	private float dolphinclient$oldMobWidth(float original, @Local(argsOnly = true) Entity entity) {
-		if (OldAnimationsConfig.isEnabled() && OldAnimationsConfig.instance.mobSizeDimensions.get()) {
+		if (OldAnimationsConfig.instance.mobSizeDimensions.get()) {
 			/* since entity hitbox sizes are slightly different in 1.7, this is the closest we can get to emulating that */
 			/* without altering combat */
 			original = MobUtil.INSTANCE.oldMobWidth(entity, original);

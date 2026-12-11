@@ -44,7 +44,7 @@ public abstract class ItemModelShaperMixin {
 
 	@Inject(method = "getModel(Lnet/minecraft/item/ItemStack;)Lnet/minecraft/client/resource/model/BakedModel;", at = @At("HEAD"), cancellable = true)
 	private void dolphinclient$useCustomModels(ItemStack stack, CallbackInfoReturnable<BakedModel> cir) {
- 		if (OldAnimationsConfig.isEnabled() && OldAnimationsConfig.instance.skullModel.get() && stack.getItem() instanceof SkullItem) {
+		if (OldAnimationsConfig.instance.skullModel.get() && stack.getItem() instanceof SkullItem) {
 			/* MC-4772 */
 			 String id = switch (stack.getMetadata()) {
 				case 0 -> "old_skull_skeleton";
@@ -57,7 +57,7 @@ public abstract class ItemModelShaperMixin {
  		}
 
 		/* first feature im adding in 2026 lol. im rusty. sorry */
-		if (OldAnimationsConfig.isEnabled() && OldAnimationsConfig.instance.opaqueLeavesTextures.get()) {
+		if (OldAnimationsConfig.instance.opaqueLeavesTextures.get()) {
 			Block block = Block.byItem(stack.getItem());
 			if (OpaqueLeavesHandler.isOpaqueLeavesBlock(block)) {
 				BlockState state = block.getStateFromMetadata(stack.getMetadata());
@@ -66,7 +66,7 @@ public abstract class ItemModelShaperMixin {
 			}
 		}
 
-		if (OldAnimationsConfig.isEnabled() && OldAnimationsConfig.instance.trapDoorItemPosition.get() ) {
+		if (OldAnimationsConfig.instance.trapDoorItemPosition.get() ) {
 			/* not sure why, 1.8 trapdoors have a top or bottom model */
 			/* 1.7 has one that's like neutral which is what i've ported here */
 			Block block = Block.byItem(stack.getItem());
@@ -79,7 +79,7 @@ public abstract class ItemModelShaperMixin {
 			}
 		}
 
-		if (OldAnimationsConfig.isEnabled() && OldAnimationsConfig.instance.fastGrass.get() &&
+		if (OldAnimationsConfig.instance.fastGrass.get() &&
 			Block.byItem(stack.getItem()) instanceof GrassBlock) {
 			/* unlike the block, the item never uses the fancy model in 1.7 */
 			if (!OldAnimationsConfig.instance.fastGrassItem.get() && Minecraft.getInstance().options.fancyGraphics) {

@@ -22,16 +22,16 @@
 
 package io.github.dolphinclient.bridge.mixin.key;
 
-import io.github.dolphinclient.bridge.AxoGameOptions;
-import io.github.dolphinclient.bridge.AxoPerspective;
-import io.github.dolphinclient.bridge.key.AxoKeybinding;
+import io.github.dolphinclient.bridge.ClientGameOptions;
+import io.github.dolphinclient.bridge.ClientPerspective;
+import io.github.dolphinclient.bridge.key.ClientKeybinding;
 import net.minecraft.client.options.GameOptions;
 import net.minecraft.client.options.KeyBinding;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 
 @Mixin(GameOptions.class)
-public abstract class GameOptionsMixin implements AxoGameOptions {
+public abstract class GameOptionsMixin implements ClientGameOptions {
 	@Shadow
 	public KeyBinding sprintKey;
 
@@ -54,32 +54,32 @@ public abstract class GameOptionsMixin implements AxoGameOptions {
 	public float mouseSensitivity;
 
 	@Override
-	public AxoKeybinding br$getSprintKeybind() {
+	public ClientKeybinding br$getSprintKeybind() {
 		return sprintKey;
 	}
 
 	@Override
-	public AxoKeybinding br$getSneakKeybind() {
+	public ClientKeybinding br$getSneakKeybind() {
 		return sneakKey;
 	}
 
 	@Override
-	public AxoKeybinding br$getAttackKey() {
+	public ClientKeybinding br$getAttackKey() {
 		return attackKey;
 	}
 
 	@Override
-	public AxoKeybinding br$getUseKey() {
+	public ClientKeybinding br$getUseKey() {
 		return useKey;
 	}
 
 	@Override
-	public AxoPerspective br$getCameraType() {
-		return AxoPerspective.values()[perspective];
+	public ClientPerspective br$getCameraType() {
+		return ClientPerspective.values()[perspective];
 	}
 
 	@Override
-	public void br$setCameraType(AxoPerspective perspective) {
+	public void br$setCameraType(ClientPerspective perspective) {
 		this.perspective = perspective.ordinal();
 	}
 

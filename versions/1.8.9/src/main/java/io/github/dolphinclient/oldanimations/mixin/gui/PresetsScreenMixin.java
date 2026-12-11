@@ -33,7 +33,7 @@ public class PresetsScreenMixin {
 
 	@ModifyVariable(method = "addFlatWorldPreset(Ljava/lang/String;Lnet/minecraft/item/Item;ILnet/minecraft/world/biome/Biome;Ljava/util/List;[Lnet/minecraft/world/gen/chunk/FlatWorldLayer;)V", at = @At("HEAD"), argsOnly = true)
 	private static Item dolphinclient$waterWorldPresetIcon(Item original) {
-		if (OldAnimationsConfig.isEnabled() && OldAnimationsConfig.instance.customizeWorldPresetIcons.get() && original == Items.WATER_BUCKET) {
+		if (OldAnimationsConfig.instance.customizeWorldPresetIcons.get() && original == Items.WATER_BUCKET) {
 			/* this should be flowing water, however, still water uses the same model in 1.7 sooooo */
 			return Item.byBlock(Blocks.FLOWING_WATER);
 		}
@@ -42,7 +42,7 @@ public class PresetsScreenMixin {
 
 	@ModifyVariable(method = "addFlatWorldPreset(Ljava/lang/String;Lnet/minecraft/item/Item;ILnet/minecraft/world/biome/Biome;Ljava/util/List;[Lnet/minecraft/world/gen/chunk/FlatWorldLayer;)V", at = @At("HEAD"), argsOnly = true)
 	private static int dolphinclient$useDeadBushId(int original) {
-		if (OldAnimationsConfig.isEnabled() && OldAnimationsConfig.instance.customizeWorldPresetIcons.get() && original == TallPlantBlock.Type.GRASS.getId()) {
+		if (OldAnimationsConfig.instance.customizeWorldPresetIcons.get() && original == TallPlantBlock.Type.GRASS.getId()) {
 			return TallPlantBlock.Type.DEAD_BUSH.getId();
 		}
 		return original;

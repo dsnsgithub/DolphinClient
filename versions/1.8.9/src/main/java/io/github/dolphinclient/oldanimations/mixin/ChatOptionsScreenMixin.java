@@ -72,13 +72,13 @@ public class ChatOptionsScreenMixin extends Screen {
 	@ModifyExpressionValue(method = "init", at = @At(value = "FIELD", opcode = Opcodes.GETSTATIC, target = "Lnet/minecraft/client/gui/screen/options/ChatOptionsScreen;CHAT_OPTIONS:[Lnet/minecraft/client/options/GameOptions$Option;"))
 	private GameOptions.Option[] dolphinclient$removeReducedDebugInfo(GameOptions.Option[] original) {
 		/* this modification is really stupid and needs to be re-written */
-		return OldAnimationsConfig.isEnabled() && OldAnimationsConfig.instance.oldMultiplayerSettingsPage.get() ? OLD_CHAT_OPTIONS : original;
+		return OldAnimationsConfig.instance.oldMultiplayerSettingsPage.get() ? OLD_CHAT_OPTIONS : original;
 	}
 
 	@Inject(method = "init", at = @At(value = "INVOKE", target = "Ljava/util/List;add(Ljava/lang/Object;)Z", ordinal = 2))
 	private void dolphinclient$addCapeToggle(CallbackInfo ci) {
 		/* adds a cape toggle button */
-		if (OldAnimationsConfig.isEnabled() && OldAnimationsConfig.instance.oldMultiplayerSettingsPage.get()) {
+		if (OldAnimationsConfig.instance.oldMultiplayerSettingsPage.get()) {
 			int i = dolphinclient$i + 1 /* because of the shitty injections above, i need to add 1 */;
 			/* in 1.8.1, this "multiplayer settings" text was removed in favor of saying "chat settings" due to MC-69983 */
 			/* the text still exists in the lang files tho :p */
@@ -95,12 +95,12 @@ public class ChatOptionsScreenMixin extends Screen {
 	@ModifyExpressionValue(method = "init", at = @At(value = "CONSTANT", args = "intValue=120"))
 	private int dolphinclient$moveDoneButton(int original) {
 		/* move done button so that it does not cover the cape button. value taken from 1.7 */
-		return original + (OldAnimationsConfig.isEnabled() && OldAnimationsConfig.instance.oldMultiplayerSettingsPage.get() ? 48 : 0);
+		return original + (OldAnimationsConfig.instance.oldMultiplayerSettingsPage.get() ? 48 : 0);
 	}
 
 	@Inject(method = "buttonClicked", at = @At("TAIL"))
 	public void dolphinclient$addCapeButtonFunction(ButtonWidget buttonWidget, CallbackInfo ci) {
-		if (OldAnimationsConfig.isEnabled() && OldAnimationsConfig.instance.oldMultiplayerSettingsPage.get() &&
+		if (OldAnimationsConfig.instance.oldMultiplayerSettingsPage.get() &&
 			buttonWidget.active && buttonWidget.id == 2004) {
 			/* adapted from SkinCustomizationScreen class */
 			PlayerModelPart playerModelPart = PlayerModelPart.CAPE;
@@ -111,7 +111,7 @@ public class ChatOptionsScreenMixin extends Screen {
 
 	@Inject(method = "render", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/screen/options/ChatOptionsScreen;drawCenteredString(Lnet/minecraft/client/render/TextRenderer;Ljava/lang/String;III)V", shift = At.Shift.AFTER))
 	public void dolphinclient$addMultiplayerText(int i, int j, float f, CallbackInfo ci) {
-		if (OldAnimationsConfig.isEnabled() && OldAnimationsConfig.instance.oldMultiplayerSettingsPage.get()) {
+		if (OldAnimationsConfig.instance.oldMultiplayerSettingsPage.get()) {
 			/* adds the appropriate label straight from 1.7 */
 			drawCenteredString(textRenderer, dolphinclient$multiplayerOptionsTitle, width / 2, dolphinclient$seperatorWidth + 7, 16777215);
 		}

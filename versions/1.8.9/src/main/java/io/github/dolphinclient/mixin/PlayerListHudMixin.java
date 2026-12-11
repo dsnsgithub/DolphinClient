@@ -34,7 +34,7 @@ import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.llamalad7.mixinextras.sugar.Local;
 import com.llamalad7.mixinextras.sugar.Share;
 import com.llamalad7.mixinextras.sugar.ref.LocalRef;
-import io.github.dolphinclient.bridge.impl.AxoRenderContextImpl;
+import io.github.dolphinclient.bridge.impl.ClientRenderContextImpl;
 import io.github.dolphinclient.modules.hud.HudManagerCommon;
 import io.github.dolphinclient.modules.hud.gui.hud.vanilla.PlayerTabOverlayHud;
 import io.github.dolphinclient.modules.hypixel.NickHider;
@@ -88,7 +88,7 @@ public abstract class PlayerListHudMixin extends GuiElement {
 		if (BedwarsMod.getInstance().isEnabled() && BedwarsMod.getInstance().customTabList.get() &&
 			BedwarsMod.getInstance().blockLatencyIcon() && (BedwarsMod.getInstance().isWaiting() || BedwarsMod.getInstance().inGame())) {
 			ci.cancel();
-		} else if (((PlayerTabOverlayHud) HudManagerCommon.getInstance().get(PlayerTabOverlayHud.ID)).renderNumericPing(AxoRenderContextImpl.getInstance(), width, x, y, entry)) {
+		} else if (((PlayerTabOverlayHud) HudManagerCommon.getInstance().get(PlayerTabOverlayHud.ID)).renderNumericPing(ClientRenderContextImpl.getInstance(), width, x, y, entry)) {
 			ci.cancel();
 		}
 	}
@@ -151,7 +151,7 @@ public abstract class PlayerListHudMixin extends GuiElement {
 		}
 
 		game.renderCustomScoreboardObjective(
-			AxoRenderContextImpl.getInstance(), playerEntry.getProfile().getName(),
+			ClientRenderContextImpl.getInstance(), playerEntry.getProfile().getName(),
 			objective.getScoreboard().getScore(player, objective).get(), y, endX);
 		ci.cancel();
 
@@ -257,7 +257,7 @@ public abstract class PlayerListHudMixin extends GuiElement {
 		if (!tablist.isEnabled() || tablist.backgroundDisabled()) {
 			return;
 		}
-		var g = AxoRenderContextImpl.getInstance();
+		var g = ClientRenderContextImpl.getInstance();
 		var x = width / 2 - r / 2 - 1;
 		var y = q - 1;
 		var x2 = width / 2 + r / 2 + 1;

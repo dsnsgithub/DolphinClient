@@ -37,7 +37,7 @@ public class DisconnectedScreenMixin extends Screen {
 
 	@WrapOperation(method = "init", at = @At(value = "NEW", target = "(IIILjava/lang/String;)Lnet/minecraft/client/gui/widget/ButtonWidget;"))
 	private ButtonWidget dolphinclient$disconnectScreenInit(int i, int j, int k, String string, Operation<ButtonWidget> original) {
-		if (OldAnimationsConfig.isEnabled() && OldAnimationsConfig.instance.disconnectScreen.get()) {
+		if (OldAnimationsConfig.instance.disconnectScreen.get()) {
 			/* reposition the button slightly to match 1.7 */
 			k = height / 4 + 120 + 12;
 			int fontHeight = textRenderer != null ? textRenderer.fontHeight : 9;
@@ -50,7 +50,7 @@ public class DisconnectedScreenMixin extends Screen {
 
 	@WrapOperation(method = "render", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/screen/DisconnectedScreen;drawCenteredString(Lnet/minecraft/client/render/TextRenderer;Ljava/lang/String;III)V", ordinal = 0))
 	private void dolphinclient$disconnectScreenRendering(DisconnectedScreen instance, TextRenderer textRenderer, String s, int i, int j, int k, Operation<Void> original) {
-		if (OldAnimationsConfig.isEnabled() && OldAnimationsConfig.instance.disconnectScreen.get()) {
+		if (OldAnimationsConfig.instance.disconnectScreen.get()) {
 			/* reposition the text slightly to match 1.7 */
 			j = height / 2 - 50;
 		}
@@ -59,7 +59,7 @@ public class DisconnectedScreenMixin extends Screen {
 
 	@ModifyExpressionValue(method = "render", at = @At(value = "FIELD", opcode = Opcodes.GETFIELD, target = "Lnet/minecraft/client/gui/screen/DisconnectedScreen;textHeight:I", ordinal = 1))
 	private int dolphinclient$redirectTextHeight(int original) {
-		if (OldAnimationsConfig.isEnabled() && OldAnimationsConfig.instance.disconnectScreen.get()) {
+		if (OldAnimationsConfig.instance.disconnectScreen.get()) {
 			/* reposition this other text slightly to match 1.7 */
 			original = 60;
 		}

@@ -31,7 +31,6 @@ public class OldButtonWidget extends ButtonWidget {
 
 	@Override
 	public void render(Minecraft minecraft, int i, int j) {
-		/* axolotlclient actually fixes some issues with the button rendering */
 		/* i want those issues tho :p they're important to be 1:1 with 1.7 */
 		if (visible) {
 			TextRenderer textRenderer = minecraft.textRenderer;

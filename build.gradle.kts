@@ -15,9 +15,6 @@ version = "${project.version}"
 group = "io.github.dolphinclient"
 
 repositories {
-	maven {
-		url = uri("https://maven.axolotlclient.com/releases")
-	}
 	mavenCentral()
 }
 
@@ -26,15 +23,8 @@ allprojects {
 		maven("https://maven.terraformersmc.com/releases")
 		maven("https://maven.fabricmc.net")
 		maven("https://maven.quiltmc.org/repository/release")
-		maven("https://maven.axolotlclient.com/releases")
-		maven("https://maven.axolotlclient.com/snapshots")
 		maven("https://maven.parchmentmc.org")
 		maven("https://libraries.minecraft.net/")
-		maven("https://repo.hypixel.net/repository/Hypixel/") {
-			content {
-				includeGroup("net.hypixel")
-			}
-		}
 		exclusiveContent {
 			forRepository {
 				maven("https://api.modrinth.com/maven")
@@ -69,7 +59,7 @@ subprojects {
 	}
 
 	license {
-		// Match original DolphinClient files first, then modified AxolotlClient
+		// Match original DolphinClient files first, then modified upstream
 		// files, then unmodified upstream files. LGPL requires keeping the
 		// original copyright on derived files.
 		rule(rootProject.file("HEADER_NEW"))

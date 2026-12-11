@@ -26,27 +26,26 @@ import java.math.RoundingMode;
 import java.text.DecimalFormat;
 import java.util.List;
 
-import io.github.axolotlclient.AxolotlClientConfig.api.options.Option;
-import io.github.axolotlclient.AxolotlClientConfig.impl.options.IntegerOption;
+import io.github.dolphinclient.config.options.Option;
+import io.github.dolphinclient.config.options.IntegerOption;
 import io.github.dolphinclient.bridge.Platform;
-import io.github.dolphinclient.bridge.entity.AxoEntity;
+import io.github.dolphinclient.bridge.entity.ClientEntity;
 import io.github.dolphinclient.bridge.events.Events;
 import io.github.dolphinclient.bridge.math.Vec3;
-import io.github.dolphinclient.bridge.util.AxoI18n;
-import io.github.dolphinclient.bridge.util.AxoIdentifier;
+import io.github.dolphinclient.bridge.util.ClientI18n;
+import io.github.dolphinclient.bridge.util.ClientIdentifier;
 import io.github.dolphinclient.modules.hud.gui.entry.SimpleTextHudEntry;
 
-// https://github.com/AxolotlClient/AxolotlClient-mod/blob/4ae2678bfe9e0908be1a7a34e61e689c8005ae0a/src/main/java/io/github/dolphinclient/modules/hud/gui/hud/ReachDisplayHud.java
 // https://github.com/DarkKronicle/KronHUD/blob/703b87a7c938ba25da9105d731b70d3bc66efd1e/src/main/java/io/github/darkkronicle/kronhud/gui/hud/simple/ReachHud.java
 public class ReachHud extends SimpleTextHudEntry {
 
-	public static final AxoIdentifier ID = AxoIdentifier.of("kronhud", "reachhud");
+	public static final ClientIdentifier ID = ClientIdentifier.of("kronhud", "reachhud");
 	private final IntegerOption decimalPlaces = new IntegerOption("decimalplaces", 0, 0, 15);
 
 	private String currentDist;
 	private long lastTime = 0;
 
-	private static double getAttackDistance(AxoEntity attacking, AxoEntity receiving) {
+	private static double getAttackDistance(ClientEntity attacking, ClientEntity receiving) {
 		var recHitboxRadii = receiving.br$getBoundingBoxHalfDimensions();
 		var attPos = attacking.br$getEyePos(1.0f).sub(receiving.br$getPos().add(0, receiving.br$getHeight()/2f, 0)).negate();
 		return Math.max(distToBox(attPos, recHitboxRadii), 0);
@@ -81,7 +80,7 @@ public class ReachHud extends SimpleTextHudEntry {
 	}
 
 	@Override
-	public AxoIdentifier getId() {
+	public ClientIdentifier getId() {
 		return ID;
 	}
 
@@ -110,6 +109,6 @@ public class ReachHud extends SimpleTextHudEntry {
 
 	@Override
 	public String getLabel() {
-		return AxoI18n.translate("blocks");
+		return ClientI18n.translate("blocks");
 	}
 }

@@ -21,12 +21,12 @@
  */
 package io.github.dolphinclient.modules;
 
-import io.github.dolphinclient.bridge.AxoMinecraftClient;
+import io.github.dolphinclient.bridge.MinecraftClientBridge;
 
 public abstract class AbstractCommonModule implements Module {
-	protected final AxoMinecraftClient client;
+	protected final MinecraftClientBridge client;
 
 	public AbstractCommonModule() {
-		client = AxoMinecraftClient.getInstance();
+		client = MinecraftClientBridge.getInstance();
 	}
 }

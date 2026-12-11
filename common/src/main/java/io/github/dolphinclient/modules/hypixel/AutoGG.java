@@ -27,10 +27,10 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.stream.Collectors;
 
-import io.github.axolotlclient.AxolotlClientConfig.api.options.OptionCategory;
-import io.github.axolotlclient.AxolotlClientConfig.impl.options.BooleanOption;
-import io.github.axolotlclient.AxolotlClientConfig.impl.options.StringOption;
-import io.github.dolphinclient.bridge.AxoMinecraftClient;
+import io.github.dolphinclient.config.options.OptionCategory;
+import io.github.dolphinclient.config.options.BooleanOption;
+import io.github.dolphinclient.config.options.StringOption;
+import io.github.dolphinclient.bridge.MinecraftClientBridge;
 import io.github.dolphinclient.bridge.events.Events;
 import io.github.dolphinclient.bridge.events.types.ReceiveChatMessageEvent;
 import lombok.Getter;
@@ -51,7 +51,7 @@ public class AutoGG implements AbstractHypixelMod {
 	public final BooleanOption glhf = new BooleanOption("printGLHF", false);
 	public final StringOption glhfString = new StringOption("glhfString", "glhf");
 	private final OptionCategory category = OptionCategory.create("autogg");
-	private final AxoMinecraftClient client = AxoMinecraftClient.getInstance();
+	private final MinecraftClientBridge client = MinecraftClientBridge.getInstance();
 	private final BooleanOption onHypixel = new BooleanOption("onHypixel", false);
 	private final BooleanOption onBWP = new BooleanOption("onBWP", false);
 	private final BooleanOption onPVPL = new BooleanOption("onPVPL", false);
@@ -180,7 +180,7 @@ public class AutoGG implements AbstractHypixelMod {
 		if (System.currentTimeMillis() - this.lastTime > 3000 && options != null) {
 			for (String s : options) {
 				if (messageReceived.contains(s)) {
-					AxoMinecraftClient.getInstance().br$sendToServer(messageToSend);
+					MinecraftClientBridge.getInstance().br$sendToServer(messageToSend);
 					this.lastTime = System.currentTimeMillis();
 					return;
 				}

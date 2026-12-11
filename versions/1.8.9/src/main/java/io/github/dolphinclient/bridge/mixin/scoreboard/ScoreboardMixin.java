@@ -24,10 +24,10 @@ package io.github.dolphinclient.bridge.mixin.scoreboard;
 
 import java.util.Collection;
 
-import io.github.dolphinclient.bridge.scores.AxoObjective;
-import io.github.dolphinclient.bridge.scores.AxoScoreboard;
-import io.github.dolphinclient.bridge.scores.AxoScoreboardScore;
-import io.github.dolphinclient.bridge.scores.AxoTeam;
+import io.github.dolphinclient.bridge.scores.ClientObjective;
+import io.github.dolphinclient.bridge.scores.ClientScoreboard;
+import io.github.dolphinclient.bridge.scores.ClientScoreboardScore;
+import io.github.dolphinclient.bridge.scores.ClientTeam;
 import net.minecraft.scoreboard.Scoreboard;
 import net.minecraft.scoreboard.ScoreboardObjective;
 import net.minecraft.scoreboard.ScoreboardScore;
@@ -36,7 +36,7 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 
 @Mixin(Scoreboard.class)
-public abstract class ScoreboardMixin implements AxoScoreboard {
+public abstract class ScoreboardMixin implements ClientScoreboard {
 
 	@Shadow
 	public abstract Team getTeamOfMember(String string);
@@ -48,17 +48,17 @@ public abstract class ScoreboardMixin implements AxoScoreboard {
 	public abstract Collection<ScoreboardScore> getScores(ScoreboardObjective scoreboardObjective);
 
 	@Override
-	public Collection<? extends AxoScoreboardScore> br$getScores(AxoObjective objective) {
+	public Collection<? extends ClientScoreboardScore> br$getScores(ClientObjective objective) {
 		return getScores((ScoreboardObjective) objective);
 	}
 
 	@Override
-	public AxoTeam br$getTeamOfMember(String s) {
+	public ClientTeam br$getTeamOfMember(String s) {
 		return getTeamOfMember(s);
 	}
 
 	@Override
-	public AxoTeam br$getTeam(String s) {
+	public ClientTeam br$getTeam(String s) {
 		return getTeam(s);
 	}
 }

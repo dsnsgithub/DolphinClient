@@ -96,10 +96,6 @@ public abstract class MinecraftMixin {
 	@Inject(method = "handleMouseDown", at = @At(value = "FIELD", opcode = Opcodes.GETFIELD, target = "Lnet/minecraft/client/Minecraft;attackCooldown:I"))
 	private void dolphinclient$oldMiningBehavior(boolean holdingAttack, CallbackInfo ci) {
 		/* this was a massive pain in the butt to figure out */
-		if (!OldAnimationsConfig.isEnabled()) {
-			return;
-		}
-
 		/* the conditions used in 1.7/1.8 */
 		boolean hasIntentToMine = holdingAttack && crosshairTarget != null && crosshairTarget.type == HitResult.Type.BLOCK;
 
@@ -120,7 +116,7 @@ public abstract class MinecraftMixin {
 
 	@Inject(method = "doAttack", at = @At("HEAD" /* this is the best injection point for this to be 1:1 with 1.7 */))
 	private void dolphinclient$oldSwingVisual(CallbackInfo ci) {
-		if (!OldAnimationsConfig.isEnabled() || !OldAnimationsConfig.instance.oldSwingVisual.get()) {
+		if (!OldAnimationsConfig.instance.oldSwingVisual.get()) {
 			return;
 		}
 		/* in 1.7, the 10 tick cooldown almost never occurs */
@@ -154,7 +150,7 @@ public abstract class MinecraftMixin {
 		/* MC-70359 */
 		/* this will flag Grim's PackOrderI... but so do the other clients, so we should be as safe as them */
 		/* contrary to popular belief, this feature existed in 1.8.0 and was removed in 1.8.1 */
-		if (OldAnimationsConfig.isEnabled() && OldAnimationsConfig.instance.allowMiningCancel.get()) {
+		if (OldAnimationsConfig.instance.allowMiningCancel.get()) {
 			return false;
 		}
 		return original;
@@ -165,10 +161,6 @@ public abstract class MinecraftMixin {
 		//todo: i can probably make this better
 
 		/* nostalgia! */
-		if (!OldAnimationsConfig.isEnabled()) {
-			return;
-		}
-
 		String title;
 		if (OldAnimationsConfig.instance.show1_7_10.get()) {
 			if (DolphinClient.config().customWindowTitle.get()) {
@@ -195,7 +187,7 @@ public abstract class MinecraftMixin {
 
 	@WrapOperation(method = "populateCrashReport", at = @At(value = "INVOKE", target = "Lnet/minecraft/util/crash/CrashReportCategory;add(Ljava/lang/String;Ljava/util/concurrent/Callable;)V", ordinal = 0))
 	private void dolphinclient$spoofCrashVersionAgain(CrashReportCategory instance, String string, Callable<String> callable, Operation<Void> original) {
-		if (OldAnimationsConfig.isEnabled() && OldAnimationsConfig.instance.show1_7_10.get()) {
+		if (OldAnimationsConfig.instance.show1_7_10.get()) {
 			/* we do a little trolling frfr ;) */
 			/* ughhh, this injection is kinda poop */
 			callable = () -> "1.7.10";
@@ -205,7 +197,7 @@ public abstract class MinecraftMixin {
 
 	@ModifyExpressionValue(method = "initSnooper", at = @At(value = "FIELD", target = "Lnet/minecraft/client/Minecraft;gameVersion:Ljava/lang/String;", opcode = Opcodes.GETFIELD))
 	private String dolphinclient$spoofSnooperVersionAgain(String original) {
-		if (OldAnimationsConfig.isEnabled() && OldAnimationsConfig.instance.show1_7_10.get()) {
+		if (OldAnimationsConfig.instance.show1_7_10.get()) {
 			return "1.7.10";
 		}
 		return original;
@@ -214,7 +206,7 @@ public abstract class MinecraftMixin {
 	@Inject(method = "runGame", at = @At(value = "INVOKE_STRING", target = "Lnet/minecraft/util/profiler/Profiler;push(Ljava/lang/String;)V", args = "ldc=scheduledExecutables"))
 	private void dolphinclient$oldReloadResouces(CallbackInfo ci) {
 		/* from 1.7 */
-		if (OldAnimationsConfig.isEnabled() && OldAnimationsConfig.instance.dontAsyncReloadResources.get() &&
+		if (OldAnimationsConfig.instance.dontAsyncReloadResources.get() &&
 			(world == null || screen == null) && dolphinclient$reloadTextures) {
 			dolphinclient$reloadTextures = false;
 			reloadResources();
@@ -223,7 +215,7 @@ public abstract class MinecraftMixin {
 
 	@Inject(method = "reloadResourcesAsync", at = @At("HEAD"), cancellable = true)
 	private void dolphinclient$removeAsyncResourceReloading(CallbackInfoReturnable<ListenableFuture<Object>> cir) {
-		if (OldAnimationsConfig.isEnabled() && OldAnimationsConfig.instance.dontAsyncReloadResources.get()) {
+		if (OldAnimationsConfig.instance.dontAsyncReloadResources.get()) {
 			/* taken from 1.7. they dont async reload resources, rather, it's when there isn't a screen rendering */
 			dolphinclient$reloadTextures = true;
 			/* lel */

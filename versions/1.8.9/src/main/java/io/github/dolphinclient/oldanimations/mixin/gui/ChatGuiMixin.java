@@ -32,11 +32,11 @@ public class ChatGuiMixin {
 		/* MC-36812 */
 		/* forge actually fixes this in 1.7 funnily enough */
 		/* only the background will change opacity now lmao */
-		return !OldAnimationsConfig.isEnabled() || !OldAnimationsConfig.instance.buggedChatOpacity.get();
+		return !OldAnimationsConfig.instance.buggedChatOpacity.get();
 	}
 
 	@WrapWithCondition(method = "render", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/render/platform/GlStateManager;disableAlphaTest()V"))
 	private boolean dolphinclient$oldChatOpacityState2() {
-		return !OldAnimationsConfig.isEnabled() || !OldAnimationsConfig.instance.buggedChatOpacity.get();
+		return !OldAnimationsConfig.instance.buggedChatOpacity.get();
 	}
 }

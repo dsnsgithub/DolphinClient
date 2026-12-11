@@ -27,11 +27,11 @@ import java.io.IOException;
 
 import io.github.dolphinclient.DolphinClient;
 import io.github.dolphinclient.DolphinClientCommon;
-import io.github.axolotlclient.AxolotlClientConfig.api.options.OptionCategory;
-import io.github.axolotlclient.AxolotlClientConfig.api.util.Color;
-import io.github.axolotlclient.AxolotlClientConfig.impl.options.BooleanOption;
-import io.github.axolotlclient.AxolotlClientConfig.impl.options.ColorOption;
-import io.github.axolotlclient.AxolotlClientConfig.impl.options.IntegerOption;
+import io.github.dolphinclient.config.options.OptionCategory;
+import io.github.dolphinclient.config.value.Color;
+import io.github.dolphinclient.config.options.BooleanOption;
+import io.github.dolphinclient.config.options.ColorOption;
+import io.github.dolphinclient.config.options.IntegerOption;
 import io.github.dolphinclient.mixin.MinecraftClientAccessor;
 import io.github.dolphinclient.mixin.ShaderEffectAccessor;
 import io.github.dolphinclient.modules.AbstractModule;

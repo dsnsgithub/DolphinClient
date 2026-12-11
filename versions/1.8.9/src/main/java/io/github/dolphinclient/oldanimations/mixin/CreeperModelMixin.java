@@ -34,6 +34,6 @@ public class CreeperModelMixin {
 	private int dolphinclient$creeperOffset(int original) {
 		/* MC-3631 */
 		/* vro was floating in 1.7 fr fr */
-		return OldAnimationsConfig.isEnabled() && OldAnimationsConfig.instance.creeperOffset.get() ? 4 : original;
+		return OldAnimationsConfig.instance.creeperOffset.get() ? 4 : original;
 	}
 }

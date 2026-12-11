@@ -25,10 +25,10 @@ package io.github.dolphinclient.modules.hud.gui.entry;
 
 import java.util.List;
 
-import io.github.axolotlclient.AxolotlClientConfig.api.options.Option;
-import io.github.axolotlclient.AxolotlClientConfig.impl.options.BooleanOption;
-import io.github.axolotlclient.AxolotlClientConfig.impl.options.ColorOption;
-import io.github.axolotlclient.AxolotlClientConfig.impl.options.EnumOption;
+import io.github.dolphinclient.config.options.Option;
+import io.github.dolphinclient.config.options.BooleanOption;
+import io.github.dolphinclient.config.options.ColorOption;
+import io.github.dolphinclient.config.options.EnumOption;
 import io.github.dolphinclient.modules.hud.gui.component.DynamicallyPositionable;
 import io.github.dolphinclient.modules.hud.gui.layout.AnchorPoint;
 import io.github.dolphinclient.modules.hud.util.DefaultOptions;

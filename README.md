@@ -28,7 +28,6 @@ Tested Dolphin Optimized on a Ryzen 7 5800x, RTX 3070:
 > DolphinClient is a relatively new client, so if you run into any issues or feel like this client is missing a feature, please create an issue or feature request [here](https://github.com/dsnsgithub/DolphinClient/issues)! Feedback will be used to improve the client further 🙏.
 
 
-Dolphin Client is a fork of [AxolotlClient](https://codeberg.org/AxolotlClient/AxolotlClient-mod) (with rewritten configuration + tweaks), while Dolphin Optimized also includes a potent combination of optimization mods.
 
 For those nerdy and curious enough to care, Dolphin Optimized is built on:
 
@@ -52,11 +51,11 @@ For those nerdy and curious enough to care, Dolphin Optimized is built on:
 Licensing
 </summary>
 
-DolphinClient is a fork of AxolotlClient and is licensed under the LGPL-3.0-or-later License.
-Original AxolotlClient copyright is retained. For more information see the [LICENSE](LICENSE) file.
+
+DolphinClient is licensed under the [LGPL-3.0-or-later License](LICENSE).
 
 ```
-DolphinClient (fork of AxolotlClient)
+DolphinClient
 Copyright (C) 2021-present moehreag + Contributors
 Copyright (C) 2026 DSNS <dominic@seung.dev>
 

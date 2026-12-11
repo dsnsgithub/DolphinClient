@@ -24,9 +24,9 @@
 package io.github.dolphinclient.modules.hypixel;
 
 import io.github.dolphinclient.DolphinClientCommon;
-import io.github.axolotlclient.AxolotlClientConfig.api.options.OptionCategory;
-import io.github.axolotlclient.AxolotlClientConfig.impl.options.BooleanOption;
-import io.github.dolphinclient.bridge.key.AxoKeybinding;
+import io.github.dolphinclient.config.options.OptionCategory;
+import io.github.dolphinclient.config.options.BooleanOption;
+import io.github.dolphinclient.bridge.key.ClientKeybinding;
 import lombok.Getter;
 
 public class Skyblock implements AbstractHypixelMod {
@@ -39,7 +39,7 @@ public class Skyblock implements AbstractHypixelMod {
 	@Override
 	public void init() {
 		category.add(rotationLocked);
-		AxoKeybinding.create(null, "lockRotation")
+		ClientKeybinding.create(null, "lockRotation")
 			.br$registerOnConsumeClick(() -> {
 				rotationLocked.toggle();
 				DolphinClientCommon.getInstance().saveConfig();

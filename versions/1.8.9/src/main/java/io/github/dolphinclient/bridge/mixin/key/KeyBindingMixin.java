@@ -27,9 +27,9 @@ import java.util.List;
 
 import com.llamalad7.mixinextras.sugar.Local;
 import io.github.dolphinclient.bridge.events.Events;
-import io.github.dolphinclient.bridge.impl.AxoKeyImpl;
-import io.github.dolphinclient.bridge.key.AxoKey;
-import io.github.dolphinclient.bridge.key.AxoKeybinding;
+import io.github.dolphinclient.bridge.impl.ClientKeyImpl;
+import io.github.dolphinclient.bridge.key.ClientKey;
+import io.github.dolphinclient.bridge.key.ClientKeybinding;
 import net.minecraft.client.options.KeyBinding;
 import org.objectweb.asm.Opcodes;
 import org.spongepowered.asm.mixin.Mixin;
@@ -43,7 +43,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
  * An abstract representation of a keybind
  */
 @Mixin(KeyBinding.class)
-public abstract class KeyBindingMixin implements AxoKeybinding {
+public abstract class KeyBindingMixin implements ClientKeybinding {
 	@Shadow
 	public abstract boolean isPressed();
 
@@ -111,8 +111,8 @@ public abstract class KeyBindingMixin implements AxoKeybinding {
 	}
 
 	@Override
-	public AxoKey br$getBoundKey() {
-		return AxoKeyImpl.get(keyCode);
+	public ClientKey br$getBoundKey() {
+		return ClientKeyImpl.get(keyCode);
 	}
 
 	@Override

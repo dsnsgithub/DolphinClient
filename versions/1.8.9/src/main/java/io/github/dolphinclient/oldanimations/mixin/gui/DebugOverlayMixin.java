@@ -48,23 +48,23 @@ public abstract class DebugOverlayMixin {
 	@ModifyExpressionValue(method = "getGameInfo", at = @At(value = "CONSTANT", args = "stringValue=Minecraft 1.8.9 ("))
 	private String dolphinclient$spoofDebugVersion(String original) {
 		/* nostalgiaaaa */
-		return OldAnimationsConfig.isEnabled() && OldAnimationsConfig.instance.show1_7_10.get() ? "Minecraft 1.7.10 (" : original;
+		return OldAnimationsConfig.instance.show1_7_10.get() ? "Minecraft 1.7.10 (" : original;
 	}
 
 	@WrapOperation(method = "getGameInfo", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/Minecraft;getGameVersion()Ljava/lang/String;"))
 	private String dolphinclient$spoofDebugVersion2(Minecraft instance, Operation<String> original) {
 		/* why does it show the game version twice!!?? */
-		return OldAnimationsConfig.isEnabled() && OldAnimationsConfig.instance.show1_7_10.get() ? "1.7.10" : original.call(instance);
+		return OldAnimationsConfig.instance.show1_7_10.get() ? "1.7.10" : original.call(instance);
 	}
 
 	@ModifyExpressionValue(method = "drawGameInfo", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/overlay/DebugOverlay;getGameInfo()Ljava/util/List;"))
 	private List<String> dolphinclient$replaceGameInfo(List<String> original) {
-		return OldAnimationsConfig.isEnabled() && OldAnimationsConfig.instance.debugInfo.get() ? DebugComponents.getLeft() : original;
+		return OldAnimationsConfig.instance.debugInfo.get() ? DebugComponents.getLeft() : original;
 	}
 
 	@Inject(method = "drawGameInfo", at = @At("TAIL"), remap = false)
 	private void dolphinclient$addBottomLeftColumn(CallbackInfo ci) {
-		if (OldAnimationsConfig.isEnabled() && OldAnimationsConfig.instance.debugInfo.get()) {
+		if (OldAnimationsConfig.instance.debugInfo.get()) {
 			/* renders the bottom left column of debug text, but in the greyish color just like 1.7 */
 			final int fontHeight = textRenderer.fontHeight - (OldAnimationsConfig.instance.debugTextSpacing.get() ? 1 : 0);
 			int top = DebugComponents.getLeft().size() * 10 + 4 /* should be 64, just like 1.7 */;
@@ -81,30 +81,30 @@ public abstract class DebugOverlayMixin {
 
 	@ModifyExpressionValue(method = "drawSystemInfo", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/overlay/DebugOverlay;getSystemInfo()Ljava/util/List;"))
 	private List<String> dolphinclient$replaceSystemInfo(List<String> original) {
-		return OldAnimationsConfig.isEnabled() && OldAnimationsConfig.instance.debugInfo.get() ? DebugComponents.getRight() : original;
+		return OldAnimationsConfig.instance.debugInfo.get() ? DebugComponents.getRight() : original;
 	}
 
 	@WrapOperation(method = {"drawGameInfo", "drawSystemInfo"}, at = @At(value = "FIELD", opcode = Opcodes.GETFIELD, target = "Lnet/minecraft/client/render/TextRenderer;fontHeight:I"))
 	private int dolphinclient$changeFontHeight(TextRenderer instance, Operation<Integer> original) {
-		return OldAnimationsConfig.isEnabled() && OldAnimationsConfig.instance.debugTextSpacing.get() ? 10 : original.call(instance);
+		return OldAnimationsConfig.instance.debugTextSpacing.get() ? 10 : original.call(instance);
 	}
 
 	@WrapWithCondition(method = {"drawGameInfo", "drawSystemInfo"}, at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/overlay/DebugOverlay;fill(IIIII)V"))
 	private boolean dolphinclient$removeBackgroundRectangle(int left, int top, int right, int bottom, int color) {
 		/* disable rendering the rectangular background, just like 1.7 */
-		return !OldAnimationsConfig.isEnabled() || !OldAnimationsConfig.instance.disableDebugBackground.get();
+		return !OldAnimationsConfig.instance.disableDebugBackground.get();
 	}
 
 	@WrapOperation(method = "drawSystemInfo", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/render/TextRenderer;draw(Ljava/lang/String;III)I"))
 	private int dolphinclient$addTextShadow(TextRenderer instance, String text, int x, int y, int color, Operation<Integer> original) {
 		/* uses the alternative drawString method which allows text shadows, just like in 1.7 */
-		return instance.draw(text, x, y, color, OldAnimationsConfig.isEnabled() && OldAnimationsConfig.instance.debugTextShadow.get());
+		return instance.draw(text, x, y, color, OldAnimationsConfig.instance.debugTextShadow.get());
 	}
 
 	@WrapOperation(method = "drawGameInfo", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/render/TextRenderer;draw(Ljava/lang/String;III)I"))
 	private int dolphinclient$addTextShadow2(TextRenderer instance, String text, int x, int y, int color, Operation<Integer> original) {
 		/* same as above redirect, but the text is white, just like in 1.7 */
-		int textColor = OldAnimationsConfig.isEnabled() && OldAnimationsConfig.instance.debugTextColorScheme.get() ? 16777215 : 0xE0E0E0;
-		return instance.draw(text, x, y, textColor, OldAnimationsConfig.isEnabled() && OldAnimationsConfig.instance.debugTextShadow.get());
+		int textColor = OldAnimationsConfig.instance.debugTextColorScheme.get() ? 16777215 : 0xE0E0E0;
+		return instance.draw(text, x, y, textColor, OldAnimationsConfig.instance.debugTextShadow.get());
 	}
 }

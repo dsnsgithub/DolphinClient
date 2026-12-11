@@ -31,7 +31,7 @@ public class VideoOptionsScreenMixin {
 	@Dynamic("Spoof OptiFine Minecraft version")
 	@ModifyExpressionValue(method = "render", at = @At(value = "CONSTANT", args = "stringValue=Minecraft 1.8.9"), require = 0)
 	private String dolphinclient$spoofOptiFineMinecraftVersion(String original) {
-		if (OldAnimationsConfig.isEnabled() && OldAnimationsConfig.instance.show1_7_10.get()) {
+		if (OldAnimationsConfig.instance.show1_7_10.get()) {
 			/* hopefully optifine doesnt have 1.8.9 anywhere else */
 			return "Minecraft 1.7.10";
 		}

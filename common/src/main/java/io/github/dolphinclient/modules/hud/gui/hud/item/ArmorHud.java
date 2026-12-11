@@ -29,17 +29,17 @@ import java.util.Locale;
 import java.util.function.Supplier;
 import java.util.stream.Stream;
 
-import io.github.axolotlclient.AxolotlClientConfig.api.options.Option;
-import io.github.axolotlclient.AxolotlClientConfig.api.util.Colors;
-import io.github.axolotlclient.AxolotlClientConfig.impl.options.BooleanOption;
-import io.github.axolotlclient.AxolotlClientConfig.impl.options.ColorOption;
-import io.github.axolotlclient.AxolotlClientConfig.impl.options.EnumOption;
+import io.github.dolphinclient.config.options.Option;
+import io.github.dolphinclient.config.value.Colors;
+import io.github.dolphinclient.config.options.BooleanOption;
+import io.github.dolphinclient.config.options.ColorOption;
+import io.github.dolphinclient.config.options.EnumOption;
 import io.github.dolphinclient.bridge.BridgeVersion;
-import io.github.dolphinclient.bridge.item.AxoEnchants;
-import io.github.dolphinclient.bridge.item.AxoItemStack;
-import io.github.dolphinclient.bridge.item.AxoItems;
-import io.github.dolphinclient.bridge.render.AxoRenderContext;
-import io.github.dolphinclient.bridge.util.AxoIdentifier;
+import io.github.dolphinclient.bridge.item.ClientEnchants;
+import io.github.dolphinclient.bridge.item.ClientItemStack;
+import io.github.dolphinclient.bridge.item.ClientItems;
+import io.github.dolphinclient.bridge.render.ClientRenderContext;
+import io.github.dolphinclient.bridge.util.ClientIdentifier;
 import io.github.dolphinclient.modules.hud.gui.entry.TextHudEntry;
 import io.github.dolphinclient.modules.hud.gui.layout.AnchorPoint;
 import io.github.dolphinclient.modules.hud.gui.layout.CardinalOrder;
@@ -57,13 +57,13 @@ import io.github.dolphinclient.util.ItemUtil;
  */
 public class ArmorHud extends TextHudEntry {
 
-	public static final AxoIdentifier ID = AxoIdentifier.of("kronhud", "armorhud");
-	private static final Supplier<AxoItemStack> PLACEHOLDER_MAIN_HAND = CommonUtil.memoize(() -> AxoItemStack.of(AxoItems.IRON_SWORD));
-	private static final Supplier<List<AxoItemStack>> PLACEHOLDER_GEAR = CommonUtil.memoize(() -> List.of(
-		AxoItemStack.of(AxoItems.IRON_BOOTS),
-		AxoItemStack.of(AxoItems.IRON_LEGGINGS),
-		AxoItemStack.of(AxoItems.IRON_CHESTPLATE),
-		AxoItemStack.of(AxoItems.IRON_HELMET)
+	public static final ClientIdentifier ID = ClientIdentifier.of("kronhud", "armorhud");
+	private static final Supplier<ClientItemStack> PLACEHOLDER_MAIN_HAND = CommonUtil.memoize(() -> ClientItemStack.of(ClientItems.IRON_SWORD));
+	private static final Supplier<List<ClientItemStack>> PLACEHOLDER_GEAR = CommonUtil.memoize(() -> List.of(
+		ClientItemStack.of(ClientItems.IRON_BOOTS),
+		ClientItemStack.of(ClientItems.IRON_LEGGINGS),
+		ClientItemStack.of(ClientItems.IRON_CHESTPLATE),
+		ClientItemStack.of(ClientItems.IRON_HELMET)
 	));
 
 	protected final BooleanOption showProtLvl = new BooleanOption("showProtectionLevel", false);
@@ -83,19 +83,19 @@ public class ArmorHud extends TextHudEntry {
 	}
 
 	@Override
-	public void render(AxoRenderContext ctx, float delta) {
+	public void render(ClientRenderContext ctx, float delta) {
 		final var player = client.br$getPlayer();
 		if (player == null) {
 			return;
 		}
-		if (hideIfEmpty.get() && Stream.concat(mainHandItemPosition.get() == MainHandItemPosition.DISABLED ? Stream.empty() : Stream.of(player.br$getInventory().br$getMainHand()), player.br$getInventory().br$getArmor().stream()).allMatch(AxoItemStack::br$isEmpty)) {
+		if (hideIfEmpty.get() && Stream.concat(mainHandItemPosition.get() == MainHandItemPosition.DISABLED ? Stream.empty() : Stream.of(player.br$getInventory().br$getMainHand()), player.br$getInventory().br$getArmor().stream()).allMatch(ClientItemStack::br$isEmpty)) {
 			return;
 		}
 		super.render(ctx, delta);
 	}
 
 	@Override
-	public void renderComponent(AxoRenderContext graphics, float delta) {
+	public void renderComponent(ClientRenderContext graphics, float delta) {
 		final var player = client.br$getPlayer();
 		if (player == null) {
 			return;
@@ -112,7 +112,7 @@ public class ArmorHud extends TextHudEntry {
 	}
 
 	@Override
-	public void renderPlaceholderComponent(AxoRenderContext graphics, float delta) {
+	public void renderPlaceholderComponent(ClientRenderContext graphics, float delta) {
 		if (BridgeVersion.is26OrLater()) {
 			if (client.br$getWorld() == null) {
 				var w = order.get().isXAxis() ? 20 : 100;
@@ -147,8 +147,8 @@ public class ArmorHud extends TextHudEntry {
 	}
 
 	private void renderInternal(
-		AxoRenderContext context,
-		AxoItemStack mainHand, List<? extends AxoItemStack> armor,
+		ClientRenderContext context,
+		ClientItemStack mainHand, List<? extends ClientItemStack> armor,
 		int mainHandCount
 	) {
 		int width = 20;
@@ -211,11 +211,11 @@ public class ArmorHud extends TextHudEntry {
 				lastY -= 20;
 			}
 
-			for (AxoItemStack stack : armor) {
+			for (ClientItemStack stack : armor) {
 				String label = null;
 
-				if (showProtLvl.get() && stack.br$hasEnchantment(AxoEnchants.PROTECTION)) {
-					label = String.valueOf(stack.br$getEnchantment(AxoEnchants.PROTECTION));
+				if (showProtLvl.get() && stack.br$hasEnchantment(ClientEnchants.PROTECTION)) {
+					label = String.valueOf(stack.br$getEnchantment(ClientEnchants.PROTECTION));
 				}
 
 				var x = pos.x() + 2;
@@ -299,8 +299,8 @@ public class ArmorHud extends TextHudEntry {
 			for (var stack : armor) {
 				String label = null;
 
-				if (showProtLvl.get() && stack.br$hasEnchantment(AxoEnchants.PROTECTION)) {
-					label = String.valueOf(stack.br$getEnchantment(AxoEnchants.PROTECTION));
+				if (showProtLvl.get() && stack.br$hasEnchantment(ClientEnchants.PROTECTION)) {
+					label = String.valueOf(stack.br$getEnchantment(ClientEnchants.PROTECTION));
 				}
 
 				if (order == CardinalOrder.TOP_DOWN) {
@@ -324,16 +324,16 @@ public class ArmorHud extends TextHudEntry {
 		}
 	}
 
-	public void renderMainItem(AxoRenderContext graphics, AxoItemStack stack, int x, int y, int mainHandCount) {
+	public void renderMainItem(ClientRenderContext graphics, ClientItemStack stack, int x, int y, int mainHandCount) {
 		renderItem(graphics, stack, x, y, mainHandCount == 1 ? null : String.valueOf(mainHandCount));
 	}
 
-	public void renderItem(AxoRenderContext graphics, AxoItemStack stack, int x, int y, String labelOverride) {
+	public void renderItem(ClientRenderContext graphics, ClientItemStack stack, int x, int y, String labelOverride) {
 		graphics.br$renderGuiItemModel(stack, x, y);
 		graphics.br$renderGuiItemOverlay(stack, x, y, labelOverride, textColor.get().toInt(), shadow.get());
 	}
 
-	private void renderDurabilityNumberXAxis(AxoRenderContext graphics, AxoItemStack stack, int x, int y) {
+	private void renderDurabilityNumberXAxis(ClientRenderContext graphics, ClientItemStack stack, int x, int y) {
 		boolean showDurability = showDurabilityNumber.get();
 		boolean showMaxDurability = showMaxDurabilityNumber.get();
 		if (stack.br$isEmpty() || !(showMaxDurability || showDurability) || stack.br$getMaxDamage() == 0) {
@@ -348,7 +348,7 @@ public class ArmorHud extends TextHudEntry {
 			ClientColors.ARGB.opaque(stack.br$getBarColor()), true);
 	}
 
-	private int renderDurabilityNumberYAxis(AxoRenderContext graphics, AxoItemStack stack, int x, int y) {
+	private int renderDurabilityNumberYAxis(ClientRenderContext graphics, ClientItemStack stack, int x, int y) {
 		boolean showDurability = showDurabilityNumber.get();
 		boolean showMaxDurability = showMaxDurabilityNumber.get();
 		if (!(showMaxDurability || showDurability)) {
@@ -377,7 +377,7 @@ public class ArmorHud extends TextHudEntry {
 	}
 
 	@Override
-	public AxoIdentifier getId() {
+	public ClientIdentifier getId() {
 		return ID;
 	}
 

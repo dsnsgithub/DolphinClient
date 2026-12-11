@@ -30,7 +30,7 @@ import java.util.concurrent.Callable;
 import java.util.concurrent.CompletableFuture;
 import java.util.stream.Stream;
 
-import io.github.axolotlclient.AxolotlClientConfig.api.util.Colors;
+import io.github.dolphinclient.config.value.Colors;
 import io.github.dolphinclient.util.DrawUtil;
 import io.github.dolphinclient.util.MathUtil;
 import io.github.dolphinclient.util.Watcher;

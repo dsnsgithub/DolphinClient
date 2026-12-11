@@ -32,6 +32,6 @@ public class LocalClientPlayerEntityMixin {
 	private boolean dolphinclient$allowSneakingToStartSprinting(boolean original) {
 		/* this check simply doesn't exist in 1.7 which allows you to basically double tap your sneaking key to sprint lol */
 		/* MC-45235 */
-		return (!OldAnimationsConfig.isEnabled() || !OldAnimationsConfig.instance.doubleTapSneak.get()) && original;
+		return (!OldAnimationsConfig.instance.doubleTapSneak.get()) && original;
 	}
 }

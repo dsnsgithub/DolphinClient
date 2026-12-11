@@ -34,7 +34,7 @@ public class WitchHeldItemLayerMixin {
 
 	@WrapOperation(method = "render(Lnet/minecraft/entity/living/mob/monster/WitchEntity;FFFFFFF)V", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/render/platform/GlStateManager;translatef(FFF)V", ordinal = 2))
 	private void dolphinclient$oldWitchLayerTransform(float f, float g, float h, Operation<Void> original) {
-		if (OldAnimationsConfig.isEnabled() && OldAnimationsConfig.instance.thirdPersonPositions.get()) {
+		if (OldAnimationsConfig.instance.thirdPersonPositions.get()) {
 			g = 0.1875F;
 			h = -0.3125F;
 		}
@@ -43,7 +43,7 @@ public class WitchHeldItemLayerMixin {
 
 	@ModifyExpressionValue(method = "render(Lnet/minecraft/entity/living/mob/monster/WitchEntity;FFFFFFF)V", at = @At(value = "CONSTANT", args = "floatValue=30.0"))
 	private float dolphinclient$oldWitchLayerTransform2(float original) {
-		if (OldAnimationsConfig.isEnabled() && OldAnimationsConfig.instance.thirdPersonPositions.get()) {
+		if (OldAnimationsConfig.instance.thirdPersonPositions.get()) {
 			return 20.0F;
 		}
 		return original;
@@ -51,7 +51,7 @@ public class WitchHeldItemLayerMixin {
 
 	@ModifyExpressionValue(method = "render(Lnet/minecraft/entity/living/mob/monster/WitchEntity;FFFFFFF)V", at = @At(value = "CONSTANT", args = "floatValue=-5.0"))
 	private float dolphinclient$oldWitchLayerTransform3(float original) {
-		if (OldAnimationsConfig.isEnabled() && OldAnimationsConfig.instance.thirdPersonPositions.get()) {
+		if (OldAnimationsConfig.instance.thirdPersonPositions.get()) {
 			return 45.0F;
 		}
 		return original;
@@ -59,7 +59,7 @@ public class WitchHeldItemLayerMixin {
 
 	@ModifyExpressionValue(method = "render(Lnet/minecraft/entity/living/mob/monster/WitchEntity;FFFFFFF)V", at = @At(value = "CONSTANT", args = "floatValue=-0.125", ordinal = 0))
 	private float dolphinclient$oldWitchLayerTransform4(float original) {
-		if (OldAnimationsConfig.isEnabled() && OldAnimationsConfig.instance.thirdPersonPositions.get()) {
+		if (OldAnimationsConfig.instance.thirdPersonPositions.get()) {
 			return 0.3125F;
 		}
 		return original;
@@ -67,7 +67,7 @@ public class WitchHeldItemLayerMixin {
 
 	@ModifyExpressionValue(method = "render(Lnet/minecraft/entity/living/mob/monster/WitchEntity;FFFFFFF)V", at = @At(value = "CONSTANT", args = "floatValue=-45.0"))
 	private float dolphinclient$oldWitchLayerTransform5(float original) {
-		if (OldAnimationsConfig.isEnabled() && OldAnimationsConfig.instance.thirdPersonPositions.get()) {
+		if (OldAnimationsConfig.instance.thirdPersonPositions.get()) {
 			return -20.0F;
 		}
 		return original;
@@ -75,7 +75,7 @@ public class WitchHeldItemLayerMixin {
 
 	@ModifyExpressionValue(method = "render(Lnet/minecraft/entity/living/mob/monster/WitchEntity;FFFFFFF)V", at = @At(value = "CONSTANT", args = "floatValue=-20.0", ordinal = 1))
 	private float dolphinclient$oldWitchLayerTransform6(float original) {
-		if (OldAnimationsConfig.isEnabled() && OldAnimationsConfig.instance.thirdPersonPositions.get()) {
+		if (OldAnimationsConfig.instance.thirdPersonPositions.get()) {
 			return 45.0F;
 		}
 		return original;
@@ -83,7 +83,7 @@ public class WitchHeldItemLayerMixin {
 
 	@ModifyExpressionValue(method = "render(Lnet/minecraft/entity/living/mob/monster/WitchEntity;FFFFFFF)V", at = @At(value = "CONSTANT", args = "floatValue=-0.0625", ordinal = 1))
 	private float dolphinclient$oldWitchLayerTransform7(float original) {
-		if (OldAnimationsConfig.isEnabled() && OldAnimationsConfig.instance.thirdPersonPositions.get()) {
+		if (OldAnimationsConfig.instance.thirdPersonPositions.get()) {
 			return -0.125F;
 		}
 		return original;
@@ -96,7 +96,7 @@ public class WitchHeldItemLayerMixin {
 
 	@ModifyArg(method = "render(Lnet/minecraft/entity/living/mob/monster/WitchEntity;FFFFFFF)V", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/render/platform/GlStateManager;rotatef(FFFF)V", ordinal = 7), index = 1)
 	private float dolphinclient$oldWitchLayerTransform8(float original) {
-		if (OldAnimationsConfig.isEnabled() && OldAnimationsConfig.instance.thirdPersonPositions.get()) {
+		if (OldAnimationsConfig.instance.thirdPersonPositions.get()) {
 			return -100.0F;
 		}
 		return original;
@@ -104,7 +104,7 @@ public class WitchHeldItemLayerMixin {
 
 	@ModifyArg(method = "render(Lnet/minecraft/entity/living/mob/monster/WitchEntity;FFFFFFF)V", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/render/platform/GlStateManager;rotatef(FFFF)V", ordinal = 8), index = 1)
 	private float dolphinclient$oldWitchLayerTransform9(float original) {
-		if (OldAnimationsConfig.isEnabled() && OldAnimationsConfig.instance.thirdPersonPositions.get()) {
+		if (OldAnimationsConfig.instance.thirdPersonPositions.get()) {
 			return -45.0F;
 		}
 		return original;
@@ -112,7 +112,7 @@ public class WitchHeldItemLayerMixin {
 
 	@WrapOperation(method = "render(Lnet/minecraft/entity/living/mob/monster/WitchEntity;FFFFFFF)V", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/render/platform/GlStateManager;translatef(FFF)V", ordinal = 6))
 	private void dolphinclient$oldWitchLayerTransform10(float f, float g, float h, Operation<Void> original) {
-		if (OldAnimationsConfig.isEnabled() && OldAnimationsConfig.instance.thirdPersonPositions.get()) {
+		if (OldAnimationsConfig.instance.thirdPersonPositions.get()) {
 			f = 0.25F;
 			h = -0.1875F;
 		}
@@ -121,7 +121,7 @@ public class WitchHeldItemLayerMixin {
 
 	@ModifyExpressionValue(method = "render(Lnet/minecraft/entity/living/mob/monster/WitchEntity;FFFFFFF)V", at = @At(value = "CONSTANT", args = "floatValue=0.875"))
 	private float dolphinclient$oldWitchLayerTransform11(float original) {
-		if (OldAnimationsConfig.isEnabled() && OldAnimationsConfig.instance.thirdPersonPositions.get()) {
+		if (OldAnimationsConfig.instance.thirdPersonPositions.get()) {
 			return 0.375F;
 		}
 		return original;
@@ -129,7 +129,7 @@ public class WitchHeldItemLayerMixin {
 
 	@ModifyExpressionValue(method = "render(Lnet/minecraft/entity/living/mob/monster/WitchEntity;FFFFFFF)V", at = @At(value = "CONSTANT", args = "floatValue=-20.0", ordinal = 2))
 	private float dolphinclient$oldWitchLayerTransform12(float original) {
-		if (OldAnimationsConfig.isEnabled() && OldAnimationsConfig.instance.thirdPersonPositions.get()) {
+		if (OldAnimationsConfig.instance.thirdPersonPositions.get()) {
 			return 60.0F;
 		}
 		return original;
@@ -137,7 +137,7 @@ public class WitchHeldItemLayerMixin {
 
 	@ModifyExpressionValue(method = "render(Lnet/minecraft/entity/living/mob/monster/WitchEntity;FFFFFFF)V", at = @At(value = "CONSTANT", args = "floatValue=-60.0"))
 	private float dolphinclient$oldWitchLayerTransform13(float original) {
-		if (OldAnimationsConfig.isEnabled() && OldAnimationsConfig.instance.thirdPersonPositions.get()) {
+		if (OldAnimationsConfig.instance.thirdPersonPositions.get()) {
 			return -90.0F;
 		}
 		return original;
@@ -145,7 +145,7 @@ public class WitchHeldItemLayerMixin {
 
 	@ModifyExpressionValue(method = "render(Lnet/minecraft/entity/living/mob/monster/WitchEntity;FFFFFFF)V", at = @At(value = "CONSTANT", args = "floatValue=-30.0"))
 	private float dolphinclient$oldWitchLayerTransform14(float original) {
-		if (OldAnimationsConfig.isEnabled() && OldAnimationsConfig.instance.thirdPersonPositions.get()) {
+		if (OldAnimationsConfig.instance.thirdPersonPositions.get()) {
 			return 20.0F;
 		}
 		return original;

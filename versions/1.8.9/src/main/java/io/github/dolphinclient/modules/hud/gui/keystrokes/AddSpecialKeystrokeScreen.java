@@ -22,12 +22,13 @@
 
 package io.github.dolphinclient.modules.hud.gui.keystrokes;
 
-import io.github.axolotlclient.AxolotlClientConfig.impl.ui.vanilla.widgets.VanillaButtonWidget;
+import io.github.dolphinclient.config.ui.WidgetScreen;
+import io.github.dolphinclient.config.ui.ButtonWidget;
 import io.github.dolphinclient.modules.hud.gui.hud.KeystrokeHud;
 import net.minecraft.client.gui.screen.Screen;
 import net.minecraft.client.resource.language.I18n;
 
-public class AddSpecialKeystrokeScreen extends io.github.axolotlclient.AxolotlClientConfig.impl.ui.Screen {
+public class AddSpecialKeystrokeScreen extends WidgetScreen {
 	private static final String TITLE = I18n.translate("keystrokes.stroke.add.special");
 	private final Screen lastScreen;
 	public final KeystrokeHud hud;
@@ -42,7 +43,7 @@ public class AddSpecialKeystrokeScreen extends io.github.axolotlclient.AxolotlCl
 	public void init() {
 		addDrawableChild(new SpecialKeystrokeSelectionList(this, this.minecraft));
 
-		addDrawableChild(new VanillaButtonWidget(width / 2 - 75, height - 33 / 2 - 10, 150, 20, I18n.translate("gui.done"), button -> minecraft.openScreen(lastScreen)));
+		addDrawableChild(new ButtonWidget(width / 2 - 75, height - 33 / 2 - 10, 150, 20, I18n.translate("gui.done"), button -> minecraft.openScreen(lastScreen)));
 	}
 
 	@Override

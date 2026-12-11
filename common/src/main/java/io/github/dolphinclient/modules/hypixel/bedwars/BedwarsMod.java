@@ -26,20 +26,20 @@ import java.util.Optional;
 import java.util.function.Consumer;
 import java.util.regex.Pattern;
 
-import io.github.axolotlclient.AxolotlClientConfig.api.options.OptionCategory;
-import io.github.axolotlclient.AxolotlClientConfig.impl.options.BooleanOption;
-import io.github.axolotlclient.AxolotlClientConfig.impl.options.EnumOption;
-import io.github.dolphinclient.bridge.AxoMinecraftClient;
+import io.github.dolphinclient.config.options.OptionCategory;
+import io.github.dolphinclient.config.options.BooleanOption;
+import io.github.dolphinclient.config.options.EnumOption;
+import io.github.dolphinclient.bridge.MinecraftClientBridge;
 import io.github.dolphinclient.bridge.Platform;
 import io.github.dolphinclient.bridge.events.EventBus;
 import io.github.dolphinclient.bridge.events.Events;
 import io.github.dolphinclient.bridge.events.types.ReceiveChatMessageEvent;
 import io.github.dolphinclient.bridge.events.types.ScoreboardRenderEvent;
 import io.github.dolphinclient.bridge.events.types.WorldLoadEvent;
-import io.github.dolphinclient.bridge.key.AxoKeybinding;
-import io.github.dolphinclient.bridge.key.AxoKeys;
-import io.github.dolphinclient.bridge.scores.AxoTeam;
-import io.github.dolphinclient.bridge.util.AxoText;
+import io.github.dolphinclient.bridge.key.ClientKeybinding;
+import io.github.dolphinclient.bridge.key.ClientKeys;
+import io.github.dolphinclient.bridge.scores.ClientTeam;
+import io.github.dolphinclient.bridge.util.ClientText;
 import io.github.dolphinclient.modules.hypixel.AbstractHypixelMod;
 import lombok.Getter;
 
@@ -114,7 +114,7 @@ public class BedwarsMod implements AbstractHypixelMod {
 		Events.RECEIVE_CHAT_MESSAGE.register(this::onMessage);
 		Events.SCOREBOARD_RENDER_EVENT.register(this::onScoreboardRender);
 		Events.WORLD_LOAD_EVENT.register(this::onWorldLoad);
-		AxoKeybinding.create(AxoKeys.KEY_UNKNOWN, "bedwars.reset_session_stats").br$registerOnConsumeClick(this::resetSessionStats);
+		ClientKeybinding.create(ClientKeys.KEY_UNKNOWN, "bedwars.reset_session_stats").br$registerOnConsumeClick(this::resetSessionStats);
 	}
 
 	public boolean isEnabled() {
@@ -139,8 +139,8 @@ public class BedwarsMod implements AbstractHypixelMod {
 		if (currentGame != null) {
 			currentGame.onChatMessage(rawMessage, event);
 
-			final var time = AxoText.empty().br$append(AxoText.literal(currentGame.getFormattedTime())
-				.br$color(AxoText.Color.GRAY)
+			final var time = ClientText.empty().br$append(ClientText.literal(currentGame.getFormattedTime())
+				.br$color(ClientText.Color.GRAY)
 				.br$append(" "));
 
 			if (!event.isCancelled() && showChatTime.get()) {
@@ -190,7 +190,7 @@ public class BedwarsMod implements AbstractHypixelMod {
 	}
 
 	private boolean checkReady() {
-		for (final var player : AxoMinecraftClient.getInstance().br$getOnlinePlayers()) {
+		for (final var player : MinecraftClientBridge.getInstance().br$getOnlinePlayers()) {
 			String name = Platform.getTabNameFor(player).replaceAll("§.", "");
 			if (name.charAt(1) == ' ') {
 				return true;
@@ -209,7 +209,7 @@ public class BedwarsMod implements AbstractHypixelMod {
 			currentGame.onScoreboardRender(event);
 			return;
 		}
-		if (!AxoText.strip(event.getObjective().br$getDisplayName()).contains("BED WARS")) {
+		if (!ClientText.strip(event.getObjective().br$getDisplayName()).contains("BED WARS")) {
 			return;
 		}
 		final var scoreboard = event.getObjective().br$getScoreboard();
@@ -220,7 +220,7 @@ public class BedwarsMod implements AbstractHypixelMod {
 
 		waiting = filteredScores.stream().anyMatch(score -> {
 			final var team = scoreboard.br$getTeam(score.br$getOwner());
-			String format = AxoText.strip(AxoTeam.br$getMemberDisplayName(team, score.br$getOwner())).replaceAll("[^A-z0-9 .:]", "");
+			String format = ClientText.strip(ClientTeam.br$getMemberDisplayName(team, score.br$getOwner())).replaceAll("[^A-z0-9 .:]", "");
 			return format.contains("Waiting...") || format.contains("Starting in");
 		});
 	}

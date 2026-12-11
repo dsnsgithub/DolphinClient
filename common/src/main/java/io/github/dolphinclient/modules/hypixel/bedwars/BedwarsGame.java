@@ -28,18 +28,18 @@ import java.util.regex.Matcher;
 import java.util.stream.Collectors;
 
 import io.github.dolphinclient.DolphinClientCommon;
-import io.github.axolotlclient.AxolotlClientConfig.api.util.Color;
-import io.github.dolphinclient.bridge.AxoMinecraftClient;
-import io.github.dolphinclient.bridge.AxoPlayerListEntry;
+import io.github.dolphinclient.config.value.Color;
+import io.github.dolphinclient.bridge.MinecraftClientBridge;
+import io.github.dolphinclient.bridge.ClientPlayerListEntry;
 import io.github.dolphinclient.bridge.Platform;
-import io.github.dolphinclient.bridge.entity.AxoPlayer;
+import io.github.dolphinclient.bridge.entity.ClientPlayer;
 import io.github.dolphinclient.bridge.events.types.ReceiveChatMessageEvent;
 import io.github.dolphinclient.bridge.events.types.ScoreboardRenderEvent;
-import io.github.dolphinclient.bridge.render.AxoRenderContext;
-import io.github.dolphinclient.bridge.scores.AxoScoreboard;
-import io.github.dolphinclient.bridge.scores.AxoScoreboardScore;
-import io.github.dolphinclient.bridge.scores.AxoTeam;
-import io.github.dolphinclient.bridge.util.AxoText;
+import io.github.dolphinclient.bridge.render.ClientRenderContext;
+import io.github.dolphinclient.bridge.scores.ClientScoreboard;
+import io.github.dolphinclient.bridge.scores.ClientScoreboardScore;
+import io.github.dolphinclient.bridge.scores.ClientTeam;
+import io.github.dolphinclient.bridge.util.ClientText;
 import io.github.dolphinclient.modules.hypixel.bedwars.upgrades.BedwarsTeamUpgrades;
 import io.github.dolphinclient.util.ClientColors;
 import lombok.Getter;
@@ -55,8 +55,8 @@ public class BedwarsGame {
 	private final Map<String, BedwarsPlayer> players = new HashMap<>();
 	private final Map<UUID, BedwarsPlayer> playersById = new HashMap<>();
 	@Getter
-	private final Map<BedwarsTeam, List<AxoPlayerListEntry>> playersByTeam = new HashMap<>();
-	private final AxoMinecraftClient mc;
+	private final Map<BedwarsTeam, List<ClientPlayerListEntry>> playersByTeam = new HashMap<>();
+	private final MinecraftClientBridge mc;
 	private final BedwarsMod mod;
 	@Getter
 	private final BedwarsTeamUpgrades upgrades = new BedwarsTeamUpgrades();
@@ -64,9 +64,9 @@ public class BedwarsGame {
 	private int wonTick = -1;
 	private int seconds = 0;
 	@Getter
-	private AxoText topBarText = AxoText.literal("");
+	private ClientText topBarText = ClientText.literal("");
 	@Getter
-	private AxoText bottomBarText = AxoText.literal("");
+	private ClientText bottomBarText = ClientText.literal("");
 	private BedwarsPlayer me = null;
 	@Getter
 	private boolean started = false;
@@ -74,7 +74,7 @@ public class BedwarsGame {
 	private BedwarsPlayer lastKiller;
 
 	public BedwarsGame(BedwarsMod mod) {
-		mc = AxoMinecraftClient.getInstance();
+		mc = MinecraftClientBridge.getInstance();
 		this.mod = mod;
 	}
 
@@ -82,7 +82,7 @@ public class BedwarsGame {
 		players.clear();
 		playersById.clear();
 		playersByTeam.clear();
-		for (AxoPlayerListEntry player : mc.br$getOnlinePlayers()) {
+		for (ClientPlayerListEntry player : mc.br$getOnlinePlayers()) {
 			String name = Platform.getTabNameFor(player).replaceAll("§.", "");
 			if (name.charAt(1) != ' ') {
 				continue;
@@ -93,7 +93,7 @@ public class BedwarsGame {
 			}
 			playersByTeam.compute(team, (t, entries) -> {
 				if (entries == null) {
-					List<AxoPlayerListEntry> players = new ArrayList<>();
+					List<ClientPlayerListEntry> players = new ArrayList<>();
 					players.add(player);
 					return players;
 				}
@@ -101,11 +101,11 @@ public class BedwarsGame {
 				return entries;
 			});
 		}
-		for (Map.Entry<BedwarsTeam, List<AxoPlayerListEntry>> teamPlayerList : playersByTeam.entrySet()) {
-			teamPlayerList.getValue().sort(Comparator.comparing(AxoPlayerListEntry::br$getName));
-			List<AxoPlayerListEntry> value = teamPlayerList.getValue();
+		for (Map.Entry<BedwarsTeam, List<ClientPlayerListEntry>> teamPlayerList : playersByTeam.entrySet()) {
+			teamPlayerList.getValue().sort(Comparator.comparing(ClientPlayerListEntry::br$getName));
+			List<ClientPlayerListEntry> value = teamPlayerList.getValue();
 			for (int i = 0; i < value.size(); i++) {
-				AxoPlayerListEntry e = value.get(i);
+				ClientPlayerListEntry e = value.get(i);
 				BedwarsPlayer p = new BedwarsPlayer(teamPlayerList.getKey(), e, i + 1);
 				if (mc.br$getPlayer().br$getUuid().equals(e.br$getId())) {
 					me = p;
@@ -119,7 +119,7 @@ public class BedwarsGame {
 		BedwarsMod.GAME_START_EVENT.invoker().accept(this);
 	}
 
-	private AxoText calculateTopBarText() {
+	private ClientText calculateTopBarText() {
 		String topBar = getFormattedTime();
 		if (me.getStats() != null) {
 			topBar += "\n" +
@@ -127,14 +127,14 @@ public class BedwarsGame {
 				" D: " + me.getStats().getGameDeaths() +
 				" B: " + me.getStats().getGameBedsBroken();
 		}
-		return AxoText.literal(topBar);
+		return ClientText.literal(topBar);
 	}
 
-	private AxoText calculateBottomBarText() {
-		return AxoText.literal("")
-			.br$append("Last Kill: ", AxoText.Color.AQUA)
+	private ClientText calculateBottomBarText() {
+		return ClientText.literal("")
+			.br$append("Last Kill: ", ClientText.Color.AQUA)
 			.br$append(lastKill == null ? "N/A" : lastKill.getColoredName())
-			.br$append(" Last Killed By: ", AxoText.Color.AQUA)
+			.br$append(" Last Killed By: ", ClientText.Color.AQUA)
 			.br$append(lastKiller == null ? "N/A" : lastKiller.getColoredName());
 	}
 
@@ -153,7 +153,7 @@ public class BedwarsGame {
 	/*
 	 * make sure to call `refreshPlayerNumbers` after calling this method!
 	 */
-	private Optional<BedwarsPlayer> addPlayer(AxoPlayerListEntry entry) {
+	private Optional<BedwarsPlayer> addPlayer(ClientPlayerListEntry entry) {
 		String listName = Platform.getTabNameFor(entry).replaceAll("§.", "");
 		if (listName.charAt(1) != ' ') {
 			return Optional.empty();
@@ -164,7 +164,7 @@ public class BedwarsGame {
 		}
 		playersByTeam.compute(team, (t, entries) -> {
 			if (entries == null) {
-				List<AxoPlayerListEntry> players = new ArrayList<>();
+				List<ClientPlayerListEntry> players = new ArrayList<>();
 				players.add(entry);
 				return players;
 			}
@@ -172,7 +172,7 @@ public class BedwarsGame {
 			return entries;
 		});
 		var teamPlayers = playersByTeam.get(team);
-		teamPlayers.sort(Comparator.comparing(AxoPlayerListEntry::br$getName));
+		teamPlayers.sort(Comparator.comparing(ClientPlayerListEntry::br$getName));
 		return Optional.of(new BedwarsPlayer(team, entry, 0));
 	}
 
@@ -211,7 +211,7 @@ public class BedwarsGame {
 	}
 
 	private void debug(String message) {
-		AxoMinecraftClient.getInstance().br$sendToClient(AxoText.literal("§b§lINFO:§8 " + message));
+		MinecraftClientBridge.getInstance().br$sendToClient(ClientText.literal("§b§lINFO:§8 " + message));
 	}
 
 	private void died(ReceiveChatMessageEvent event, BedwarsPlayer player, @Nullable BedwarsPlayer killer,
@@ -221,7 +221,7 @@ public class BedwarsGame {
 			killer.killed(finalDeath);
 		}
 		if (mod.overrideMessages.get()) {
-			event.setNewMessage(AxoText.literal(formatDeath(player, killer, type, finalDeath)));
+			event.setNewMessage(ClientText.literal(formatDeath(player, killer, type, finalDeath)));
 		}
 		if (me.equals(killer)) {
 			lastKill = player;
@@ -384,7 +384,7 @@ public class BedwarsGame {
 			b.died();
 		});
 		if (mod.overrideMessages.get()) {
-			event.setNewMessage(AxoText.literal(formatEliminated(team)));
+			event.setNewMessage(ClientText.literal(formatEliminated(team)));
 		}
 		if (me.getTeam() == team) {
 			mod.getSessionStats().loose();
@@ -398,7 +398,7 @@ public class BedwarsGame {
 			breaker.getStats().addBed();
 		}
 		if (mod.overrideMessages.get()) {
-			event.setNewMessage(AxoText.literal(formatBed(team, breaker)));
+			event.setNewMessage(ClientText.literal(formatBed(team, breaker)));
 		}
 		if (me.equals(breaker)) {
 			mod.getSessionStats().addBrokenBed();
@@ -410,30 +410,30 @@ public class BedwarsGame {
 	private void disconnected(ReceiveChatMessageEvent event, BedwarsPlayer player) {
 		player.disconnected();
 		if (mod.overrideMessages.get()) {
-			event.setNewMessage(AxoText.literal(formatDisconnect(player)));
+			event.setNewMessage(ClientText.literal(formatDisconnect(player)));
 		}
 	}
 
 	private void reconnected(ReceiveChatMessageEvent event, BedwarsPlayer player) {
 		player.reconnected();
 		if (mod.overrideMessages.get()) {
-			event.setNewMessage(AxoText.literal(formatReconnect(player)));
+			event.setNewMessage(ClientText.literal(formatReconnect(player)));
 		}
 	}
 
 	public void onScoreboardRender(ScoreboardRenderEvent event) {
-		AxoScoreboard scoreboard = event.getObjective().br$getScoreboard();
+		ClientScoreboard scoreboard = event.getObjective().br$getScoreboard();
 		final var scores = scoreboard.br$getScores(event.getObjective());
-		List<AxoScoreboardScore> filteredScores = scores.stream()
+		List<ClientScoreboardScore> filteredScores = scores.stream()
 			.filter(score -> !score.br$isHidden())
 			.collect(Collectors.toCollection(ArrayList::new)); // explicitly declare the type since we require mutability
 		Collections.reverse(filteredScores);
 		if (filteredScores.size() < 3) {
 			return;
 		}
-		AxoScoreboardScore score = filteredScores.get(2);
-		AxoTeam team = scoreboard.br$getTeamOfMember(score.br$getOwner());
-		String timer = AxoText.strip(AxoTeam.br$getMemberDisplayName(team, score.br$getOwner()));
+		ClientScoreboardScore score = filteredScores.get(2);
+		ClientTeam team = scoreboard.br$getTeamOfMember(score.br$getOwner());
+		String timer = ClientText.strip(ClientTeam.br$getMemberDisplayName(team, score.br$getOwner()));
 		if (!timer.contains(":")) {
 			return;
 		}
@@ -472,14 +472,14 @@ public class BedwarsGame {
 		players.values().forEach(p -> p.tick(currentTick));
 	}
 
-	public void updateEntries(List<AxoPlayerListEntry> entries) {
+	public void updateEntries(List<ClientPlayerListEntry> entries) {
 		// Update latencies and other information for entries
 		entries.forEach(entry ->
 			getPlayer(entry.br$getName()).ifPresent(player -> player.updateListEntry(entry))
 		);
 	}
 
-	public List<AxoPlayerListEntry> getTabPlayerList(List<AxoPlayerListEntry> original) {
+	public List<ClientPlayerListEntry> getTabPlayerList(List<ClientPlayerListEntry> original) {
 		updateEntries(original);
 		return players.values().stream().filter(b -> !b.isFinalKilled()).sorted((b1, b2) -> {
 			if (b1.getTeam() == b2.getTeam()) {
@@ -493,7 +493,7 @@ public class BedwarsGame {
 		return me;
 	}
 
-	public String getLevelHead(AxoPlayer entity) {
+	public String getLevelHead(ClientPlayer entity) {
 		BedwarsPlayer player = getPlayer(entity.br$getUuid()).orElse(null);
 		if (player == null) {
 			return null;
@@ -506,7 +506,7 @@ public class BedwarsGame {
 		return mode.apply(stats);
 	}
 
-	public void renderCustomScoreboardObjective(AxoRenderContext context, String playerName, int objectiveValue, int y, int endX) {
+	public void renderCustomScoreboardObjective(ClientRenderContext context, String playerName, int objectiveValue, int y, int endX) {
 		BedwarsPlayer bedwarsPlayer = getPlayer(playerName).orElse(null);
 		if (bedwarsPlayer == null) {
 			return;

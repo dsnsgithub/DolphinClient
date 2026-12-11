@@ -22,13 +22,13 @@
 
 package io.github.dolphinclient.bridge.mixin.network;
 
-import io.github.dolphinclient.bridge.network.AxoServerData;
+import io.github.dolphinclient.bridge.network.ClientServerData;
 import net.minecraft.client.options.ServerListEntry;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 
 @Mixin(ServerListEntry.class)
-public abstract class ServerDataMixin implements AxoServerData {
+public abstract class ServerDataMixin implements ClientServerData {
 
 	@Shadow
 	public String ip;

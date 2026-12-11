@@ -22,7 +22,7 @@
 
 package io.github.dolphinclient.modules.hypixel;
 
-import io.github.axolotlclient.AxolotlClientConfig.api.options.OptionCategory;
+import io.github.dolphinclient.config.options.OptionCategory;
 
 public interface AbstractHypixelMod {
 

@@ -32,7 +32,7 @@ public abstract class EggEntityMixin {
 
 	@WrapOperation(method = "onCollision", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/World;addParticle(Lnet/minecraft/entity/particle/ParticleType;DDDDDD[I)V"))
 	private void dolphinclient$useSnowballParticle(World instance, ParticleType particleType, double d, double e, double f, double g, double h, double i, int[] is, Operation<Void> original) {
-		if (OldAnimationsConfig.isEnabled() && OldAnimationsConfig.instance.eggEntityCollisionParticles.get()) {
+		if (OldAnimationsConfig.instance.eggEntityCollisionParticles.get()) {
 			/* MC-7807 */
 			/* wild to think this was the particle used before 1.8 wtf */
 			instance.addParticle(ParticleType.SNOWBALL, d, e, f, 0.0, 0.0, 0.0);

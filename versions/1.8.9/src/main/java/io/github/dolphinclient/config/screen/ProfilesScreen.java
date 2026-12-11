@@ -22,24 +22,24 @@
 
 package io.github.dolphinclient.config.screen;
 
+import io.github.dolphinclient.config.ui.WidgetScreen;
+import io.github.dolphinclient.config.ui.FilePickerScreen;
 import java.util.List;
 
-import io.github.axolotlclient.AxolotlClientConfig.impl.ui.ButtonWidget;
-import io.github.axolotlclient.AxolotlClientConfig.impl.ui.Element;
-import io.github.axolotlclient.AxolotlClientConfig.impl.ui.RecreatableScreen;
-import io.github.axolotlclient.AxolotlClientConfig.impl.ui.TextFieldWidget;
-import io.github.axolotlclient.AxolotlClientConfig.impl.ui.vanilla.ElementListWidget;
-import io.github.axolotlclient.AxolotlClientConfig.impl.ui.vanilla.widgets.VanillaButtonWidget;
+import io.github.dolphinclient.config.ui.ButtonWidget;
+import io.github.dolphinclient.config.ui.Element;
+import io.github.dolphinclient.config.ui.TextFieldWidget;
+import io.github.dolphinclient.config.ui.ElementListWidget;
 import io.github.dolphinclient.config.profiles.Profiles;
 import io.github.dolphinclient.util.DrawUtil;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
+import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screen.Screen;
 import net.minecraft.client.resource.language.I18n;
-import org.jetbrains.annotations.NotNull;
 
-public class ProfilesScreen extends io.github.axolotlclient.AxolotlClientConfig.impl.ui.Screen implements RecreatableScreen {
+public class ProfilesScreen extends WidgetScreen {
 
 	private final Screen parent;
 
@@ -58,7 +58,7 @@ public class ProfilesScreen extends io.github.axolotlclient.AxolotlClientConfig.
 	public void init() {
 		addDrawableChild(new ProfilesList(minecraft, width, height, 33, height - 33, 25));
 
-		addDrawableChild(new VanillaButtonWidget(width / 2 - 75, height - 33 / 2 - 10, 150, 20, I18n.translate("gui.back"), btn -> closeScreen()));
+		addDrawableChild(new ButtonWidget(width / 2 - 75, height - 33 / 2 - 10, 150, 20, I18n.translate("gui.back"), btn -> closeScreen()));
 	}
 
 
@@ -67,10 +67,6 @@ public class ProfilesScreen extends io.github.axolotlclient.AxolotlClientConfig.
 		minecraft.openScreen(parent);
 	}
 
-	@Override
-	public @NotNull Screen recreate() {
-		return new ProfilesScreen(RecreatableScreen.tryRecreate(parent));
-	}
 
 	public class ProfilesList extends ElementListWidget<ProfilesList.Entry> {
 		private static final Entry SPACER = new SpacerEntry();
@@ -143,20 +139,21 @@ public class ProfilesScreen extends io.github.axolotlclient.AxolotlClientConfig.
 				profileName = new TextFieldWidget(textRenderer, 0, 0, 150, 20, "");
 				profileName.setText(profile.name());
 				profileName.setChangedListener(profile::setName);
-				exportButton = new VanillaButtonWidget(0, 0, 50, 20, EXPORT_BUTTON_TITLE, btn -> {
-					btn.active = false;
-					Profiles.getInstance().exportProfile(profile).thenRun(() -> btn.active = true);
+				exportButton = new ButtonWidget(0, 0, 50, 20, EXPORT_BUTTON_TITLE, btn -> {
+					var profiles = Profiles.getInstance();
+					minecraft.openScreen(FilePickerScreen.save(ProfilesScreen.this, EXPORT_BUTTON_TITLE,
+						profiles.exportDestination(profile), ".json", path -> profiles.exportProfile(profile, path)));
 				});
-				loadButton = new VanillaButtonWidget(0, 0, 50, 20, LOAD_BUTTON_TITLE, btn ->
+				loadButton = new ButtonWidget(0, 0, 50, 20, LOAD_BUTTON_TITLE, btn ->
 					Profiles.getInstance().switchTo(profile));
-				duplicateButton = new VanillaButtonWidget(0, 0, 50, 20, DUPLICATE_BUTTON_TITLE, b -> {
+				duplicateButton = new ButtonWidget(0, 0, 50, 20, DUPLICATE_BUTTON_TITLE, b -> {
 					var dup = Profiles.getInstance().duplicate(profile);
 					double d = (double) ProfilesList.this.getMaxScroll() - ProfilesList.this.getScrollAmount();
 					ProfilesList.this.children().add(ProfilesList.this.children().indexOf(ProfileEntry.this) + 1, new ProfileEntry(dup));
 					ProfilesList.this.setScrollAmount(ProfilesList.this.getMaxScroll() - d);
 				});
 
-				this.removeButton = new VanillaButtonWidget(0, 0, 50, 20, REMOVE_BUTTON_TITLE, b -> {
+				this.removeButton = new ButtonWidget(0, 0, 50, 20, REMOVE_BUTTON_TITLE, b -> {
 					removeEntry(this);
 					Profiles.getInstance().remove(profile);
 					setScrollAmount(getScrollAmount());
@@ -199,19 +196,15 @@ public class ProfilesScreen extends io.github.axolotlclient.AxolotlClientConfig.
 			private final ButtonWidget addButton, importButton;
 
 			public NewEntry() {
-				this.addButton = new VanillaButtonWidget(0, 0, 150, 20, I18n.translate("profiles.profile.add"), button -> {
+				this.addButton = new ButtonWidget(0, 0, 150, 20, I18n.translate("profiles.profile.add"), button -> {
 					int i = ProfilesList.this.children().indexOf(this);
 					ProfilesList.this.children().add(Math.max(i - 1, 0), new ProfileEntry(Profiles.getInstance().newProfile(I18n.translate("profiles.profile.default_new_name"))));
 					Profiles.getInstance().saveProfiles();
 					setScrollAmount(getMaxScroll());
 				});
-				this.importButton = new VanillaButtonWidget(0, 0, 150, 20, I18n.translate("profiles.profile.import"), btn -> {
-					btn.active = false;
-					Profiles.getInstance().importProfiles().thenRun(() -> {
-						btn.active = true;
-						ProfilesList.this.reload();
-					});
-				});
+				this.importButton = new ButtonWidget(0, 0, 150, 20, I18n.translate("profiles.profile.import"), btn ->
+					minecraft.openScreen(FilePickerScreen.open(ProfilesScreen.this, btn.getMessage(),
+						FabricLoader.getInstance().getGameDir(), ".json", Profiles.getInstance()::importProfiles)));
 			}
 
 			@Override
@@ -235,7 +228,7 @@ public class ProfilesScreen extends io.github.axolotlclient.AxolotlClientConfig.
 			private final String label;
 
 			public PresetEntry(Profiles.ProfilePreset preset) {
-				this.importButton = new VanillaButtonWidget(0, 0, 150, 20, I18n.translate("profiles.profile.import_preset"), btn -> {
+				this.importButton = new ButtonWidget(0, 0, 150, 20, I18n.translate("profiles.profile.import_preset"), btn -> {
 					preset.importProfile();
 					ProfilesList.this.reload();
 					ProfilesList.this.centerScrollOn(PresetEntry.this);

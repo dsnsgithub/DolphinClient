@@ -27,23 +27,23 @@ import java.util.List;
 import java.util.Optional;
 
 import com.google.common.base.Preconditions;
-import io.github.dolphinclient.bridge.AxoMinecraftClient;
+import io.github.dolphinclient.bridge.MinecraftClientBridge;
 import io.github.dolphinclient.bridge.Platform;
-import io.github.dolphinclient.bridge.entity.AxoPlayer;
-import io.github.dolphinclient.bridge.item.AxoItem;
-import io.github.dolphinclient.bridge.item.AxoItemStack;
-import io.github.dolphinclient.bridge.item.AxoPlayerInventory;
+import io.github.dolphinclient.bridge.entity.ClientPlayer;
+import io.github.dolphinclient.bridge.item.ClientItem;
+import io.github.dolphinclient.bridge.item.ClientItemStack;
+import io.github.dolphinclient.bridge.item.ClientPlayerInventory;
 
 public class ItemUtil {
-	public static int getTotal(AxoPlayerInventory inventory, AxoItem item) {
+	public static int getTotal(ClientPlayerInventory inventory, ClientItem item) {
 		return inventory.br$getItems().stream()
 			.filter(x -> x.br$getItem() == item)
-			.mapToInt(AxoItemStack::br$getCount)
+			.mapToInt(ClientItemStack::br$getCount)
 			.sum();
 	}
 
-	public static int getTotal(AxoMinecraftClient inventory, AxoItem item) {
-		AxoPlayer player = inventory.br$getPlayer();
+	public static int getTotal(MinecraftClientBridge inventory, ClientItem item) {
+		ClientPlayer player = inventory.br$getPlayer();
 
 		if (player == null) {
 			return 0;
@@ -52,8 +52,8 @@ public class ItemUtil {
 		return getTotal(player.br$getInventory(), item);
 	}
 
-	public static Optional<ItemStorage> getItemFromItem(AxoItemStack item, List<ItemStorage> list) {
-		AxoItemStack compare = item.br$copy();
+	public static Optional<ItemStorage> getItemFromItem(ClientItemStack item, List<ItemStorage> list) {
+		ClientItemStack compare = item.br$copy();
 		compare.br$setCount(1);
 		for (ItemUtil.ItemStorage storage : list) {
 			if (isEqual(storage.stack, compare)) {
@@ -63,7 +63,7 @@ public class ItemUtil {
 		return Optional.empty();
 	}
 
-	private static boolean isEqual(AxoItemStack stack, AxoItemStack compare) {
+	private static boolean isEqual(ClientItemStack stack, ClientItemStack compare) {
 		return stack != null && compare != null && stack.br$getItem() == compare.br$getItem();
 	}
 
@@ -77,9 +77,9 @@ public class ItemUtil {
 		return stored;
 	}
 
-	public static Optional<ItemUtil.TimedItemStorage> getTimedItemFromItem(AxoItemStack item,
+	public static Optional<ItemUtil.TimedItemStorage> getTimedItemFromItem(ClientItemStack item,
 																		   List<ItemUtil.TimedItemStorage> list) {
-		AxoItemStack compare = item.br$copy();
+		ClientItemStack compare = item.br$copy();
 		compare.br$setCount(1);
 		for (ItemUtil.TimedItemStorage storage : list) {
 			if (isEqual(storage.stack, compare)) {
@@ -89,9 +89,9 @@ public class ItemUtil {
 		return Optional.empty();
 	}
 
-	public static List<ItemStorage> storageFromItem(List<AxoItemStack> items) {
+	public static List<ItemStorage> storageFromItem(List<ClientItemStack> items) {
 		ArrayList<ItemStorage> storage = new ArrayList<>();
-		for (AxoItemStack item : items) {
+		for (ClientItemStack item : items) {
 			if (item == null || item.br$isEmpty()) {
 				continue;
 			}
@@ -114,7 +114,7 @@ public class ItemUtil {
 		return timed;
 	}
 
-	public static List<AxoItemStack> getItems(AxoMinecraftClient client) {
+	public static List<ClientItemStack> getItems(MinecraftClientBridge client) {
 		Preconditions.checkArgument(client.br$getPlayer() != null);
 		return new ArrayList<>(client.br$getPlayer().br$getInventory().br$getItems());
 	}
@@ -148,11 +148,11 @@ public class ItemUtil {
 
 	public static class ItemStorage {
 
-		public final AxoItemStack stack;
+		public final ClientItemStack stack;
 		public int times;
 
-		public ItemStorage(AxoItemStack stack, int times) {
-			AxoItemStack copy = stack.br$copy();
+		public ItemStorage(ClientItemStack stack, int times) {
+			ClientItemStack copy = stack.br$copy();
 			copy.br$setCount(1);
 			this.stack = copy;
 			this.times = times;
@@ -175,7 +175,7 @@ public class ItemUtil {
 
 		public float start;
 
-		public TimedItemStorage(AxoItemStack stack, int times) {
+		public TimedItemStorage(ClientItemStack stack, int times) {
 			super(stack, times);
 			this.start = Platform.getMeasuringTimeMs();
 		}

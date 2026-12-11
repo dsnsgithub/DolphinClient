@@ -37,56 +37,54 @@ public class ItemFrameRendererMixin {
 	@WrapWithCondition(method = "renderDisplayItem", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/render/platform/GlStateManager;disableLighting()V"))
 	private boolean dolphinclient$allowLighting() {
 		/* taken from 1.7 */
-		return !OldAnimationsConfig.isEnabled() || !OldAnimationsConfig.instance.framedItemLighting.get();
+		return !OldAnimationsConfig.instance.framedItemLighting.get();
 	}
 
 	@WrapWithCondition(method = "renderDisplayItem", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/render/platform/GlStateManager;pushLightingAttributes()V"))
 	private boolean dolphinclient$allowLighting2() {
 		/* taken from 1.7 */
-		return !OldAnimationsConfig.isEnabled() || !OldAnimationsConfig.instance.framedItemLighting.get();
+		return !OldAnimationsConfig.instance.framedItemLighting.get();
 	}
 
 	@WrapWithCondition(method = "renderDisplayItem", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/render/platform/Lighting;turnOff()V"))
 	private boolean dolphinclient$allowLighting3() {
 		/* taken from 1.7 */
-		return !OldAnimationsConfig.isEnabled() || !OldAnimationsConfig.instance.framedItemLighting.get();
+		return !OldAnimationsConfig.instance.framedItemLighting.get();
 	}
 
 	@WrapWithCondition(method = "renderDisplayItem", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/render/platform/Lighting;turnOn()V"))
 	private boolean dolphinclient$allowLighting4() {
 		/* taken from 1.7 */
-		return !OldAnimationsConfig.isEnabled() || !OldAnimationsConfig.instance.framedItemLighting.get();
+		return !OldAnimationsConfig.instance.framedItemLighting.get();
 	}
 
 	@WrapWithCondition(method = "renderDisplayItem", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/render/platform/GlStateManager;popAttributes()V"))
 	private boolean dolphinclient$allowLighting5() {
 		/* taken from 1.7 */
-		return !OldAnimationsConfig.isEnabled() || !OldAnimationsConfig.instance.framedItemLighting.get();
+		return !OldAnimationsConfig.instance.framedItemLighting.get();
 	}
 
 	@WrapWithCondition(method = "renderDisplayItem", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/render/platform/GlStateManager;enableLighting()V"))
 	private boolean dolphinclient$allowLighting6() {
 		/* taken from 1.7 */
-		return !OldAnimationsConfig.isEnabled() || !OldAnimationsConfig.instance.framedItemLighting.get();
+		return !OldAnimationsConfig.instance.framedItemLighting.get();
 	}
 
 	@Inject(method = "renderDisplayItem", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/render/entity/ItemRenderer;renderItemInHand(Lnet/minecraft/item/ItemStack;Lnet/minecraft/client/render/model/block/ModelTransformations$Type;)V"))
 	private void dolphinclient$applyFramedItemPosition(ItemFrameEntity itemFrame, CallbackInfo ci) {
-		if (OldAnimationsConfig.isEnabled()) {
-			if (OldAnimationsConfig.instance.framedItemPosition.get()) {
-				/* we need to first match the 3d item like in 1.7 */
-				GlStateManager.translatef(0.0F, 0.0F, -0.03125F);
-			}
-			if (OldAnimationsConfig.instance.framedItemSprite.get()) {
-				/* half of a pixel, matches 1.7's sprite rendering */
-				GlStateManager.translatef(0.0F, 0.0F, -0.03125F);
-			}
+		if (OldAnimationsConfig.instance.framedItemPosition.get()) {
+			/* we need to first match the 3d item like in 1.7 */
+			GlStateManager.translatef(0.0F, 0.0F, -0.03125F);
+		}
+		if (OldAnimationsConfig.instance.framedItemSprite.get()) {
+			/* half of a pixel, matches 1.7's sprite rendering */
+			GlStateManager.translatef(0.0F, 0.0F, -0.03125F);
 		}
 	}
 
 	@Inject(method = "renderDisplayItem", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/render/platform/GlStateManager;rotatef(FFFF)V", ordinal = 0, shift = At.Shift.AFTER))
 	private void dolphinclient$centerFramedItem(ItemFrameEntity itemFrame, CallbackInfo ci) {
-		if (OldAnimationsConfig.isEnabled() && OldAnimationsConfig.instance.framedItemRotationOffset.get()) {
+		if (OldAnimationsConfig.instance.framedItemRotationOffset.get()) {
 			/* MC-8662 */
 			//todo: this is unfortunately not 100% accurate yet. its gonna take me some time
 			switch (itemFrame.rotation()) {

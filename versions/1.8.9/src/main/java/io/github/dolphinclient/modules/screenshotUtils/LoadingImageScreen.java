@@ -24,7 +24,7 @@ package io.github.dolphinclient.modules.screenshotUtils;
 
 import java.util.concurrent.CompletableFuture;
 
-import io.github.axolotlclient.AxolotlClientConfig.api.util.Colors;
+import io.github.dolphinclient.config.value.Colors;
 import io.github.dolphinclient.util.MathUtil;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screen.Screen;

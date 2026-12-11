@@ -32,15 +32,15 @@ import java.util.function.Function;
 import java.util.function.ToIntFunction;
 
 import io.github.dolphinclient.DolphinClientCommon;
-import io.github.axolotlclient.AxolotlClientConfig.api.options.Option;
-import io.github.axolotlclient.AxolotlClientConfig.impl.options.BooleanOption;
-import io.github.axolotlclient.AxolotlClientConfig.impl.options.ColorOption;
+import io.github.dolphinclient.config.options.Option;
+import io.github.dolphinclient.config.options.BooleanOption;
+import io.github.dolphinclient.config.options.ColorOption;
 import io.github.dolphinclient.bridge.PlatformDispatch;
-import io.github.dolphinclient.bridge.key.AxoKeybinding;
-import io.github.dolphinclient.bridge.key.AxoKeys;
-import io.github.dolphinclient.bridge.render.AxoRenderContext;
-import io.github.dolphinclient.bridge.util.AxoIdentifier;
-import io.github.dolphinclient.bridge.util.AxoText;
+import io.github.dolphinclient.bridge.key.ClientKeybinding;
+import io.github.dolphinclient.bridge.key.ClientKeys;
+import io.github.dolphinclient.bridge.render.ClientRenderContext;
+import io.github.dolphinclient.bridge.util.ClientIdentifier;
+import io.github.dolphinclient.bridge.util.ClientText;
 import io.github.dolphinclient.modules.hud.gui.entry.TextHudEntry;
 import io.github.dolphinclient.util.ClientColors;
 import io.github.dolphinclient.util.CommonUtil;
@@ -48,7 +48,7 @@ import io.github.dolphinclient.util.options.GenericOption;
 import lombok.Getter;
 
 public class SessionStatisticsOverlay extends TextHudEntry {
-	public static final AxoIdentifier ID = AxoIdentifier.of(DolphinClientCommon.MODID, "bedwars.session_statistics");
+	public static final ClientIdentifier ID = ClientIdentifier.of(DolphinClientCommon.MODID, "bedwars.session_statistics");
 	private static final DecimalFormat FORMAT = new DecimalFormat("0.##");
 	private static final SessionStatistics PLACEHOLDER_STATS = CommonUtil.make(new SessionStatistics(), s -> {
 		s.wins = 50;
@@ -97,7 +97,7 @@ public class SessionStatisticsOverlay extends TextHudEntry {
 	public SessionStatisticsOverlay(BedwarsMod mod) {
 		super(150, 200, true);
 		this.mod = mod;
-		AxoKeybinding.create(AxoKeys.KEY_UNKNOWN, "bedwars.session_stats.toggle_hud")
+		ClientKeybinding.create(ClientKeys.KEY_UNKNOWN, "bedwars.session_stats.toggle_hud")
 			.br$registerOnConsumeClick(() -> {
 				shown.toggle();
 				DolphinClientCommon.getInstance().saveConfig();
@@ -115,23 +115,18 @@ public class SessionStatisticsOverlay extends TextHudEntry {
 	}
 
 	@Override
-	public void postConfigLoad() {
-		entries.forEach(e -> DolphinClientCommon.getInstance().getConfigManager().suppressName(e.enabled.getName()));
-	}
-
-	@Override
-	public void render(AxoRenderContext ctx, float delta) {
+	public void render(ClientRenderContext ctx, float delta) {
 		if (shown.get()) {
 			super.render(ctx, delta);
 		}
 	}
 
 	@Override
-	public void renderComponent(AxoRenderContext ctx, float delta) {
+	public void renderComponent(ClientRenderContext ctx, float delta) {
 		renderEntries(ctx, mod.getSessionStats());
 	}
 
-	private void renderEntries(AxoRenderContext ctx, SessionStatistics stats) {
+	private void renderEntries(ClientRenderContext ctx, SessionStatistics stats) {
 		var x = getContentX() + 2;
 		var width = getContentWidth() - 4;
 		var y = getContentY() + 2;
@@ -157,7 +152,7 @@ public class SessionStatisticsOverlay extends TextHudEntry {
 		}
 	}
 
-	private int renderLine(AxoRenderContext ctx, AxoText left, String right, int x, int y, int width) {
+	private int renderLine(ClientRenderContext ctx, ClientText left, String right, int x, int y, int width) {
 		int leftWidth = ctx.br$drawString(left, x, y, textColor.get()) - x;
 		int rightWidth = ctx.br$getFont().br$getWidth(right);
 		ctx.br$drawString(right, x + width - rightWidth, y, valueColor.get());
@@ -165,27 +160,27 @@ public class SessionStatisticsOverlay extends TextHudEntry {
 	}
 
 	@Override
-	public void renderPlaceholderComponent(AxoRenderContext ctx, float delta) {
+	public void renderPlaceholderComponent(ClientRenderContext ctx, float delta) {
 		renderEntries(ctx, PLACEHOLDER_STATS);
 	}
 
 	@Override
-	public AxoIdentifier getId() {
+	public ClientIdentifier getId() {
 		return ID;
 	}
 
-	public record SessionStatsEntry(String id, AxoText name, Function<SessionStatistics, String> value,
+	public record SessionStatsEntry(String id, ClientText name, Function<SessionStatistics, String> value,
 									BooleanOption enabled) {
 
 		// Someone has to explain to me why there is a ToIntFunction and a ToDoubleFunction but no ToFloatFunction
 		public static SessionStatsEntry ofInt(String name, ToIntFunction<SessionStatistics> value) {
-			return new SessionStatsEntry(name, AxoText.translatable("bedwars.session_stats." + name),
+			return new SessionStatsEntry(name, ClientText.translatable("bedwars.session_stats." + name),
 				s -> String.valueOf(value.applyAsInt(s)),
 				getOption(name));
 		}
 
 		public static SessionStatsEntry ofFloat(String name, Function<SessionStatistics, Float> value) {
-			return new SessionStatsEntry(name, AxoText.translatable("bedwars.session_stats." + name),
+			return new SessionStatsEntry(name, ClientText.translatable("bedwars.session_stats." + name),
 				value.andThen(FORMAT::format),
 				getOption(name));
 		}

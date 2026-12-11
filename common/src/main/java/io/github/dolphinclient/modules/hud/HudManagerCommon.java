@@ -33,19 +33,19 @@ import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
 import com.google.gson.stream.JsonWriter;
 import io.github.dolphinclient.DolphinClientCommon;
-import io.github.axolotlclient.AxolotlClientConfig.api.options.Option;
-import io.github.axolotlclient.AxolotlClientConfig.api.options.OptionCategory;
-import io.github.axolotlclient.AxolotlClientConfig.api.util.Colors;
-import io.github.axolotlclient.AxolotlClientConfig.impl.options.BooleanOption;
-import io.github.axolotlclient.AxolotlClientConfig.impl.options.ColorOption;
-import io.github.axolotlclient.AxolotlClientConfig.impl.options.FloatOption;
+import io.github.dolphinclient.config.options.Option;
+import io.github.dolphinclient.config.options.OptionCategory;
+import io.github.dolphinclient.config.value.Colors;
+import io.github.dolphinclient.config.options.BooleanOption;
+import io.github.dolphinclient.config.options.ColorOption;
+import io.github.dolphinclient.config.options.FloatOption;
 import io.github.dolphinclient.bridge.events.Events;
-import io.github.dolphinclient.bridge.key.AxoKeybinding;
-import io.github.dolphinclient.bridge.key.AxoKeys;
-import io.github.dolphinclient.bridge.render.AxoRenderContext;
-import io.github.dolphinclient.bridge.render.AxoWindow;
-import io.github.dolphinclient.bridge.util.AxoIdentifier;
-import io.github.dolphinclient.bridge.util.AxoProfiler;
+import io.github.dolphinclient.bridge.key.ClientKeybinding;
+import io.github.dolphinclient.bridge.key.ClientKeys;
+import io.github.dolphinclient.bridge.render.ClientRenderContext;
+import io.github.dolphinclient.bridge.render.ClientWindow;
+import io.github.dolphinclient.bridge.util.ClientIdentifier;
+import io.github.dolphinclient.bridge.util.ClientProfiler;
 import io.github.dolphinclient.config.profiles.ProfileFile;
 import io.github.dolphinclient.config.profiles.Profiles;
 import io.github.dolphinclient.config.profiles.ProfileAware;
@@ -79,8 +79,8 @@ public abstract class HudManagerCommon extends AbstractCommonModule implements P
 	private static HudManagerCommon instance;
 
 	public static final int HUD_RESCALE_GRAB_TOLERANCE = 5;
-	private final AxoKeybinding key = AxoKeybinding.create(AxoKeys.KEY_RSHIFT, "key.openHud");
-	private final AxoKeybinding toggleHud = AxoKeybinding.create(AxoKeys.KEY_UNKNOWN, "key.toggle_hud");
+	private final ClientKeybinding key = ClientKeybinding.create(ClientKeys.KEY_RSHIFT, "key.openHud");
+	private final ClientKeybinding toggleHud = ClientKeybinding.create(ClientKeys.KEY_UNKNOWN, "key.toggle_hud");
 	private final OptionCategory hudCategory = OptionCategory.create("hud");
 	private final OptionCategory hudEditScreenCategory = OptionCategory.create("hudEditScreen");
 	private final BooleanOption snapping = new BooleanOption("snapping", true);
@@ -88,7 +88,7 @@ public abstract class HudManagerCommon extends AbstractCommonModule implements P
 	public final BooleanOption hudLinkCreationEnabled = new BooleanOption("hud_link_creation_enabled", true);
 	private final FloatOption hudLinkLineWidth = new FloatOption("hud.hud_link_line_width", 3f, 1f, 10f);
 	public final ColorOption grabCornerColor = new ColorOption("rescale_grab_corner_color", Colors.PINK);
-	private final Map<AxoIdentifier, HudEntry> entries;
+	private final Map<ClientIdentifier, HudEntry> entries;
 	private final Deque<HudEntry> visitedEntries = new ArrayDeque<>();
 
 	protected HudManagerCommon() {
@@ -142,7 +142,7 @@ public abstract class HudManagerCommon extends AbstractCommonModule implements P
 			saveHudDependencyLinks();
 		}));
 		hudCategory.add(new GenericOption("hud.custom_entry", "hud.custom_entry.add", () -> {
-			CustomHudEntry entry = new CustomHudEntry(AxoIdentifier.of(DolphinClientCommon.MODID, "custom_hud/" + UUID.randomUUID()));
+			CustomHudEntry entry = new CustomHudEntry(ClientIdentifier.of(DolphinClientCommon.MODID, "custom_hud/" + UUID.randomUUID()));
 			entry.setEnabled(true);
 			entry.init();
 			entry.onBoundsUpdate();
@@ -165,7 +165,7 @@ public abstract class HudManagerCommon extends AbstractCommonModule implements P
 	@Override
 	public void lateInit() {
 		entries.values().forEach(HudEntry::postConfigLoad);
-		if (AxoWindow.getWindow() == null) {
+		if (ClientWindow.getWindow() == null) {
 			Events.CLIENT_READY.register(this::refreshAllBounds);
 		} else {
 			refreshAllBounds();
@@ -179,13 +179,13 @@ public abstract class HudManagerCommon extends AbstractCommonModule implements P
 			if (section != null && section.isJsonObject()) {
 				var obj = (Map<String, Object>) GsonHelper.read(section.toString());
 				obj.forEach((name, o) -> {
-					var hudId = AxoIdentifier.parse(name);
+					var hudId = ClientIdentifier.parse(name);
 					var hud = get(hudId);
 					if (hud == null) return;
 					var deps = (Map<String, Object>) o;
 					if (deps.containsKey("x")) {
 						((Map<String, String>) deps.get("x")).forEach((id, type) -> {
-							var dep = get(AxoIdentifier.parse(id));
+							var dep = get(ClientIdentifier.parse(id));
 							if (dep == null) return;
 							var anchorType = SnapAnchorType.fromName(type);
 							if (anchorType == null) return;
@@ -194,7 +194,7 @@ public abstract class HudManagerCommon extends AbstractCommonModule implements P
 					}
 					if (deps.containsKey("y")) {
 						((Map<String, String>) deps.get("y")).forEach((id, type) -> {
-							var dep = get(AxoIdentifier.parse(id));
+							var dep = get(ClientIdentifier.parse(id));
 							if (dep == null) return;
 							var anchorType = SnapAnchorType.fromName(type);
 							if (anchorType == null) return;
@@ -213,7 +213,7 @@ public abstract class HudManagerCommon extends AbstractCommonModule implements P
 			var buffer = new StringWriter();
 			var json = new JsonWriter(buffer);
 			json.beginObject();
-			for (Map.Entry<AxoIdentifier, HudEntry> entry : entries.entrySet()) {
+			for (Map.Entry<ClientIdentifier, HudEntry> entry : entries.entrySet()) {
 				HudEntry hudEntry = entry.getValue();
 				var dependenciesX = hudEntry.getDependenciesX();
 				var dependenciesY = hudEntry.getDependenciesY();
@@ -253,11 +253,11 @@ public abstract class HudManagerCommon extends AbstractCommonModule implements P
 				var obj = (List<Object>) GsonHelper.read(section.toString());
 				obj.forEach(o -> {
 					var values = (Map<String, Object>) o;
-					AxoIdentifier id;
+					ClientIdentifier id;
 					if (values.containsKey("id")) {
-						id = AxoIdentifier.parse((String) values.get("id"));
+						id = ClientIdentifier.parse((String) values.get("id"));
 					} else {
-						id = AxoIdentifier.of(DolphinClientCommon.MODID, "custom_hud/" + UUID.randomUUID());
+						id = ClientIdentifier.of(DolphinClientCommon.MODID, "custom_hud/" + UUID.randomUUID());
 					}
 					CustomHudEntry entry = new CustomHudEntry(id);
 					entry.getAllOptions().getOptions().forEach(opt -> {
@@ -281,7 +281,7 @@ public abstract class HudManagerCommon extends AbstractCommonModule implements P
 			var buffer = new StringWriter();
 			var json = new JsonWriter(buffer);
 			json.beginArray();
-			for (Map.Entry<AxoIdentifier, HudEntry> entry : entries.entrySet()) {
+			for (Map.Entry<ClientIdentifier, HudEntry> entry : entries.entrySet()) {
 				HudEntry hudEntry = entry.getValue();
 				if (hudEntry instanceof CustomHudEntry hud) {
 					json.beginObject();
@@ -307,17 +307,17 @@ public abstract class HudManagerCommon extends AbstractCommonModule implements P
 
 	@Override
 	public final void tick() {
-		AxoProfiler.get().br$push("hud_modules");
+		ClientProfiler.get().br$push("hud_modules");
 		entries.values().stream()
 			.filter(hudEntry -> hudEntry.isEnabled() && hudEntry.tickable())
 			.forEach(hudEntry -> {
-				AxoProfiler.get().br$push(hudEntry.getNameKey());
-				AxoProfiler.get().br$push("tick");
+				ClientProfiler.get().br$push(hudEntry.getNameKey());
+				ClientProfiler.get().br$push("tick");
 				hudEntry.tick();
-				AxoProfiler.get().br$pop();
-				AxoProfiler.get().br$pop();
+				ClientProfiler.get().br$pop();
+				ClientProfiler.get().br$pop();
 			});
-		AxoProfiler.get().br$pop();
+		ClientProfiler.get().br$pop();
 	}
 
 	public final HudManagerCommon add(AbstractHudEntry entry) {
@@ -345,11 +345,11 @@ public abstract class HudManagerCommon extends AbstractCommonModule implements P
 		return new ArrayList<>();
 	}
 
-	public final HudEntry get(AxoIdentifier identifier) {
+	public final HudEntry get(ClientIdentifier identifier) {
 		return entries.get(identifier);
 	}
 
-	public final void removeEntry(AxoIdentifier identifier) {
+	public final void removeEntry(ClientIdentifier identifier) {
 		final var removed = entries.remove(identifier);
 		if (removed != null) {
 			hudCategory.getSubCategories().remove(removed.getCategory());
@@ -360,7 +360,7 @@ public abstract class HudManagerCommon extends AbstractCommonModule implements P
 		return enabled.get();
 	}
 
-	public void render(AxoRenderContext context, float delta) {
+	public void render(ClientRenderContext context, float delta) {
 		if (!hudsEnabled()) return;
 		for (HudEntry hud : getEntries()) {
 			if (hud.isEnabled() && !hud.isHidden()) {
@@ -388,7 +388,7 @@ public abstract class HudManagerCommon extends AbstractCommonModule implements P
 		return new ArrayList<>();
 	}
 
-	public final void renderPlaceholder(AxoRenderContext context, float delta) {
+	public final void renderPlaceholder(ClientRenderContext context, float delta) {
 		for (HudEntry hud : getEntries()) {
 			if (hud.isEnabled()) {
 				hud.renderPlaceholder(context, delta);

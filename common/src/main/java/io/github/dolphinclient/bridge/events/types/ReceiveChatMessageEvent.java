@@ -21,7 +21,7 @@
  */
 package io.github.dolphinclient.bridge.events.types;
 
-import io.github.dolphinclient.bridge.util.AxoText;
+import io.github.dolphinclient.bridge.util.ClientText;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 
@@ -31,7 +31,7 @@ public class ReceiveChatMessageEvent extends CancellableEvent {
 
 	private final boolean actionBar;
 	private final String originalMessage;
-	private final AxoText formattedMessage;
+	private final ClientText formattedMessage;
 
-	private AxoText newMessage = null;
+	private ClientText newMessage = null;
 }

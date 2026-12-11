@@ -24,11 +24,11 @@ package io.github.dolphinclient.modules.hud.gui.hud.vanilla;
 
 import java.util.List;
 
-import io.github.axolotlclient.AxolotlClientConfig.api.options.Option;
-import io.github.axolotlclient.AxolotlClientConfig.api.util.Color;
-import io.github.axolotlclient.AxolotlClientConfig.impl.options.BooleanOption;
-import io.github.axolotlclient.AxolotlClientConfig.impl.options.IntegerOption;
-import io.github.dolphinclient.bridge.render.AxoRenderContext;
+import io.github.dolphinclient.config.options.Option;
+import io.github.dolphinclient.config.value.Color;
+import io.github.dolphinclient.config.options.BooleanOption;
+import io.github.dolphinclient.config.options.IntegerOption;
+import io.github.dolphinclient.bridge.render.ClientRenderContext;
 import io.github.dolphinclient.modules.hud.gui.entry.TextHudEntry;
 import lombok.Getter;
 import net.minecraft.client.Minecraft;
@@ -64,7 +64,7 @@ public class ActionBarHud extends TextHudEntry {
 	}
 
 	@Override
-	public void renderComponent(AxoRenderContext context, float delta) {
+	public void renderComponent(ClientRenderContext context, float delta) {
 		if (ticksShown >= timeShown.get()) {
 			this.actionBar = null;
 		}
@@ -103,7 +103,7 @@ public class ActionBarHud extends TextHudEntry {
 	}
 
 	@Override
-	public void renderPlaceholderComponent(AxoRenderContext context, float delta) {
+	public void renderPlaceholderComponent(ClientRenderContext context, float delta) {
 		client.textRenderer.draw(PLACEHOLDER,
 			(float) getContentPos().x() + Math.round((float) getContentWidth() / 2)
 				- (float) client.textRenderer.getWidth(PLACEHOLDER) / 2,

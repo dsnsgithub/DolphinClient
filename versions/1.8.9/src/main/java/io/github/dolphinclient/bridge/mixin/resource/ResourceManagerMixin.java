@@ -30,9 +30,9 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.function.Predicate;
 
-import io.github.dolphinclient.bridge.resource.AxoResource;
-import io.github.dolphinclient.bridge.resource.AxoResourceManager;
-import io.github.dolphinclient.bridge.util.AxoIdentifier;
+import io.github.dolphinclient.bridge.resource.ClientResource;
+import io.github.dolphinclient.bridge.resource.ClientResourceManager;
+import io.github.dolphinclient.bridge.util.ClientIdentifier;
 import net.minecraft.client.resource.Resource;
 import net.minecraft.client.resource.manager.ResourceManager;
 import net.minecraft.resource.Identifier;
@@ -40,17 +40,17 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 
 @Mixin(ResourceManager.class)
-public interface ResourceManagerMixin extends AxoResourceManager {
+public interface ResourceManagerMixin extends ClientResourceManager {
 
 	@Shadow
 	Resource getResource(Identifier identifier) throws IOException;
 
 	@Override
-	default Map<AxoIdentifier, AxoResource> br$listResources(String namespace, String prefix, Predicate<AxoIdentifier> filter) {
+	default Map<ClientIdentifier, ClientResource> br$listResources(String namespace, String prefix, Predicate<ClientIdentifier> filter) {
 		// this cast is maybe not ideal
 		var map = net.ornithemc.osl.resource.loader.api.resource.manager.ResourceManager.client().findResources(namespace, prefix, t -> filter.test(new Identifier(t.namespace(), t.identifier())));
-		HashMap<AxoIdentifier, AxoResource> other = new HashMap<>(map.size());
-		map.forEach((id, resource) -> other.put(new Identifier(id.namespace(), id.identifier()), new AxoResource() {
+		HashMap<ClientIdentifier, ClientResource> other = new HashMap<>(map.size());
+		map.forEach((id, resource) -> other.put(new Identifier(id.namespace(), id.identifier()), new ClientResource() {
 			@Override
 			public InputStream br$asStream() throws IOException {
 				return resource.open();
@@ -65,7 +65,7 @@ public interface ResourceManagerMixin extends AxoResourceManager {
 	}
 
 	@Override
-	default AxoResource br$getResource(AxoIdentifier loc) throws IOException {
+	default ClientResource br$getResource(ClientIdentifier loc) throws IOException {
 		return getResource((Identifier) loc);
 	}
 }

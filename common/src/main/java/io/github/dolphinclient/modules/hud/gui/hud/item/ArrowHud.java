@@ -27,15 +27,15 @@ import java.util.Objects;
 import java.util.function.Supplier;
 import java.util.stream.Stream;
 
-import io.github.axolotlclient.AxolotlClientConfig.api.options.Option;
-import io.github.axolotlclient.AxolotlClientConfig.impl.options.BooleanOption;
+import io.github.dolphinclient.config.options.Option;
+import io.github.dolphinclient.config.options.BooleanOption;
 import io.github.dolphinclient.bridge.BridgeVersion;
-import io.github.dolphinclient.bridge.item.AxoItem;
-import io.github.dolphinclient.bridge.item.AxoItemClass;
-import io.github.dolphinclient.bridge.item.AxoItemStack;
-import io.github.dolphinclient.bridge.item.AxoItems;
-import io.github.dolphinclient.bridge.render.AxoRenderContext;
-import io.github.dolphinclient.bridge.util.AxoIdentifier;
+import io.github.dolphinclient.bridge.item.ClientItem;
+import io.github.dolphinclient.bridge.item.ClientItemClass;
+import io.github.dolphinclient.bridge.item.ClientItemStack;
+import io.github.dolphinclient.bridge.item.ClientItems;
+import io.github.dolphinclient.bridge.render.ClientRenderContext;
+import io.github.dolphinclient.bridge.util.ClientIdentifier;
 import io.github.dolphinclient.modules.hud.gui.entry.TextHudEntry;
 import io.github.dolphinclient.modules.hud.util.DefaultOptions;
 import io.github.dolphinclient.modules.hud.util.DrawPosition;
@@ -51,38 +51,38 @@ import io.github.dolphinclient.util.ItemUtil;
 
 public class ArrowHud extends TextHudEntry {
 
-	public static final AxoIdentifier ID = AxoIdentifier.of("kronhud", "arrowhud");
-	private static final List<AxoItem> ARROW_TYPES = Stream.of(
-		AxoItems.ARROW,
-		AxoItems.TIPPED_ARROW,
-		AxoItems.SPECTRAL_ARROW
+	public static final ClientIdentifier ID = ClientIdentifier.of("kronhud", "arrowhud");
+	private static final List<ClientItem> ARROW_TYPES = Stream.of(
+		ClientItems.ARROW,
+		ClientItems.TIPPED_ARROW,
+		ClientItems.SPECTRAL_ARROW
 	).filter(Objects::nonNull).toList();
-	private static final Supplier<AxoItemStack> DUMMY = CommonUtil.memoize(() -> AxoItemStack.of(AxoItems.ARROW, 1));
+	private static final Supplier<ClientItemStack> DUMMY = CommonUtil.memoize(() -> ClientItemStack.of(ClientItems.ARROW, 1));
 
 	private final BooleanOption dynamic = new BooleanOption("dynamic", false);
 	private final BooleanOption allArrowTypes = new BooleanOption("allArrowTypes", false);
 	private final BooleanOption hideIfEmpty = DefaultOptions.getHideIfEmpty();
 
 	private int arrows = 0;
-	private AxoItemStack currentArrow = BridgeVersion.is26OrLater() ? null : AxoItemStack.of(AxoItems.ARROW);
+	private ClientItemStack currentArrow = BridgeVersion.is26OrLater() ? null : ClientItemStack.of(ClientItems.ARROW);
 
 	public ArrowHud() {
 		super(20, 22, true);
 	}
 
 	@Override
-	public void render(AxoRenderContext graphics, float delta) {
+	public void render(ClientRenderContext graphics, float delta) {
 		final var player = client.br$getPlayer();
 
 		if (dynamic.get() && player != null) {
 			final var mainHand = player.br$getInventory().br$getMainHand().br$getItem();
 
-			if (!mainHand.br$is(AxoItemClass.RANGED_WEAPON)) {
+			if (!mainHand.br$is(ClientItemClass.RANGED_WEAPON)) {
 				if (BridgeVersion.version() == BridgeVersion.V1_8) {
 					return;
 				}
 				final var offHand = player.br$getInventory().br$getOffHand().br$getItem();
-				if (!offHand.br$is(AxoItemClass.RANGED_WEAPON)) {
+				if (!offHand.br$is(ClientItemClass.RANGED_WEAPON)) {
 					return;
 				}
 			}
@@ -96,14 +96,14 @@ public class ArrowHud extends TextHudEntry {
 	}
 
 	@Override
-	public void renderComponent(AxoRenderContext graphics, float delta) {
+	public void renderComponent(ClientRenderContext graphics, float delta) {
 		DrawPosition pos = getContentPos();
 		graphics.br$renderGuiItemModel(currentArrow, pos.x() + 2, pos.y() + 2);
 		graphics.br$renderGuiItemOverlay(currentArrow, pos.x() + 2, pos.y() + 2, String.valueOf(arrows));
 	}
 
 	@Override
-	public void renderPlaceholderComponent(AxoRenderContext graphics, float delta) {
+	public void renderPlaceholderComponent(ClientRenderContext graphics, float delta) {
 		if (BridgeVersion.is26OrLater()) {
 			if (client.br$getWorld() == null) {
 				var pos = getContentPos();
@@ -131,9 +131,9 @@ public class ArrowHud extends TextHudEntry {
 		if (client.br$getPlayer() != null) {
 			final var projectileItem = client.br$getPlayer().br$getProjectileItem();
 			if (!isAllArrowTypes() && projectileItem != null) {
-				currentArrow = AxoItemStack.of(projectileItem);
+				currentArrow = ClientItemStack.of(projectileItem);
 			} else {
-				currentArrow = AxoItemStack.of(AxoItems.ARROW);
+				currentArrow = ClientItemStack.of(ClientItems.ARROW);
 			}
 		}
 
@@ -159,7 +159,7 @@ public class ArrowHud extends TextHudEntry {
 	}
 
 	@Override
-	public AxoIdentifier getId() {
+	public ClientIdentifier getId() {
 		return ID;
 	}
 }

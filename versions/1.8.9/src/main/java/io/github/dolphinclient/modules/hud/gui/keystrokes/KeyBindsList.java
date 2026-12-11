@@ -25,12 +25,11 @@ package io.github.dolphinclient.modules.hud.gui.keystrokes;
 import java.util.List;
 
 import com.google.common.collect.ImmutableList;
-import io.github.axolotlclient.AxolotlClientConfig.api.util.Colors;
-import io.github.axolotlclient.AxolotlClientConfig.impl.ui.ButtonWidget;
-import io.github.axolotlclient.AxolotlClientConfig.impl.ui.Element;
-import io.github.axolotlclient.AxolotlClientConfig.impl.ui.vanilla.ElementListWidget;
-import io.github.axolotlclient.AxolotlClientConfig.impl.ui.vanilla.widgets.VanillaButtonWidget;
-import io.github.dolphinclient.bridge.impl.AxoRenderContextImpl;
+import io.github.dolphinclient.config.value.Colors;
+import io.github.dolphinclient.config.ui.ButtonWidget;
+import io.github.dolphinclient.config.ui.Element;
+import io.github.dolphinclient.config.ui.ElementListWidget;
+import io.github.dolphinclient.bridge.impl.ClientRenderContextImpl;
 import io.github.dolphinclient.modules.hud.gui.hud.KeystrokeHud;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
@@ -108,8 +107,8 @@ public class KeyBindsList extends ElementListWidget<KeyBindsList.Entry> {
 		KeyEntry(final KeystrokeHud.Keystroke key) {
 			this.key = key;
 			this.name = GameOptions.getKeyName(key.getKey().getKeyCode());
-			this.configureButton = new VanillaButtonWidget(0, 0, 75, 20, CONFIGURE_BUTTON_TITLE, button -> client.openScreen(new ConfigureKeyBindScreen(keyBindsScreen, keyBindsScreen.hud, key, false)));
-			this.removeButton = new VanillaButtonWidget(0, 0, 50, 20, REMOVE_BUTTON_TITLE, b -> {
+			this.configureButton = new ButtonWidget(0, 0, 75, 20, CONFIGURE_BUTTON_TITLE, button -> client.openScreen(new ConfigureKeyBindScreen(keyBindsScreen, keyBindsScreen.hud, key, false)));
+			this.removeButton = new ButtonWidget(0, 0, 50, 20, REMOVE_BUTTON_TITLE, b -> {
 				removeEntry(this);
 				keyBindsScreen.removeKey(key);
 				setScrollAmount(getScrollAmount());
@@ -131,7 +130,7 @@ public class KeyBindsList extends ElementListWidget<KeyBindsList.Entry> {
 			GlStateManager.translatef(left, top, 0);
 			GlStateManager.scalef(scale, scale, 1);
 			GlStateManager.translatef(-rect.x(), -rect.y(), 0);
-			key.render(AxoRenderContextImpl.getInstance());
+			key.render(ClientRenderContextImpl.getInstance());
 			GlStateManager.popMatrix();
 			client.textRenderer.drawWithShadow(name, left + width / 2f - client.textRenderer.getWidth(name) / 2f, top + height / 2f - 9 / 2f, Colors.GRAY.toInt());
 		}
@@ -148,11 +147,11 @@ public class KeyBindsList extends ElementListWidget<KeyBindsList.Entry> {
 		private final KeystrokeHud.Keystroke key = keyBindsScreen.hud.newStroke();
 
 		public NewEntry() {
-			this.addButton = new VanillaButtonWidget(0, 0, 100, 20, I18n.translate("keystrokes.stroke.add"),
+			this.addButton = new ButtonWidget(0, 0, 100, 20, I18n.translate("keystrokes.stroke.add"),
 				button -> client.openScreen(new ConfigureKeyBindScreen(keyBindsScreen, keyBindsScreen.hud, key, true)));
-			this.addSpecialButton = new VanillaButtonWidget(0, 0, 100, 20, I18n.translate("keystrokes.stroke.add.special"),
+			this.addSpecialButton = new ButtonWidget(0, 0, 100, 20, I18n.translate("keystrokes.stroke.add.special"),
 				button -> client.openScreen(new AddSpecialKeystrokeScreen(keyBindsScreen, keyBindsScreen.hud)));
-			this.addCustomButton = new VanillaButtonWidget(0, 0, 100, 20, I18n.translate("keystrokes.stroke.add.custom"),
+			this.addCustomButton = new ButtonWidget(0, 0, 100, 20, I18n.translate("keystrokes.stroke.add.custom"),
 				button -> client.openScreen(new ConfigureKeyBindScreen(keyBindsScreen, keyBindsScreen.hud, keyBindsScreen.hud.newCustomStroke(), true)));
 		}
 

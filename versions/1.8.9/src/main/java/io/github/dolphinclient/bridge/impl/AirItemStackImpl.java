@@ -22,12 +22,12 @@
 
 package io.github.dolphinclient.bridge.impl;
 
-import io.github.dolphinclient.bridge.item.AxoEnchant;
-import io.github.dolphinclient.bridge.item.AxoItem;
-import io.github.dolphinclient.bridge.item.AxoItemStack;
-import io.github.dolphinclient.bridge.util.AxoText;
+import io.github.dolphinclient.bridge.item.ClientEnchant;
+import io.github.dolphinclient.bridge.item.ClientItem;
+import io.github.dolphinclient.bridge.item.ClientItemStack;
+import io.github.dolphinclient.bridge.util.ClientText;
 
-public class AirItemStackImpl implements AxoItemStack {
+public class AirItemStackImpl implements ClientItemStack {
 	private static final AirItemStackImpl INSTANCE = new AirItemStackImpl();
 
 	public static AirItemStackImpl getInstance() {
@@ -35,12 +35,12 @@ public class AirItemStackImpl implements AxoItemStack {
 	}
 
 	@Override
-	public AxoItem br$getItem() {
+	public ClientItem br$getItem() {
 		return AirItemImpl.getInstance();
 	}
 
 	@Override
-	public AxoItemStack br$copy() {
+	public ClientItemStack br$copy() {
 		return this;
 	}
 
@@ -65,22 +65,22 @@ public class AirItemStackImpl implements AxoItemStack {
 	}
 
 	@Override
-	public int br$getEnchantment(AxoEnchant enchant) {
+	public int br$getEnchantment(ClientEnchant enchant) {
 		return 0;
 	}
 
 	@Override
-	public void br$setEnchantment(AxoEnchant enchant, int level) {
+	public void br$setEnchantment(ClientEnchant enchant, int level) {
 
 	}
 
 	@Override
-	public void br$removeEnchantment(AxoEnchant enchant) {
+	public void br$removeEnchantment(ClientEnchant enchant) {
 
 	}
 
 	@Override
-	public AxoText br$getHoverName() {
-		return AxoText.empty();
+	public ClientText br$getHoverName() {
+		return ClientText.empty();
 	}
 }

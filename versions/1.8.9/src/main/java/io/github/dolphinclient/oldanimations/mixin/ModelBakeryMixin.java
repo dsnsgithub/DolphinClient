@@ -94,7 +94,7 @@ public abstract class ModelBakeryMixin {
 
 	@ModifyReturnValue(method = "loadBlockModel", at = @At("RETURN"))
 	private BlockModel dolphinclient$interceptModelLoading(BlockModel original, @Local(argsOnly = true) Identifier identifier) {
-		if (!OldAnimationsConfig.isEnabled() || identifier.getPath().startsWith("builtin/")) {
+		if (identifier.getPath().startsWith("builtin/")) {
 			return original;
 		}
 

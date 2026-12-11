@@ -24,8 +24,8 @@ package io.github.dolphinclient.modules.hud.gui.hud.simple;
 
 import io.github.dolphinclient.bridge.Platform;
 import io.github.dolphinclient.bridge.events.Events;
-import io.github.dolphinclient.bridge.util.AxoI18n;
-import io.github.dolphinclient.bridge.util.AxoIdentifier;
+import io.github.dolphinclient.bridge.util.ClientI18n;
+import io.github.dolphinclient.bridge.util.ClientIdentifier;
 import io.github.dolphinclient.modules.hud.gui.entry.SimpleTextHudEntry;
 
 /**
@@ -37,14 +37,14 @@ import io.github.dolphinclient.modules.hud.gui.entry.SimpleTextHudEntry;
 
 public class ComboHud extends SimpleTextHudEntry {
 
-	public static final AxoIdentifier ID = AxoIdentifier.of("kronhud", "combohud");
+	public static final ClientIdentifier ID = ClientIdentifier.of("kronhud", "combohud");
 
 	private long lastTime = 0;
 	private int target = -1;
 	private int count = 0;
 
 	@Override
-	public AxoIdentifier getId() {
+	public ClientIdentifier getId() {
 		return ID;
 	}
 
@@ -73,16 +73,16 @@ public class ComboHud extends SimpleTextHudEntry {
 			count = 0;
 		}
 		if (count == 0) {
-			return AxoI18n.translate("combocounter.no_hits");
+			return ClientI18n.translate("combocounter.no_hits");
 		}
 		if (count == 1) {
-			return AxoI18n.translate("combocounter.one_hit");
+			return ClientI18n.translate("combocounter.one_hit");
 		}
-		return AxoI18n.translate("combocounter.hits", count);
+		return ClientI18n.translate("combocounter.hits", count);
 	}
 
 	@Override
 	public String getPlaceholderValue() {
-		return AxoI18n.translate("combocounter.hits", 3);
+		return ClientI18n.translate("combocounter.hits", 3);
 	}
 }

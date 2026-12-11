@@ -25,13 +25,13 @@ package io.github.dolphinclient.bridge.mixin.util;
 import java.util.List;
 import java.util.function.BiConsumer;
 
-import io.github.dolphinclient.bridge.util.AxoText;
+import io.github.dolphinclient.bridge.util.ClientText;
 import net.minecraft.text.Text;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 
 @Mixin(Text.class)
-public interface TextMixin extends AxoText.Mutable {
+public interface TextMixin extends ClientText.Mutable {
 	@Shadow
 	Text append(Text par1);
 
@@ -54,7 +54,7 @@ public interface TextMixin extends AxoText.Mutable {
 	List<Text> getSiblings();
 
 	@Override
-	default Mutable br$append(AxoText child) {
+	default Mutable br$append(ClientText child) {
 		return append(((Text) child).copy());
 	}
 
@@ -69,12 +69,12 @@ public interface TextMixin extends AxoText.Mutable {
 	}
 
 	@Override
-	default AxoText.Mutable br$copy() {
+	default ClientText.Mutable br$copy() {
 		return copy();
 	}
 
 	@Override
-	default void br$visit(BiConsumer<String, AxoText.Style> handler) {
+	default void br$visit(BiConsumer<String, ClientText.Style> handler) {
 		handler.accept(getContent(), getStyle());
 
 		for (Text c : getSiblings()) {
@@ -83,7 +83,7 @@ public interface TextMixin extends AxoText.Mutable {
 	}
 
 	@Override
-	default AxoText.Style br$getStyle() {
+	default ClientText.Style br$getStyle() {
 		return getStyle();
 	}
 }

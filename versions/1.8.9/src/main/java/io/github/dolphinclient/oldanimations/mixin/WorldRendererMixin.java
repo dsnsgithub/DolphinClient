@@ -41,7 +41,7 @@ public class WorldRendererMixin {
 	)
 	private void dolphinclient$dispenserSounds(ClientWorld instance, BlockPos pos, String sound, float volume, float pitch, boolean ignoreDistance, Operation<Void> original) {
 		//todo: find bug report if any. it would be related to dispensers
-		if (OldAnimationsConfig.isEnabled() && OldAnimationsConfig.instance.dispenserClickSound.get()) {
+		if (OldAnimationsConfig.instance.dispenserClickSound.get()) {
 			/* we need to remove the centering on these sounds */
 			/* dispenser click and projectile sounds are affected */
 			instance.playSound(pos.getX(), pos.getY(), pos.getZ(), sound, volume, pitch, ignoreDistance);

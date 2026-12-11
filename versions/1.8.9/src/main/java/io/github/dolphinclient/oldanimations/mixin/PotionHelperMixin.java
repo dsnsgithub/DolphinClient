@@ -44,7 +44,7 @@ public abstract class PotionHelperMixin {
 
 	@WrapOperation(method = "getColor(Ljava/util/Collection;)I", at = @At(value = "INVOKE", target = "Lnet/minecraft/entity/living/effect/StatusEffect;getPotionColor()I"))
 	private static int dolphinclient$oldJumpBoostParticlesColor(StatusEffect instance, Operation<Integer> original, Collection<StatusEffectInstance> collection) {
-		if (OldAnimationsConfig.isEnabled() && OldAnimationsConfig.instance.oldJumpBoostPotionColor.get()) {
+		if (OldAnimationsConfig.instance.oldJumpBoostPotionColor.get()) {
 			for (StatusEffectInstance statusEffectInstance : collection) {
 				if (statusEffectInstance.getId() == 8 /* jump boost */) {
 					/* taken from 1.7 */

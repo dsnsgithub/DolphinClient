@@ -26,8 +26,8 @@ import java.util.List;
 import java.util.Optional;
 import java.util.stream.Stream;
 
-import io.github.axolotlclient.AxolotlClientConfig.api.util.Colors;
-import io.github.dolphinclient.bridge.impl.AxoRenderContextImpl;
+import io.github.dolphinclient.config.value.Colors;
+import io.github.dolphinclient.bridge.impl.ClientRenderContextImpl;
 import io.github.dolphinclient.modules.hud.HudManager;
 import io.github.dolphinclient.modules.hud.gui.hud.KeystrokeHud;
 import io.github.dolphinclient.modules.hud.snapping.SnappingHelper;
@@ -94,7 +94,7 @@ public class KeystrokePositioningScreen extends Screen {
 		GlStateManager.pushMatrix();
 		GlStateManager.translatef(0, 0, -300);
 		super.renderBackground();
-		HudManager.getInstance().renderPlaceholder(AxoRenderContextImpl.getInstance(), partialTick);
+		HudManager.getInstance().renderPlaceholder(ClientRenderContextImpl.getInstance(), partialTick);
 		GlStateManager.popMatrix();
 		fillGradient(0, 0, this.width, this.height, -1072689136, -804253680);
 	}
@@ -121,7 +121,7 @@ public class KeystrokePositioningScreen extends Screen {
 		}
 		(hovered.isPresent() ? CursorTypes.RESIZE_ALL : CursorTypes.ARROW).select();
 		if (mouseDown && snap != null) {
-			snap.renderSnaps(AxoRenderContextImpl.getInstance());
+			snap.renderSnaps(ClientRenderContextImpl.getInstance());
 		}
 		// bweh
 		if (mouseDown && (this.mouseX != mouseX || this.mouseY != mouseY)) {
@@ -140,7 +140,7 @@ public class KeystrokePositioningScreen extends Screen {
 		}
 		GlStateManager.pushMatrix();
 		GlStateManager.scalef(hud.getScale(), hud.getScale(), 1);
-		s.render(AxoRenderContextImpl.getInstance());
+		s.render(ClientRenderContextImpl.getInstance());
 		GlStateManager.popMatrix();
 		DrawUtil.outlineRect(rect, Colors.BLACK);
 	}

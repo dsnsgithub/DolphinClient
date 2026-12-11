@@ -26,12 +26,12 @@ package io.github.dolphinclient.modules.hypixel.bedwars;
 import java.util.List;
 
 import io.github.dolphinclient.DolphinClientCommon;
-import io.github.axolotlclient.AxolotlClientConfig.api.options.Option;
-import io.github.axolotlclient.AxolotlClientConfig.impl.options.BooleanOption;
-import io.github.axolotlclient.AxolotlClientConfig.impl.options.EnumOption;
+import io.github.dolphinclient.config.options.Option;
+import io.github.dolphinclient.config.options.BooleanOption;
+import io.github.dolphinclient.config.options.EnumOption;
 import io.github.dolphinclient.bridge.BridgeVersion;
-import io.github.dolphinclient.bridge.render.AxoRenderContext;
-import io.github.dolphinclient.bridge.util.AxoIdentifier;
+import io.github.dolphinclient.bridge.render.ClientRenderContext;
+import io.github.dolphinclient.bridge.util.ClientIdentifier;
 import io.github.dolphinclient.modules.hud.gui.component.DynamicallyPositionable;
 import io.github.dolphinclient.modules.hud.gui.entry.BoxHudEntry;
 import io.github.dolphinclient.modules.hud.gui.layout.AnchorPoint;
@@ -46,7 +46,7 @@ import io.github.dolphinclient.modules.hypixel.bedwars.upgrades.TrapUpgrade;
  */
 public class TeamUpgradesOverlay extends BoxHudEntry implements DynamicallyPositionable {
 
-	public final static AxoIdentifier ID = AxoIdentifier.of(DolphinClientCommon.MODID, "bedwars_teamupgrades");
+	public final static ClientIdentifier ID = ClientIdentifier.of(DolphinClientCommon.MODID, "bedwars_teamupgrades");
 	private final static TrapUpgrade.TrapType[] trapEdit = {TrapUpgrade.TrapType.MINER_FATIGUE, TrapUpgrade.TrapType.ITS_A_TRAP};
 	private final BooleanOption renderWhenRelevant = new BooleanOption(ID.br$getPath() + ".renderWhenRelevant", true);
 	private final EnumOption<AnchorPoint> anchor = DefaultOptions.getAnchorPoint(this);
@@ -61,13 +61,13 @@ public class TeamUpgradesOverlay extends BoxHudEntry implements DynamicallyPosit
 	}
 
 	@Override
-	public void render(AxoRenderContext context, float delta) {
+	public void render(ClientRenderContext context, float delta) {
 		if (!renderWhenRelevant.get() || mod.inGame()) {
 			super.render(context, delta);
 		}
 	}
 
-	public void drawOverlay(AxoRenderContext context, DrawPosition position, boolean editMode) {
+	public void drawOverlay(ClientRenderContext context, DrawPosition position, boolean editMode) {
 		if (upgrades == null && !editMode) {
 			return;
 		}
@@ -114,12 +114,12 @@ public class TeamUpgradesOverlay extends BoxHudEntry implements DynamicallyPosit
 	}
 
 	@Override
-	public void renderComponent(AxoRenderContext context, float delta) {
+	public void renderComponent(ClientRenderContext context, float delta) {
 		drawOverlay(context, getContentPos(), false);
 	}
 
 	@Override
-	public void renderPlaceholderComponent(AxoRenderContext context, float delta) {
+	public void renderPlaceholderComponent(ClientRenderContext context, float delta) {
 		if (BridgeVersion.is26OrLater()) {
 			if (client.br$getWorld() == null) {
 				var pos = getContentPos();
@@ -131,7 +131,7 @@ public class TeamUpgradesOverlay extends BoxHudEntry implements DynamicallyPosit
 	}
 
 	@Override
-	public AxoIdentifier getId() {
+	public ClientIdentifier getId() {
 		return ID;
 	}
 

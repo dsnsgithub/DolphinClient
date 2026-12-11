@@ -32,6 +32,6 @@ public class TrapdoorBlockMixin {
 	private int dolphinclient$randomizeTrapdoorSound(int original) {
 		/* MC-24778 */
 		/* wrong door sounds must be played hehehe */
-		return OldAnimationsConfig.isEnabled() && OldAnimationsConfig.instance.randomizeDoorSound.get() ? SoundUtil.getDoorSound() : original;
+		return OldAnimationsConfig.instance.randomizeDoorSound.get() ? SoundUtil.getDoorSound() : original;
 	}
 }

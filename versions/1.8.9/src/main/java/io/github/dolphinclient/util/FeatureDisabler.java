@@ -36,7 +36,7 @@ public class FeatureDisabler extends FeatureDisablerCommon {
 	@Getter
 	private static final FeatureDisablerCommon instance = new FeatureDisabler();
 
-	private static final NamespacedIdentifier CHANNEL_NAME = StringChannelIdentifierParser.fromString("AXO|block_mods");
+	private static final NamespacedIdentifier CHANNEL_NAME = StringChannelIdentifierParser.fromString("DOLPHIN|block_mods");
 
 	@SuppressWarnings("unchecked")
 	@Override

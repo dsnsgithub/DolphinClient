@@ -25,7 +25,7 @@ package io.github.dolphinclient.modules.hypixel.bedwars.upgrades;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-import io.github.dolphinclient.bridge.render.AxoRenderContext;
+import io.github.dolphinclient.bridge.render.ClientRenderContext;
 import io.github.dolphinclient.modules.hypixel.bedwars.BedwarsMode;
 
 /**
@@ -52,7 +52,7 @@ public class BinaryUpgrade extends TeamUpgrade {
 	}
 
 	@Override
-	public void draw(AxoRenderContext context, int x, int y, int width, int height) {
+	public void draw(ClientRenderContext context, int x, int y, int width, int height) {
 		drawer.render(context, x, y, width, height, purchased ? 1 : 0);
 	}
 

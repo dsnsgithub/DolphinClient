@@ -24,14 +24,14 @@ package io.github.dolphinclient.modules.hud.gui.entry;
 
 import java.util.*;
 
-import io.github.axolotlclient.AxolotlClientConfig.api.options.Option;
-import io.github.axolotlclient.AxolotlClientConfig.api.options.OptionCategory;
-import io.github.axolotlclient.AxolotlClientConfig.api.util.Colors;
-import io.github.axolotlclient.AxolotlClientConfig.impl.options.BooleanOption;
-import io.github.axolotlclient.AxolotlClientConfig.impl.options.DoubleOption;
-import io.github.dolphinclient.bridge.AxoMinecraftClient;
-import io.github.dolphinclient.bridge.render.AxoRenderContext;
-import io.github.dolphinclient.bridge.render.AxoWindow;
+import io.github.dolphinclient.config.options.Option;
+import io.github.dolphinclient.config.options.OptionCategory;
+import io.github.dolphinclient.config.value.Colors;
+import io.github.dolphinclient.config.options.BooleanOption;
+import io.github.dolphinclient.config.options.DoubleOption;
+import io.github.dolphinclient.bridge.MinecraftClientBridge;
+import io.github.dolphinclient.bridge.render.ClientRenderContext;
+import io.github.dolphinclient.bridge.render.ClientWindow;
 import io.github.dolphinclient.modules.hud.HudManagerCommon;
 import io.github.dolphinclient.modules.hud.gui.component.HudEntry;
 import io.github.dolphinclient.modules.hud.gui.layout.SnapAnchorType;
@@ -54,7 +54,7 @@ public abstract class AbstractHudEntry implements HudEntry {
 	@Getter
 	protected final ForceableBooleanOption enabled = DefaultOptions.getEnabled(this);
 	protected final DoubleOption scale = DefaultOptions.getScale(this);
-	protected final AxoMinecraftClient client = AxoMinecraftClient.getInstance();
+	protected final MinecraftClientBridge client = MinecraftClientBridge.getInstance();
 	protected final BooleanOption hide = new BooleanOption("hud.hide", false);
 	private final DoubleOption x = DefaultOptions.getX(getDefaultX());
 	private final DoubleOption y = DefaultOptions.getY(getDefaultY());
@@ -94,7 +94,7 @@ public abstract class AbstractHudEntry implements HudEntry {
 		return MathUtil.clamp(Math.round((max - offset) * percent), 0, max);
 	}
 
-	public void renderPlaceholderBackground(AxoRenderContext context) {
+	public void renderPlaceholderBackground(ClientRenderContext context) {
 		var bounds = getTrueBounds();
 		if (hovered) {
 			context.br$fillRect(bounds, ClientColors.ARGB.color(100, ClientColors.SELECTOR_BLUE.toInt()));
@@ -104,7 +104,7 @@ public abstract class AbstractHudEntry implements HudEntry {
 		context.br$outlineRect(bounds, Colors.BLACK);
 	}
 
-	public void renderPlaceholderGrabCorners(AxoRenderContext context) {
+	public void renderPlaceholderGrabCorners(ClientRenderContext context) {
 		if (!supportsScaling()) return;
 		var c = HudManagerCommon.getInstance().grabCornerColor.get();
 		if (c.getAlpha() == 0) return;
@@ -118,7 +118,7 @@ public abstract class AbstractHudEntry implements HudEntry {
 		context.br$fillRectRoundVarying(bounds.xEnd() - grabTolerance, bounds.y(), grabTolerance, grabTolerance, color, 0, rounding, 0, 0);
 	}
 
-	public void scale(AxoRenderContext context) {
+	public void scale(ClientRenderContext context) {
 		float scale = getScale();
 		context.br$scaleMatrix(scale, scale);
 	}
@@ -129,14 +129,14 @@ public abstract class AbstractHudEntry implements HudEntry {
 	}
 
 	public void setX(int x) {
-		this.x.set((double) intToFloat(x, (int) AxoWindow.getWindow().br$getScaledWidth(), 0));
+		this.x.set((double) intToFloat(x, (int) ClientWindow.getWindow().br$getScaledWidth(), 0));
 		onBoundsUpdate();
 	}
 
 	@Override
 	public void setPos(int x, int y) {
-		this.x.set((double) intToFloat(x, (int) AxoWindow.getWindow().br$getScaledWidth(), 0));
-		this.y.set((double) intToFloat(y, (int) AxoWindow.getWindow().br$getScaledHeight(), 0));
+		this.x.set((double) intToFloat(x, (int) ClientWindow.getWindow().br$getScaledWidth(), 0));
+		this.y.set((double) intToFloat(y, (int) ClientWindow.getWindow().br$getScaledHeight(), 0));
 		onBoundsUpdate();
 	}
 
@@ -163,7 +163,7 @@ public abstract class AbstractHudEntry implements HudEntry {
 	}
 
 	public void setY(int y) {
-		this.y.set((double) intToFloat(y, (int) AxoWindow.getWindow().br$getScaledHeight(), 0));
+		this.y.set((double) intToFloat(y, (int) ClientWindow.getWindow().br$getScaledHeight(), 0));
 		onBoundsUpdate();
 	}
 
@@ -177,7 +177,7 @@ public abstract class AbstractHudEntry implements HudEntry {
 	}
 
 	public void setBounds() {
-		final var window = AxoWindow.getWindow();
+		final var window = ClientWindow.getWindow();
 
 		if (window == null) {
 			truePosition = new DrawPosition(0, 0);

@@ -28,16 +28,16 @@ import java.util.stream.Collectors;
 import com.google.common.collect.Iterables;
 import com.google.common.collect.Lists;
 import com.google.common.util.concurrent.ListenableFuture;
-import io.github.dolphinclient.bridge.AxoGameOptions;
-import io.github.dolphinclient.bridge.AxoMinecraftClient;
-import io.github.dolphinclient.bridge.AxoPlayerListEntry;
-import io.github.dolphinclient.bridge.AxoSession;
-import io.github.dolphinclient.bridge.entity.AxoEntity;
-import io.github.dolphinclient.bridge.entity.AxoPlayer;
-import io.github.dolphinclient.bridge.render.AxoFont;
-import io.github.dolphinclient.bridge.resource.AxoResourceManager;
-import io.github.dolphinclient.bridge.util.AxoText;
-import io.github.dolphinclient.bridge.world.AxoWorld;
+import io.github.dolphinclient.bridge.ClientGameOptions;
+import io.github.dolphinclient.bridge.MinecraftClientBridge;
+import io.github.dolphinclient.bridge.ClientPlayerListEntry;
+import io.github.dolphinclient.bridge.ClientSession;
+import io.github.dolphinclient.bridge.entity.ClientEntity;
+import io.github.dolphinclient.bridge.entity.ClientPlayer;
+import io.github.dolphinclient.bridge.render.ClientFont;
+import io.github.dolphinclient.bridge.resource.ClientResourceManager;
+import io.github.dolphinclient.bridge.util.ClientText;
+import io.github.dolphinclient.bridge.world.WorldBridge;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.ParticleManager;
 import net.minecraft.client.Session;
@@ -49,7 +49,7 @@ import net.minecraft.client.options.ServerListEntry;
 import net.minecraft.client.render.TextRenderer;
 import net.minecraft.client.render.world.WorldRenderer;
 import net.minecraft.client.resource.manager.ResourceManager;
-import net.minecraft.client.world.ClientWorld;
+
 import net.minecraft.entity.Entity;
 import net.minecraft.scoreboard.Scoreboard;
 import net.minecraft.scoreboard.ScoreboardObjective;
@@ -62,7 +62,7 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 
 @Mixin(Minecraft.class)
-public abstract class MinecraftClientMixin implements AxoMinecraftClient {
+public abstract class MinecraftClientMixin implements MinecraftClientBridge {
 	@Shadow
 	public TextRenderer textRenderer;
 
@@ -70,7 +70,7 @@ public abstract class MinecraftClientMixin implements AxoMinecraftClient {
 	public LocalClientPlayerEntity player;
 
 	@Shadow
-	public ClientWorld world;
+	public net.minecraft.client.world.ClientWorld world;
 
 	@Shadow
 	public GameOptions options;
@@ -110,29 +110,29 @@ public abstract class MinecraftClientMixin implements AxoMinecraftClient {
 	public abstract ListenableFuture<Object> executeTask(Runnable par1);
 
 	@Override
-	public @Nullable AxoPlayer br$getPlayer() {
+	public @Nullable ClientPlayer br$getPlayer() {
 		return player;
 	}
 
 	@Override
-	public AxoWorld br$getWorld() {
+	public WorldBridge br$getWorld() {
 		return world;
 	}
 
 	@Override
-	public AxoFont br$getFont() {
+	public ClientFont br$getFont() {
 		return textRenderer;
 	}
 
 	@Override
 
-	public AxoGameOptions br$getGameOptions() {
+	public ClientGameOptions br$getGameOptions() {
 		return options;
 	}
 
 	@Override
-	public AxoSession br$getSession() {
-		return new AxoSession(session.getUsername(), session.getUuid(), session.getAccessToken());
+	public ClientSession br$getSession() {
+		return new ClientSession(session.getUsername(), session.getUuid(), session.getAccessToken());
 	}
 
 	@Override
@@ -155,25 +155,25 @@ public abstract class MinecraftClientMixin implements AxoMinecraftClient {
 	}
 
 	@Override
-	public Collection<? extends AxoPlayerListEntry> br$getOnlinePlayers() {
+	public Collection<? extends ClientPlayerListEntry> br$getOnlinePlayers() {
 		return player == null ? List.of()
 			: Collections.unmodifiableCollection(player.networkHandler.getOnlinePlayers());
 	}
 
 	@Override
-	public Optional<AxoPlayerListEntry> br$getOnlinePlayer(UUID uuid) {
+	public Optional<ClientPlayerListEntry> br$getOnlinePlayer(UUID uuid) {
 		return player == null ? Optional.empty()
 			: Optional.ofNullable(player.networkHandler.getOnlinePlayer(uuid));
 	}
 
 	@Override
-	public Optional<AxoPlayerListEntry> br$getOnlinePlayer(String name) {
+	public Optional<ClientPlayerListEntry> br$getOnlinePlayer(String name) {
 		return player == null ? Optional.empty()
 			: Optional.ofNullable(player.networkHandler.getOnlinePlayer(name));
 	}
 
 	@Override
-	public void br$sendToClient(AxoText msg) {
+	public void br$sendToClient(ClientText msg) {
 		gui.getChat().addMessage((Text) msg);
 	}
 
@@ -190,7 +190,7 @@ public abstract class MinecraftClientMixin implements AxoMinecraftClient {
 	}
 
 	@Override
-	public AxoResourceManager br$getResourceManager() {
+	public ClientResourceManager br$getResourceManager() {
 		return getResourceManager();
 	}
 
@@ -205,7 +205,7 @@ public abstract class MinecraftClientMixin implements AxoMinecraftClient {
 	}
 
 	@Override
-	public AxoEntity br$getCameraEntity() {
+	public ClientEntity br$getCameraEntity() {
 		return camera;
 	}
 

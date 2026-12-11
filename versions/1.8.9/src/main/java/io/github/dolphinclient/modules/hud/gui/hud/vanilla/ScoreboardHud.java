@@ -25,12 +25,12 @@ package io.github.dolphinclient.modules.hud.gui.hud.vanilla;
 import java.util.Comparator;
 import java.util.List;
 
-import io.github.axolotlclient.AxolotlClientConfig.api.options.Option;
-import io.github.axolotlclient.AxolotlClientConfig.api.util.Color;
-import io.github.axolotlclient.AxolotlClientConfig.impl.options.BooleanOption;
-import io.github.axolotlclient.AxolotlClientConfig.impl.options.ColorOption;
-import io.github.axolotlclient.AxolotlClientConfig.impl.options.IntegerOption;
-import io.github.dolphinclient.bridge.render.AxoRenderContext;
+import io.github.dolphinclient.config.options.Option;
+import io.github.dolphinclient.config.value.Color;
+import io.github.dolphinclient.config.options.BooleanOption;
+import io.github.dolphinclient.config.options.ColorOption;
+import io.github.dolphinclient.config.options.IntegerOption;
+import io.github.dolphinclient.bridge.render.ClientRenderContext;
 import io.github.dolphinclient.modules.hud.gui.entry.TextHudEntry;
 import io.github.dolphinclient.modules.hud.gui.layout.AnchorPoint;
 import io.github.dolphinclient.modules.hud.util.Rectangle;
@@ -89,7 +89,7 @@ public class ScoreboardHud extends TextHudEntry {
 	}
 
 	@Override
-	public void render(AxoRenderContext context, float delta) {
+	public void render(ClientRenderContext context, float delta) {
 		GlStateManager.pushMatrix();
 		scale(context);
 		renderComponent(context, delta);
@@ -97,7 +97,7 @@ public class ScoreboardHud extends TextHudEntry {
 	}
 
 	@Override
-	public void renderComponent(AxoRenderContext context, float delta) {
+	public void renderComponent(ClientRenderContext context, float delta) {
 		Scoreboard scoreboard = this.client.world.getScoreboard();
 		ScoreboardObjective scoreboardObjective = null;
 		Team team = scoreboard.getTeam(this.client.player.getDisplayName().getString());
@@ -116,13 +116,13 @@ public class ScoreboardHud extends TextHudEntry {
 	}
 
 	@Override
-	public void renderPlaceholderComponent(AxoRenderContext context, float delta) {
+	public void renderPlaceholderComponent(ClientRenderContext context, float delta) {
 		renderScoreboardSidebar(context, placeholder, true);
 	}
 
 	// Abusing this could break some stuff/could allow for unfair advantages. The goal is not to do this, so it won't
 	// show any more information than it would have in vanilla.
-	private void renderScoreboardSidebar(AxoRenderContext graphics, ScoreboardObjective objective, boolean placeholder) {
+	private void renderScoreboardSidebar(ClientRenderContext graphics, ScoreboardObjective objective, boolean placeholder) {
 		var font = client.textRenderer;
 		var scoreboard = objective.getScoreboard();
 

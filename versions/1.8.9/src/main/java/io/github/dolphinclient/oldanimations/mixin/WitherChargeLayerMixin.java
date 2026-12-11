@@ -36,6 +36,6 @@ public class WitherChargeLayerMixin {
 	private Identifier dolphinclient$useIncorrectWitherTexture(Identifier par1) {
 		/* MC-19702 */
 		/* yeap. the wrong texture was being used lol */
-		return OldAnimationsConfig.isEnabled() && OldAnimationsConfig.instance.witherArmorTexture.get() ? OLD_WITHER_CHARGE_LOCATION : par1;
+		return OldAnimationsConfig.instance.witherArmorTexture.get() ? OLD_WITHER_CHARGE_LOCATION : par1;
 	}
 }

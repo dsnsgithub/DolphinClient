@@ -53,7 +53,6 @@ public abstract class PlayerTabOverlayMixin extends GuiElement {
 	private Minecraft minecraft;
 
 	//TODO: i should audit the code and ensure it's all consistent and good. using shares so often is not a good sign lol
-	// the bedwars module in axolotlclient may or may not conflict... im not sure...
 	// there are some locals throwing errors. i think its the mcdev plugin being funny
 
 	@ModifyVariable(method = "render", at = @At("STORE"), index = 9)
@@ -69,7 +68,7 @@ public abstract class PlayerTabOverlayMixin extends GuiElement {
 	private int dolphinclient$leftToRightEntryPopulation(int original, @Local(index = 10) int k) {
 		/* this local represents the rows per column */
 		/* in 1.7, the value used here is the number of columns however */
-		if (OldAnimationsConfig.isEnabled() && OldAnimationsConfig.instance.rowBasedEntryOrder.get()) {
+		if (OldAnimationsConfig.instance.rowBasedEntryOrder.get()) {
 			return k;
 		}
 		return original;
@@ -78,7 +77,7 @@ public abstract class PlayerTabOverlayMixin extends GuiElement {
 	@ModifyVariable(method = "render", at = @At(value = "LOAD", ordinal = 3), index = 9)
 	private int dolphinclient$leftToRightEntryPopulation2(int original, @Local(index = 10) int k) {
 		/* ditto */
-		if (OldAnimationsConfig.isEnabled() && OldAnimationsConfig.instance.rowBasedEntryOrder.get()) {
+		if (OldAnimationsConfig.instance.rowBasedEntryOrder.get()) {
 			return k;
 		}
 		return original;
@@ -87,7 +86,7 @@ public abstract class PlayerTabOverlayMixin extends GuiElement {
 	@ModifyVariable(method = "render", at = @At(value = "LOAD", ordinal = 4), index = 9)
 	private int dolphinclient$useRightLocal(int original, @Share("localRefN") LocalIntRef localRefN) {
 		/* bro istg. the above modifications kinda mess up the local n. silly mixins */
-		if (OldAnimationsConfig.isEnabled() && OldAnimationsConfig.instance.rowBasedEntryOrder.get()) {
+		if (OldAnimationsConfig.instance.rowBasedEntryOrder.get()) {
 			return localRefN.get();
 		}
 		return original;
@@ -104,7 +103,7 @@ public abstract class PlayerTabOverlayMixin extends GuiElement {
 	private int dolphinclient$swapLocals(int original, @Local(index = 21) int s) {
 		/* this local represents the column index */
 		/* in 1.7, the local called here is the row index local */
-		if (OldAnimationsConfig.isEnabled() && OldAnimationsConfig.instance.rowBasedEntryOrder.get()) {
+		if (OldAnimationsConfig.instance.rowBasedEntryOrder.get()) {
 			return s;
 		}
 		return original;
@@ -114,7 +113,7 @@ public abstract class PlayerTabOverlayMixin extends GuiElement {
 	private int dolphinclient$swapLocals2(int original, @Share("localRefV") LocalIntRef localRefV) {
 		/* this local represents the row index */
 		/* in 1.7, the local called here is the column index local */
-		if (OldAnimationsConfig.isEnabled() && OldAnimationsConfig.instance.rowBasedEntryOrder.get()) {
+		if (OldAnimationsConfig.instance.rowBasedEntryOrder.get()) {
 			return localRefV.get();
 		}
 		return  original;
@@ -123,7 +122,7 @@ public abstract class PlayerTabOverlayMixin extends GuiElement {
 	@ModifyVariable(method = "render", at = @At("STORE"))
 	private List<PlayerInfo> dolphinclient$doNotSortList(List<PlayerInfo> original, @Local ClientPlayNetworkHandler clientPlayNetworkHandler) {
 		/* 1.7 does not sort the players. we should just convert the online player map to an array list */
-		if (OldAnimationsConfig.isEnabled() && OldAnimationsConfig.instance.dontSortTabEntries.get()) {
+		if (OldAnimationsConfig.instance.dontSortTabEntries.get()) {
 			return new ArrayList<>(clientPlayNetworkHandler.getOnlinePlayers());
 		}
 		return original;
@@ -131,7 +130,7 @@ public abstract class PlayerTabOverlayMixin extends GuiElement {
 
 	@ModifyVariable(method = "render", at = @At("LOAD"), index = 6, ordinal = 1)
 	private int dolphinclient$useOldObjectivesPositionLogic(int original, @Local(index = 25) String string2) {
-		if (OldAnimationsConfig.isEnabled() && OldAnimationsConfig.instance.oldObjectivesPosition.get()) {
+		if (OldAnimationsConfig.instance.oldObjectivesPosition.get()) {
 			/* taken from 1.7 */
 			return minecraft.textRenderer.getWidth(string2) + 4;
 		}
@@ -143,24 +142,24 @@ public abstract class PlayerTabOverlayMixin extends GuiElement {
 		/* storing the original value for later use */
 		localRefAc.set(original);
 		/* we need to solely use the player name/head position to determine the placement of the objective number like 1.7 */
-		return OldAnimationsConfig.isEnabled() && OldAnimationsConfig.instance.oldObjectivesPosition.get() ? v : original;
+		return OldAnimationsConfig.instance.oldObjectivesPosition.get() ? v : original;
 	}
 
 	@ModifyVariable(method = "render", at = @At(value = "LOAD", ordinal = 1), index = 27)
 	private int dolphinclient$undoModifyVariableAbove(int original, @Share("localRefAc") LocalIntRef localRefAc) {
 		/* yep as described in the name, we need to revert the modification done above :p */
-		return OldAnimationsConfig.isEnabled() && OldAnimationsConfig.instance.oldObjectivesPosition.get() ? localRefAc.get() : original;
+		return OldAnimationsConfig.instance.oldObjectivesPosition.get() ? localRefAc.get() : original;
 	}
 
 	@ModifyVariable(method = "render", at = @At(value = "LOAD", ordinal = 1), index = 12)
 	private int dolphinclient$useOldObjectivesPositionLogic3(int original, @Local(index = 13) int o) {
 		/* rahh */
-		return OldAnimationsConfig.isEnabled() && OldAnimationsConfig.instance.oldObjectivesPosition.get() ? o - 17 : original;
+		return OldAnimationsConfig.instance.oldObjectivesPosition.get() ? o - 17 : original;
 	}
 
 	@ModifyExpressionValue(method = "render", at = @At(value = "CONSTANT", args = "intValue=90"))
 	private int dolphinclient$skipRenderingHeartsSpace(int original) {
-		if (OldAnimationsConfig.isEnabled() && OldAnimationsConfig.instance.hideScoreboardHearts.get()) {
+		if (OldAnimationsConfig.instance.hideScoreboardHearts.get()) {
 			return 0;
 		}
 		return original;
@@ -168,7 +167,7 @@ public abstract class PlayerTabOverlayMixin extends GuiElement {
 
 	@WrapOperation(method = "renderDisplayScore", at = @At(value = "INVOKE", target = "Lnet/minecraft/scoreboard/ScoreboardObjective;getRenderType()Lnet/minecraft/scoreboard/criterion/ScoreboardCriterion$RenderType;"))
 	private ScoreboardCriterion.RenderType dolphinclient$skipRenderingHearts(ScoreboardObjective instance, Operation<ScoreboardCriterion.RenderType> original) {
-		if (OldAnimationsConfig.isEnabled() && OldAnimationsConfig.instance.hideScoreboardHearts.get()) {
+		if (OldAnimationsConfig.instance.hideScoreboardHearts.get()) {
 			/* yep. no more hearts woo */
 			return ScoreboardCriterion.RenderType.INTEGER;
 		}
@@ -178,25 +177,25 @@ public abstract class PlayerTabOverlayMixin extends GuiElement {
 	@WrapOperation(method = "render", at = @At(value = "INVOKE", target = "Ljava/util/List;size()I", ordinal = 1))
 	private int dolphinclient$replacePlayerListSize(List<PlayerInfo> instance, Operation<Integer> original) {
 		/* renders a fixed amount of player slots just like 1.7 */
-		return OldAnimationsConfig.isEnabled() && OldAnimationsConfig.instance.tabDimensions.get() ? minecraft.getNetworkHandler().maxPlayerCount : original.call(instance);
+		return OldAnimationsConfig.instance.tabDimensions.get() ? minecraft.getNetworkHandler().maxPlayerCount : original.call(instance);
 	}
 
 	@WrapOperation(method = "render", at = @At(value = "INVOKE", target = "Ljava/util/List;subList(II)Ljava/util/List;"))
 	private <E extends PlayerInfo> List<E> dolphinclient$dontModifyPlayerList(List<E> list, int fromIndex, int toIndex, Operation<List<E>> original) {
 		/* don't modify the list just like 1.7 */
-		return OldAnimationsConfig.isEnabled() && OldAnimationsConfig.instance.tabDimensions.get() ? list : original.call(list, fromIndex, toIndex);
+		return OldAnimationsConfig.instance.tabDimensions.get() ? list : original.call(list, fromIndex, toIndex);
 	}
 
 	@WrapOperation(method = "render", at = @At(value = "INVOKE", target = "Ljava/lang/Math;min(II)I", ordinal = 1))
 	private int dolphinclient$staticSlotWidth(int a, int b, Operation<Integer> original) {
 		/* makes the slot width static just like 1.7 */
-		return OldAnimationsConfig.isEnabled() && OldAnimationsConfig.instance.tabDimensions.get() ? 300 : original.call(a, b);
+		return OldAnimationsConfig.instance.tabDimensions.get() ? 300 : original.call(a, b);
 	}
 
 	@ModifyVariable(method = "render", at = @At("STORE"), index = 13)
 	private int dolphinclient$capSlotWidth(int value) {
 		/* caps the slot width just like 1.7 */
-		if (OldAnimationsConfig.isEnabled() && OldAnimationsConfig.instance.tabDimensions.get() && value > 150) {
+		if (OldAnimationsConfig.instance.tabDimensions.get() && value > 150) {
 			value = 150;
 		}
 		return value;
@@ -211,36 +210,36 @@ public abstract class PlayerTabOverlayMixin extends GuiElement {
 		))
 	private int dolphinclient$removeBackgroundSpace(int constant) {
 		/* cancels spacing */
-		return OldAnimationsConfig.isEnabled() && OldAnimationsConfig.instance.tabDimensions.get() ? 0 : constant;
+		return OldAnimationsConfig.instance.tabDimensions.get() ? 0 : constant;
 	}
 
 	@ModifyExpressionValue(method = "render", at = @At(value = "FIELD", opcode = Opcodes.GETFIELD, target = "Lnet/minecraft/client/gui/overlay/PlayerTabOverlay;header:Lnet/minecraft/text/Text;", ordinal = 0))
 	private Text dolphinclient$disableHeaderElement(Text original) {
 		/* disables the tab header */
-		return OldAnimationsConfig.isEnabled() && OldAnimationsConfig.instance.disableTabHeader.get() ? null : original;
+		return OldAnimationsConfig.instance.disableTabHeader.get() ? null : original;
 	}
 
 	@ModifyExpressionValue(method = "render", at = @At(value = "FIELD", opcode = Opcodes.GETFIELD, target = "Lnet/minecraft/client/gui/overlay/PlayerTabOverlay;footer:Lnet/minecraft/text/Text;", ordinal = 0))
 	private Text dolphinclient$disableFooterElement(Text original) {
 		/* disables the tab footer */
-		return OldAnimationsConfig.isEnabled() && OldAnimationsConfig.instance.disableTabFooter.get() ? null : original;
+		return OldAnimationsConfig.instance.disableTabFooter.get() ? null : original;
 	}
 
 	@ModifyVariable(method = "render", at = @At("STORE"), index = 11)
 	private boolean dolphinclient$disablePlayerHeads(boolean original) {
 		/* disables the rendering of player heads */
-		return (!OldAnimationsConfig.isEnabled() || !OldAnimationsConfig.instance.disableTabPlayerHeads.get()) && original;
+		return (!OldAnimationsConfig.instance.disableTabPlayerHeads.get()) && original;
 	}
 
 	@ModifyArg(method = "render", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/overlay/PlayerTabOverlay;fill(IIIII)V"), index = 2)
 	private int dolphinclient$removeExtraPixels(int par1) {
 		/* corrects for an extra column of pixels added in 1.8+ */
-		return par1 - (OldAnimationsConfig.isEnabled() && OldAnimationsConfig.instance.tabDimensions.get() ? 1 : 0);
+		return par1 - (OldAnimationsConfig.instance.tabDimensions.get() ? 1 : 0);
 	}
 
 	@ModifyArg(method = "renderPing", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/overlay/PlayerTabOverlay;drawTexture(IIIIII)V"), index = 1)
 	private int dolphinclient$movePingElement(int par1) {
 		/* move the ping element */
-		return par1 - (OldAnimationsConfig.isEnabled() && OldAnimationsConfig.instance.tabDimensions.get() ? 1 : 0);
+		return par1 - (OldAnimationsConfig.instance.tabDimensions.get() ? 1 : 0);
 	}
 }

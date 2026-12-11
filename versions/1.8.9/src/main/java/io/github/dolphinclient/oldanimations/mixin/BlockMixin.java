@@ -38,18 +38,16 @@ public class BlockMixin {
 
 	@Inject(method = "setSounds", at = @At("RETURN"))
 	private void dolphinclient$oldBlockSounds(Block.Sounds sounds, CallbackInfoReturnable<Block> cir) {
-		if (OldAnimationsConfig.isEnabled()) {
-			Block block = (Block) (Object) this;
-			if (OldAnimationsConfig.instance.fireSound.get() && block instanceof FireBlock) {
-				/* the sound of jumping around in fire uses the wood sound in 1.7 and prior :D */
-				block.sounds = WOOD_SOUNDS;
-			}
+		Block block = (Block) (Object) this;
+		if (OldAnimationsConfig.instance.fireSound.get() && block instanceof FireBlock) {
+			/* the sound of jumping around in fire uses the wood sound in 1.7 and prior :D */
+			block.sounds = WOOD_SOUNDS;
+		}
 
-			if (OldAnimationsConfig.instance.hopperSound.get() && block instanceof HopperBlock) {
-				/* MC-5991 */
-				/* why were these blocks using wood sounds LMFAOOO */
-				block.sounds = WOOD_SOUNDS;
-			}
+		if (OldAnimationsConfig.instance.hopperSound.get() && block instanceof HopperBlock) {
+			/* MC-5991 */
+			/* why were these blocks using wood sounds LMFAOOO */
+			block.sounds = WOOD_SOUNDS;
 		}
 	}
 }

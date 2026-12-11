@@ -32,26 +32,26 @@ public class HumanoidSkullModelMixin {
 
 	@WrapWithCondition(method = "<init>", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/render/model/ModelPart;addBox(FFFIIIF)V"))
 	private boolean dolphinclient$disableHatLayer(ModelPart instance, float f, float g, float h, int i, int j, int k, float l) {
-		return !OldAnimationsConfig.isEnabled() || !OldAnimationsConfig.instance.skullBlockRendering.get();
+		return !OldAnimationsConfig.instance.skullBlockRendering.get();
 	}
 
 	@WrapWithCondition(method = "<init>", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/render/model/ModelPart;setPos(FFF)V"))
 	private boolean dolphinclient$disableHatLayer2(ModelPart instance, float f, float g, float h) {
-		return !OldAnimationsConfig.isEnabled() || !OldAnimationsConfig.instance.skullBlockRendering.get();
+		return !OldAnimationsConfig.instance.skullBlockRendering.get();
 	}
 
 	@WrapWithCondition(method = "render", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/render/model/ModelPart;render(F)V"))
 	private boolean dolphinclient$disableHatLayer3(ModelPart instance, float f) {
-		return !OldAnimationsConfig.isEnabled() || !OldAnimationsConfig.instance.skullBlockRendering.get();
+		return !OldAnimationsConfig.instance.skullBlockRendering.get();
 	}
 
 	@WrapWithCondition(method = "setupAnimation", at = @At(value = "FIELD", opcode = Opcodes.PUTFIELD, target = "Lnet/minecraft/client/render/model/ModelPart;rotationY:F"))
 	private boolean dolphinclient$disableHatLayer4(ModelPart instance, float value) {
-		return !OldAnimationsConfig.isEnabled() || !OldAnimationsConfig.instance.skullBlockRendering.get();
+		return !OldAnimationsConfig.instance.skullBlockRendering.get();
 	}
 
 	@WrapWithCondition(method = "setupAnimation", at = @At(value = "FIELD", opcode = Opcodes.PUTFIELD, target = "Lnet/minecraft/client/render/model/ModelPart;rotationX:F"))
 	private boolean dolphinclient$disableHatLayer5(ModelPart instance, float value) {
-		return !OldAnimationsConfig.isEnabled() || !OldAnimationsConfig.instance.skullBlockRendering.get();
+		return !OldAnimationsConfig.instance.skullBlockRendering.get();
 	}
 }

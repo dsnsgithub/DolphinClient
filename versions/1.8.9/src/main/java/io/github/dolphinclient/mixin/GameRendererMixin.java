@@ -29,7 +29,7 @@ import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.llamalad7.mixinextras.sugar.Local;
 import io.github.dolphinclient.DolphinClient;
-import io.github.dolphinclient.bridge.impl.AxoRenderContextImpl;
+import io.github.dolphinclient.bridge.impl.ClientRenderContextImpl;
 import io.github.dolphinclient.modules.blur.MenuBlur;
 import io.github.dolphinclient.modules.blur.MotionBlur;
 import io.github.dolphinclient.modules.freelook.Freelook;
@@ -204,7 +204,7 @@ public abstract class GameRendererMixin {
 
 	@Inject(method = "render(FJ)V", at = @At("TAIL"))
 	private void renderNotifications(float f, long l, CallbackInfo ci) {
-		Notifications.getInstance().getToastManager().render(AxoRenderContextImpl.getInstance());
+		Notifications.getInstance().getToastManager().render(ClientRenderContextImpl.getInstance());
 	}
 
 	@Inject(method = "render(FJ)V", at = @At("TAIL"))

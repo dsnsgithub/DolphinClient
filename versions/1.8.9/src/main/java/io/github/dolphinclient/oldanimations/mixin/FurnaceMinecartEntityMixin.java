@@ -30,7 +30,7 @@ public class FurnaceMinecartEntityMixin {
 
 	@WrapOperation(method = "getDefaultDisplayBlock", at = @At(value = "INVOKE", target = "Lnet/minecraft/entity/vehicle/FurnaceMinecartEntity;isLit()Z"))
 	private boolean dolphinclient$alwaysShowLitFurnace(FurnaceMinecartEntity instance, Operation<Boolean> original) {
-		if (OldAnimationsConfig.isEnabled() && OldAnimationsConfig.instance.litFurnaceMinecart.get()) {
+		if (OldAnimationsConfig.instance.litFurnaceMinecart.get()) {
 			/* in 1.7, the furnace minecart always renders a lit furnace lol */
 			return true;
 		}

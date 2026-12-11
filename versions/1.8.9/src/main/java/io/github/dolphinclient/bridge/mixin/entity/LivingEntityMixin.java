@@ -25,8 +25,8 @@ package io.github.dolphinclient.bridge.mixin.entity;
 import java.util.List;
 import java.util.Map;
 
-import io.github.dolphinclient.bridge.entity.AxoLivingEntity;
-import io.github.dolphinclient.bridge.entity.effect.AxoStatusEffectInstance;
+import io.github.dolphinclient.bridge.entity.ClientLivingEntity;
+import io.github.dolphinclient.bridge.entity.effect.ClientStatusEffectInstance;
 import net.minecraft.entity.living.LivingEntity;
 import net.minecraft.entity.living.effect.StatusEffectInstance;
 import org.spongepowered.asm.mixin.Final;
@@ -34,13 +34,13 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 
 @Mixin(LivingEntity.class)
-public abstract class LivingEntityMixin implements AxoLivingEntity {
+public abstract class LivingEntityMixin implements ClientLivingEntity {
 	@Shadow
 	@Final
 	private Map<Integer, StatusEffectInstance> statusEffects;
 
 	@Override
-	public List<AxoStatusEffectInstance> br$getStatusEffects() {
+	public List<ClientStatusEffectInstance> br$getStatusEffects() {
 		return List.copyOf(this.statusEffects.values());
 	}
 }

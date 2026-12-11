@@ -22,7 +22,7 @@
 
 package io.github.dolphinclient.util.options;
 
-import io.github.axolotlclient.AxolotlClientConfig.impl.options.OptionBase;
+import io.github.dolphinclient.config.options.OptionBase;
 import lombok.Getter;
 
 @Getter
@@ -54,10 +54,6 @@ public class GenericOption extends OptionBase<GenericOption.ActionListener> {
 
 	}
 
-	@Override
-	public String getWidgetIdentifier() {
-		return "generic";
-	}
 
 	public interface ActionListener {
 		void onClick();

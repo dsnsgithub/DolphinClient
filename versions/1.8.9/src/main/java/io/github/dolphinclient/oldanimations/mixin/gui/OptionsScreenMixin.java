@@ -55,7 +55,7 @@ public abstract class OptionsScreenMixin extends Screen {
 	@WrapOperation(method = "init", at = @At(value = "INVOKE", target = "Ljava/util/List;add(Ljava/lang/Object;)Z", ordinal = 5))
 	private <E> boolean dolphinclient$disableSkinCustomizationButton(List<?> instance, E e, Operation<Boolean> original) {
 		/* disables the rendering of the skin customization button */
-		if (!OldAnimationsConfig.isEnabled() || !OldAnimationsConfig.instance.disableSkinCustomizationButton.get()) {
+		if (!OldAnimationsConfig.instance.disableSkinCustomizationButton.get()) {
 			return original.call(instance, e);
 		} else {
 			return false;
@@ -65,13 +65,13 @@ public abstract class OptionsScreenMixin extends Screen {
 	@ModifyExpressionValue(method = "init", at = @At(value = "CONSTANT", args = "stringValue=options.chat.title"))
 	private String dolphinclient$useAlternativeTitle(String original) {
 		/* for some reason, this text still exist in the game lol */
-		return OldAnimationsConfig.isEnabled() && OldAnimationsConfig.instance.oldMultiplayerSettingsPage.get() ? "options.multiplayer.title" : original;
+		return OldAnimationsConfig.instance.oldMultiplayerSettingsPage.get() ? "options.multiplayer.title" : original;
 	}
 
 	@WrapOperation(method = "init", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/world/ClientWorld;getDifficulty()Lnet/minecraft/world/Difficulty;"))
 	private Difficulty dolphinclient$tryNotToCrashGame(ClientWorld instance, Operation<Difficulty> original) {
 		/* if we don't do this, our game will crash as no valid world is loaded */
-		if (OldAnimationsConfig.isEnabled() && OldAnimationsConfig.instance.difficultyLogic.get()) {
+		if (OldAnimationsConfig.instance.difficultyLogic.get()) {
 			return options.difficulty;
 		}
 		return original.call(instance);
@@ -80,7 +80,7 @@ public abstract class OptionsScreenMixin extends Screen {
 	@Expression("? != null")
 	@ModifyExpressionValue(method = "init", at = @At(value = "MIXINEXTRAS:EXPRESSION", ordinal = 0))
 	private boolean dolphinclient$skipRealmsNotificationButton(boolean original) {
-		if (OldAnimationsConfig.isEnabled() && OldAnimationsConfig.instance.difficultyLogic.get()) {
+		if (OldAnimationsConfig.instance.difficultyLogic.get()) {
 			/* now, the realms notification button will never be rendered. */
 			return true;
 		}
@@ -89,7 +89,7 @@ public abstract class OptionsScreenMixin extends Screen {
 
 	@ModifyExpressionValue(method = "init", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/Minecraft;isSingleplayer()Z"))
 	private boolean dolphinclient$skipLockedDifficultyRendering(boolean original) {
-		if (OldAnimationsConfig.isEnabled() && OldAnimationsConfig.instance.difficultyLogic.get()) {
+		if (OldAnimationsConfig.instance.difficultyLogic.get()) {
 			/* we might as well skip over this to reduce the amount of work needed to replicate the old difficulty button */
 			return false;
 		}
@@ -98,7 +98,7 @@ public abstract class OptionsScreenMixin extends Screen {
 
 	@WrapOperation(method = "init", at = @At(value = "FIELD", opcode = Opcodes.PUTFIELD, target = "Lnet/minecraft/client/gui/widget/ButtonWidget;active:Z", ordinal = 1))
 	private void dolphinclient$addHardcoreState(ButtonWidget instance, boolean value, Operation<Void> original) {
-		if (OldAnimationsConfig.isEnabled() && OldAnimationsConfig.instance.difficultyLogic.get()) {
+		if (OldAnimationsConfig.instance.difficultyLogic.get()) {
 			if (minecraft.world != null && minecraft.world.getData().isHardcore()) {
 				/* because we basically overwrote the original hardcore button code, we should add this :p */
 				original.call(instance, value);
@@ -111,7 +111,7 @@ public abstract class OptionsScreenMixin extends Screen {
 
 	@ModifyExpressionValue(method = "buttonClicked", at = @At(value = "CONSTANT", args = "intValue=108"))
 	private int dolphinclient$updateOptionsDifficulty(int original, @Local(argsOnly = true) ButtonWidget buttonWidget) {
-		if (OldAnimationsConfig.isEnabled() && OldAnimationsConfig.instance.difficultyLogic.get() &&
+		if (OldAnimationsConfig.instance.difficultyLogic.get() &&
 			buttonWidget.id == original) {
 			/* mostly adapted from 1.7. we need to update the difficulty option instead of the world difficulty */
 			options.difficulty = Difficulty.byId(options.difficulty.getId() + 1 & 3);

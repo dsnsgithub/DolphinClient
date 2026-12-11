@@ -24,7 +24,7 @@ package io.github.dolphinclient.util;
 
 import java.util.function.Supplier;
 
-import io.github.axolotlclient.AxolotlClientConfig.api.util.Color;
+import io.github.dolphinclient.config.value.Color;
 import io.github.dolphinclient.mixin.MinecraftClientAccessor;
 import lombok.experimental.UtilityClass;
 import net.minecraft.client.Minecraft;

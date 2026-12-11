@@ -28,58 +28,110 @@ import java.io.UncheckedIOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Path;
 
+import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
-import io.github.axolotlclient.AxolotlClientConfig.api.options.OptionCategory;
-import io.github.axolotlclient.AxolotlClientConfig.impl.managers.JsonConfigManager;
+import io.github.dolphinclient.config.options.Option;
+import io.github.dolphinclient.config.options.OptionCategory;
 import io.github.dolphinclient.config.profiles.ProfileFile;
 import io.github.dolphinclient.util.GsonHelper;
 
-/** Loads one profile document. Missing categories fall back to the bundled Default profile. */
-public class ProfileConfigManager extends JsonConfigManager {
+/** Loads one profile document, with per-option defaults from the bundled profile. */
+public class ProfileConfigManager {
 	private static final String BUNDLED_PROFILE = "assets/dolphinclient/default-profile.json";
 
+	private final OptionCategory root;
+	private Path file;
+
 	public ProfileConfigManager(Path file, OptionCategory root) {
-		super(file, root);
+		this.file = file;
+		this.root = root;
 	}
 
-	@Override
+	public void setFile(Path file) {
+		this.file = file;
+	}
+
+	public OptionCategory getRoot() {
+		return root;
+	}
+
 	public void load() {
-		setDefaults(getRoot());
-		applyBundledDefaults();
 		try {
-			JsonObject document = ProfileFile.read(getFile());
-			if (document.has(ProfileFile.CONFIG) && document.get(ProfileFile.CONFIG).isJsonObject()) {
-				load(getRoot(), document.getAsJsonObject(ProfileFile.CONFIG));
-			}
+			JsonObject defaults = readBundledDefaults();
+			JsonElement config = ProfileFile.section(file, ProfileFile.CONFIG);
+			apply(root, defaults, config instanceof JsonObject saved ? saved : new JsonObject());
 		} catch (IOException e) {
 			throw new UncheckedIOException(e);
 		}
 	}
 
-	private void applyBundledDefaults() {
+	private static JsonObject readBundledDefaults() throws IOException {
 		try (var in = ProfileConfigManager.class.getClassLoader().getResourceAsStream(BUNDLED_PROFILE)) {
-			if (in == null) {
-				return;
-			}
-			try (var reader = new InputStreamReader(in, StandardCharsets.UTF_8)) {
+			if (in != null) {
+				var reader = new InputStreamReader(in, StandardCharsets.UTF_8);
 				JsonObject document = GsonHelper.GSON.fromJson(reader, JsonObject.class);
-				if (document != null && document.has(ProfileFile.CONFIG) && document.get(ProfileFile.CONFIG).isJsonObject()) {
-					load(getRoot(), document.getAsJsonObject(ProfileFile.CONFIG));
+				if (document != null) {
+					return child(document, ProfileFile.CONFIG);
 				}
 			}
-		} catch (IOException e) {
-			throw new UncheckedIOException(e);
+			return new JsonObject();
 		}
 	}
 
-	@Override
+	private static JsonObject child(JsonObject parent, String name) {
+		return parent.get(name) instanceof JsonObject child ? child : new JsonObject();
+	}
+
+	private static void apply(OptionCategory category, JsonObject defaults, JsonObject saved) {
+		category.getOptionMap().forEach((option, persistent) -> {
+			if (persistent && !apply(option, saved.get(option.getName()))
+				&& !apply(option, defaults.get(option.getName()))) {
+				option.setDefault();
+			}
+		});
+		category.getSubCategoryMap().forEach((sub, persistent) -> {
+			if (persistent) {
+				apply(sub, child(defaults, sub.getName()), child(saved, sub.getName()));
+			}
+		});
+	}
+
+	private static boolean apply(Option<?> option, JsonElement value) {
+		if (value == null || !value.isJsonPrimitive()) {
+			return false;
+		}
+		try {
+			option.fromSerializedValue(value.getAsString());
+			return true;
+		} catch (IllegalArgumentException | IllegalStateException ignored) {
+			return false;
+		}
+	}
+
+	private static JsonObject serialize(OptionCategory category) {
+		JsonObject result = new JsonObject();
+		category.getSubCategoryMap().forEach((sub, persistent) -> {
+			if (persistent) {
+				JsonObject child = serialize(sub);
+				if (!child.entrySet().isEmpty()) {
+					result.add(sub.getName(), child);
+				}
+			}
+		});
+		category.getOptionMap().forEach((option, persistent) -> {
+			if (persistent) {
+				String value = option.toSerializedValue();
+				if (value != null) {
+					result.addProperty(option.getName(), value);
+				}
+			}
+		});
+		return result;
+	}
+
 	public void save() {
 		try {
-			JsonObject document = ProfileFile.read(getFile());
-			JsonObject config = new JsonObject();
-			save(config, getRoot());
-			document.add(ProfileFile.CONFIG, config);
-			ProfileFile.write(getFile(), document);
+			ProfileFile.putSection(file, ProfileFile.CONFIG, serialize(root));
 		} catch (IOException e) {
 			throw new UncheckedIOException(e);
 		}

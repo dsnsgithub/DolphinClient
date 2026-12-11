@@ -22,11 +22,11 @@
 
 package io.github.dolphinclient.bridge.mixin.scoreboard;
 
-import io.github.dolphinclient.bridge.scores.AxoTeam;
+import io.github.dolphinclient.bridge.scores.ClientTeam;
 import net.minecraft.scoreboard.team.Team;
 import org.spongepowered.asm.mixin.Mixin;
 
 @Mixin(Team.class)
-public abstract class TeamMixin implements AxoTeam {
+public abstract class TeamMixin implements ClientTeam {
 
 }

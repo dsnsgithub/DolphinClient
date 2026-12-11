@@ -25,14 +25,14 @@ package io.github.dolphinclient.bridge.mixin;
 import java.util.UUID;
 
 import com.mojang.authlib.GameProfile;
-import io.github.dolphinclient.bridge.AxoPlayerListEntry;
+import io.github.dolphinclient.bridge.ClientPlayerListEntry;
 import net.minecraft.client.network.PlayerInfo;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 
 @Mixin(PlayerInfo.class)
-public abstract class PlayerInfoMixin implements AxoPlayerListEntry {
+public abstract class PlayerInfoMixin implements ClientPlayerListEntry {
 	@Shadow
 	@Final
 	private GameProfile profile;

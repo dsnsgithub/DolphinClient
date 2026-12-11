@@ -33,7 +33,7 @@ public class MobRendererMixin {
 
 	@ModifyExpressionValue(method = "renderRiders", at = @At(value = "FIELD", opcode = Opcodes.GETFIELD, target = "Lnet/minecraft/entity/living/mob/MobEntity;width:F"))
 	private float dolphinclient$oldMobWidth(float original, @Local(argsOnly = true) MobEntity entity) {
-		if (OldAnimationsConfig.isEnabled() && OldAnimationsConfig.instance.mobSizeDimensions.get()) {
+		if (OldAnimationsConfig.instance.mobSizeDimensions.get()) {
 			/* since entity hitbox sizes are slightly different in 1.7, this is the closest we can get to emulating that */
 			/* without altering combat */
 			original = MobUtil.INSTANCE.oldMobWidth(entity, original);
@@ -43,7 +43,7 @@ public class MobRendererMixin {
 
 	@ModifyExpressionValue(method = "renderRiders", at = @At(value = "FIELD", opcode = Opcodes.GETFIELD, target = "Lnet/minecraft/entity/living/mob/MobEntity;height:F"))
 	private float dolphinclient$oldMobHeight(float original, @Local(argsOnly = true) MobEntity entity) {
-		if (OldAnimationsConfig.isEnabled() && OldAnimationsConfig.instance.mobSizeDimensions.get()) {
+		if (OldAnimationsConfig.instance.mobSizeDimensions.get()) {
 			original = MobUtil.INSTANCE.oldMobHeight(entity, original);
 		}
 		return original;

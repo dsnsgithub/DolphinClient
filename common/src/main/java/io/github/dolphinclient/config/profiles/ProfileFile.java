@@ -23,8 +23,10 @@
 package io.github.dolphinclient.config.profiles;
 
 import java.io.IOException;
+import java.nio.file.AtomicMoveNotSupportedException;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.nio.file.StandardCopyOption;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
@@ -96,7 +98,18 @@ public final class ProfileFile {
 	}
 
 	private static void writeUnlocked(Path file, JsonObject document) throws IOException {
-		Files.createDirectories(file.getParent());
-		Files.writeString(file, GSON.toJson(document));
+		Path target = file.toAbsolutePath();
+		Path directory = Files.createDirectories(target.getParent());
+		Path temporary = Files.createTempFile(directory, ".dolphin-profile-", ".tmp");
+		try {
+			Files.writeString(temporary, GSON.toJson(document));
+			try {
+				Files.move(temporary, target, StandardCopyOption.ATOMIC_MOVE, StandardCopyOption.REPLACE_EXISTING);
+			} catch (AtomicMoveNotSupportedException e) {
+				Files.move(temporary, target, StandardCopyOption.REPLACE_EXISTING);
+			}
+		} finally {
+			Files.deleteIfExists(temporary);
+		}
 	}
 }

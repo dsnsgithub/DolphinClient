@@ -22,15 +22,15 @@
 
 package io.github.dolphinclient.bridge.mixin.scoreboard;
 
-import io.github.dolphinclient.bridge.scores.AxoObjective;
-import io.github.dolphinclient.bridge.scores.AxoScoreboard;
+import io.github.dolphinclient.bridge.scores.ClientObjective;
+import io.github.dolphinclient.bridge.scores.ClientScoreboard;
 import net.minecraft.scoreboard.Scoreboard;
 import net.minecraft.scoreboard.ScoreboardObjective;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 
 @Mixin(ScoreboardObjective.class)
-public abstract class ObjectiveMixin implements AxoObjective {
+public abstract class ObjectiveMixin implements ClientObjective {
 
 	@Shadow
 	public abstract Scoreboard getScoreboard();
@@ -39,7 +39,7 @@ public abstract class ObjectiveMixin implements AxoObjective {
 	public abstract String getDisplayName();
 
 	@Override
-	public AxoScoreboard br$getScoreboard() {
+	public ClientScoreboard br$getScoreboard() {
 		return getScoreboard();
 	}
 

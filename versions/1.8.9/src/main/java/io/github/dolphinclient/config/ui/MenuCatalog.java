@@ -29,9 +29,9 @@ import java.util.List;
 import java.util.Locale;
 
 import io.github.dolphinclient.DolphinClient;
-import io.github.axolotlclient.AxolotlClientConfig.api.options.Option;
-import io.github.axolotlclient.AxolotlClientConfig.api.options.OptionCategory;
-import io.github.axolotlclient.AxolotlClientConfig.impl.options.BooleanOption;
+import io.github.dolphinclient.config.options.Option;
+import io.github.dolphinclient.config.options.OptionCategory;
+import io.github.dolphinclient.config.options.BooleanOption;
 import io.github.dolphinclient.modules.hud.HudManager;
 import io.github.dolphinclient.modules.hud.gui.component.HudEntry;
 import io.github.dolphinclient.modules.hud.gui.entry.AbstractHudEntry;

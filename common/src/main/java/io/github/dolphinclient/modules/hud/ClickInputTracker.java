@@ -24,7 +24,7 @@ package io.github.dolphinclient.modules.hud;
 
 import io.github.dolphinclient.bridge.Platform;
 import io.github.dolphinclient.bridge.events.Events;
-import io.github.dolphinclient.bridge.key.AxoKeys;
+import io.github.dolphinclient.bridge.key.ClientKeys;
 import io.github.dolphinclient.modules.AbstractCommonModule;
 import it.unimi.dsi.fastutil.longs.LongOpenHashSet;
 import it.unimi.dsi.fastutil.longs.LongSet;
@@ -48,9 +48,9 @@ public class ClickInputTracker extends AbstractCommonModule {
 				rightBind.click();
 			}
 
-			if (key.equals(AxoKeys.MOUSE_LEFT)) {
+			if (key.equals(ClientKeys.MOUSE_LEFT)) {
 				leftMouse.click();
-			} else if (key.equals(AxoKeys.MOUSE_RIGHT)) {
+			} else if (key.equals(ClientKeys.MOUSE_RIGHT)) {
 				rightMouse.click();
 			}
 		});

@@ -19,7 +19,6 @@
 package io.github.dolphinclient.oldanimations.mixin;
 
 import com.llamalad7.mixinextras.sugar.Local;
-import io.github.dolphinclient.oldanimations.config.OldAnimationsConfig;
 import net.minecraft.client.render.texture.TextureAtlasSprite;
 import net.minecraft.client.resource.metadata.AnimationMetadata;
 import org.spongepowered.asm.mixin.Mixin;
@@ -38,9 +37,7 @@ public abstract class TextureAtlasSpriteMixin {
 		/* this was removed in 1.8 for some reason */
 		/* i have yet to see a difference with it however so im not sure if it meaningfully does anything */
 		/* i probably wont give it its own toggle atp */
-		if (OldAnimationsConfig.isEnabled()) {
-			interpolateColor(is);
-		}
+		interpolateColor(is);
 	}
 
 	@Unique

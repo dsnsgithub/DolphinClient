@@ -26,7 +26,7 @@ import com.llamalad7.mixinextras.injector.ModifyReturnValue;
 import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.sugar.Local;
-import io.github.dolphinclient.bridge.util.AxoText;
+import io.github.dolphinclient.bridge.util.ClientText;
 import net.minecraft.text.Formatting;
 import net.minecraft.text.HoverEvent;
 import net.minecraft.text.Style;
@@ -42,7 +42,7 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(Style.class)
-public abstract class StyleMixin implements AxoText.Style {
+public abstract class StyleMixin implements ClientText.Style {
 	@Unique
 	@Nullable
 	private Integer dolphinclient$color;
@@ -58,7 +58,7 @@ public abstract class StyleMixin implements AxoText.Style {
 	private static Style ROOT;
 
 	@Override
-	public AxoText.Style br$color(AxoText.Color color) {
+	public ClientText.Style br$color(ClientText.Color color) {
 		return copy().setColor(switch (color) {
 			case BLACK -> Formatting.BLACK;
 			case DARK_BLUE -> Formatting.DARK_BLUE;
@@ -80,7 +80,7 @@ public abstract class StyleMixin implements AxoText.Style {
 	}
 
 	@Override
-	public AxoText.Style br$color(int color) {
+	public ClientText.Style br$color(int color) {
 		final var copy = copy();
 		((StyleMixin) (Object) copy).dolphinclient$color = color;
 		return copy;
@@ -108,7 +108,7 @@ public abstract class StyleMixin implements AxoText.Style {
 	}
 
 	@Override
-	public AxoText.Style br$tooltip(AxoText text) {
+	public ClientText.Style br$tooltip(ClientText text) {
 		return copy().setHoverEvent(new HoverEvent(HoverEvent.Action.SHOW_TEXT, (Text) text));
 	}
 

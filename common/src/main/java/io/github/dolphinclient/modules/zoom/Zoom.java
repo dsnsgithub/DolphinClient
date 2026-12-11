@@ -24,11 +24,11 @@
 package io.github.dolphinclient.modules.zoom;
 
 import io.github.dolphinclient.DolphinClientCommon;
-import io.github.axolotlclient.AxolotlClientConfig.api.options.OptionCategory;
-import io.github.axolotlclient.AxolotlClientConfig.impl.options.BooleanOption;
-import io.github.axolotlclient.AxolotlClientConfig.impl.options.FloatOption;
-import io.github.dolphinclient.bridge.key.AxoKeybinding;
-import io.github.dolphinclient.bridge.key.AxoKeys;
+import io.github.dolphinclient.config.options.OptionCategory;
+import io.github.dolphinclient.config.options.BooleanOption;
+import io.github.dolphinclient.config.options.FloatOption;
+import io.github.dolphinclient.bridge.key.ClientKeybinding;
+import io.github.dolphinclient.bridge.key.ClientKeys;
 import io.github.dolphinclient.modules.AbstractCommonModule;
 import io.github.dolphinclient.util.MathUtil;
 import lombok.AccessLevel;
@@ -42,7 +42,7 @@ import lombok.Getter;
 public class Zoom extends AbstractCommonModule {
 
 	@Getter
-	private final AxoKeybinding key = AxoKeybinding.create(AxoKeys.KEY_C, "key.zoom");
+	private final ClientKeybinding key = ClientKeybinding.create(ClientKeys.KEY_C, "key.zoom");
 	private final FloatOption zoomDivisor = new FloatOption("zoomDivisor", 4F, 1F, 16F);
 	private final FloatOption zoomSpeed = new FloatOption("zoomSpeed", 7.5F, 1F, 10F);
 	private final BooleanOption zoomScrolling = new BooleanOption("zoomScrolling", false);
@@ -157,9 +157,9 @@ public class Zoom extends AbstractCommonModule {
 
 		active = false;
 
-		AxoKeybinding.create(AxoKeys.KEY_UNKNOWN, "key.zoom.increase")
+		ClientKeybinding.create(ClientKeys.KEY_UNKNOWN, "key.zoom.increase")
 			.br$registerOnConsumeClick(() -> scroll(zoomSpeed.get() / 2f));
-		AxoKeybinding.create(AxoKeys.KEY_UNKNOWN, "key.zoom.decrease")
+		ClientKeybinding.create(ClientKeys.KEY_UNKNOWN, "key.zoom.decrease")
 			.br$registerOnConsumeClick(() -> scroll(-zoomSpeed.get() / 2f));
 	}
 

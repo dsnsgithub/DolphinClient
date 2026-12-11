@@ -24,13 +24,13 @@ package io.github.dolphinclient.modules.hud.gui.hud;
 
 import java.util.List;
 
-import io.github.axolotlclient.AxolotlClientConfig.api.options.Option;
-import io.github.axolotlclient.AxolotlClientConfig.api.util.Color;
-import io.github.axolotlclient.AxolotlClientConfig.impl.options.BooleanOption;
-import io.github.axolotlclient.AxolotlClientConfig.impl.options.ColorOption;
-import io.github.axolotlclient.AxolotlClientConfig.impl.options.IntegerOption;
-import io.github.dolphinclient.bridge.render.AxoRenderContext;
-import io.github.dolphinclient.bridge.util.AxoIdentifier;
+import io.github.dolphinclient.config.options.Option;
+import io.github.dolphinclient.config.value.Color;
+import io.github.dolphinclient.config.options.BooleanOption;
+import io.github.dolphinclient.config.options.ColorOption;
+import io.github.dolphinclient.config.options.IntegerOption;
+import io.github.dolphinclient.bridge.render.ClientRenderContext;
+import io.github.dolphinclient.bridge.util.ClientIdentifier;
 import io.github.dolphinclient.modules.hud.gui.entry.TextHudEntry;
 import io.github.dolphinclient.modules.hud.gui.layout.AnchorPoint;
 import io.github.dolphinclient.modules.hud.util.DrawPosition;
@@ -44,7 +44,7 @@ import io.github.dolphinclient.util.ClientColors;
  */
 
 public class CompassHud extends TextHudEntry {
-	public static final AxoIdentifier ID = AxoIdentifier.of("kronhud", "compasshud");
+	public static final ClientIdentifier ID = ClientIdentifier.of("kronhud", "compasshud");
 
 	private final IntegerOption widthOption = new IntegerOption("width", width, this::updateWidth, 100, 800);
 
@@ -96,21 +96,21 @@ public class CompassHud extends TextHudEntry {
 	}
 
 	@Override
-	public AxoIdentifier getId() {
+	public ClientIdentifier getId() {
 		return ID;
 	}
 
 	@Override
-	public void renderComponent(AxoRenderContext context, float delta) {
+	public void renderComponent(ClientRenderContext context, float delta) {
 		renderCompass(context);
 	}
 
 	@Override
-	public void renderPlaceholderComponent(AxoRenderContext context, float delta) {
+	public void renderPlaceholderComponent(ClientRenderContext context, float delta) {
 		renderCompass(context);
 	}
 
-	public void renderCompass(AxoRenderContext context) {
+	public void renderCompass(ClientRenderContext context) {
 		// N = 0
 		// E = 90
 		// S = 180

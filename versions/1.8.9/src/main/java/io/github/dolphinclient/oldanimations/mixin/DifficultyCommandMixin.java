@@ -34,7 +34,7 @@ public class DifficultyCommandMixin {
 
 	@Inject(method = "run", at = @At(value = "INVOKE", target = "Lnet/minecraft/server/MinecraftServer;setDifficulty(Lnet/minecraft/world/Difficulty;)V"))
 	private void dolphinclient$syncCommandDifficulty(CommandSource commandSource, String[] strings, CallbackInfo ci, @Local Difficulty difficulty) {
-		if (OldAnimationsConfig.isEnabled() && OldAnimationsConfig.instance.difficultyLogic.get()) {
+		if (OldAnimationsConfig.instance.difficultyLogic.get()) {
 			/* this command doesn't work in 1.7. i might as well fix that! */
 			Minecraft.getInstance().options.difficulty = difficulty;
 			Minecraft.getInstance().options.save();

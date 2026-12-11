@@ -25,7 +25,7 @@ package io.github.dolphinclient.modules.hud.gui.component;
 import java.util.Map;
 import java.util.Optional;
 
-import io.github.dolphinclient.bridge.render.AxoRenderContext;
+import io.github.dolphinclient.bridge.render.ClientRenderContext;
 import io.github.dolphinclient.modules.hud.gui.layout.SnapAnchorType;
 
 /**
@@ -66,9 +66,9 @@ public interface HudEntry extends Identifiable, Configurable, Positionable {
 		return 0;
 	}
 
-	void render(AxoRenderContext ctx, float delta);
+	void render(ClientRenderContext ctx, float delta);
 
-	void renderPlaceholder(AxoRenderContext ctx, float delta);
+	void renderPlaceholder(ClientRenderContext ctx, float delta);
 
 	void setHovered(boolean hovered);
 

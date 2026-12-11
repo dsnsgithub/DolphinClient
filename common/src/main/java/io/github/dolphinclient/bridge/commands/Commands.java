@@ -29,17 +29,17 @@ import com.mojang.brigadier.builder.RequiredArgumentBuilder;
 import com.mojang.brigadier.tree.LiteralCommandNode;
 
 public interface Commands {
-	static LiteralArgumentBuilder<AxoClientCmdSrcStack> literal(String literal) {
+	static LiteralArgumentBuilder<ClientCmdSrcStack> literal(String literal) {
 		return LiteralArgumentBuilder.literal(literal);
 	}
 
-	static <T> RequiredArgumentBuilder<AxoClientCmdSrcStack, T> argument(String name, ArgumentType<T> arg) {
+	static <T> RequiredArgumentBuilder<ClientCmdSrcStack, T> argument(String name, ArgumentType<T> arg) {
 		return RequiredArgumentBuilder.argument(name, arg);
 	}
 
-	CommandDispatcher<AxoClientCmdSrcStack> getDispatcher();
+	CommandDispatcher<ClientCmdSrcStack> getDispatcher();
 
-	default LiteralCommandNode<AxoClientCmdSrcStack> register(LiteralArgumentBuilder<AxoClientCmdSrcStack> node) {
+	default LiteralCommandNode<ClientCmdSrcStack> register(LiteralArgumentBuilder<ClientCmdSrcStack> node) {
 		return getDispatcher().register(node);
 	}
 }

@@ -24,7 +24,7 @@ package io.github.dolphinclient.bridge.mixin.entity;
 
 import java.util.UUID;
 
-import io.github.dolphinclient.bridge.entity.AxoEntity;
+import io.github.dolphinclient.bridge.entity.ClientEntity;
 import io.github.dolphinclient.bridge.math.Vec3;
 import net.minecraft.entity.Entity;
 import net.minecraft.util.math.Box;
@@ -34,7 +34,7 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 
 @Mixin(Entity.class)
-public abstract class EntityMixin implements AxoEntity {
+public abstract class EntityMixin implements ClientEntity {
 	@Shadow
 	@Nullable
 	public Entity vehicle;
@@ -85,7 +85,7 @@ public abstract class EntityMixin implements AxoEntity {
 	public abstract Box getShape();
 
 	@Override
-	public @Nullable AxoEntity br$getVehicle() {
+	public @Nullable ClientEntity br$getVehicle() {
 		return vehicle;
 	}
 

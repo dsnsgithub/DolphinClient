@@ -35,7 +35,7 @@ public class PlayerModelMixin extends HumanoidModel {
 
 	@WrapOperation(method = "render", at = @At(value = "INVOKE", target = "Lnet/minecraft/entity/Entity;isSneaking()Z"))
 	private boolean dolphinclient$disableSneakTranslation(Entity instance, Operation<Boolean> original) {
-		if (OldAnimationsConfig.isEnabled() && OldAnimationsConfig.instance.thirdPersonSneaking.get()) {
+		if (OldAnimationsConfig.instance.thirdPersonSneaking.get()) {
 			/* we need to remove the sneaking offset since we will be using our own */
 			return false;
 		}
@@ -46,6 +46,6 @@ public class PlayerModelMixin extends HumanoidModel {
 	private boolean dolphinclient$disableSneakCapeTranslations(ModelPart instance, float value) {
 		/* this secretly changes the cape's y position. we need to remove it */
 		/* optifine already removes it and places its own sneak translation in CapeLayer */
-		return !OldAnimationsConfig.isEnabled() || !OldAnimationsConfig.instance.thirdPersonSneaking.get();
+		return !OldAnimationsConfig.instance.thirdPersonSneaking.get();
 	}
 }

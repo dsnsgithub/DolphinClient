@@ -25,12 +25,12 @@ package io.github.dolphinclient.modules.hypixel;
 import java.util.ArrayList;
 import java.util.List;
 
-import io.github.axolotlclient.AxolotlClientConfig.api.options.OptionCategory;
-import io.github.axolotlclient.AxolotlClientConfig.impl.options.BooleanOption;
-import io.github.axolotlclient.AxolotlClientConfig.impl.options.StringOption;
+import io.github.dolphinclient.config.options.OptionCategory;
+import io.github.dolphinclient.config.options.BooleanOption;
+import io.github.dolphinclient.config.options.StringOption;
 import io.github.dolphinclient.util.BiContainer;
-import io.github.dolphinclient.bridge.AxoMinecraftClient;
-import io.github.dolphinclient.bridge.util.AxoText;
+import io.github.dolphinclient.bridge.MinecraftClientBridge;
+import io.github.dolphinclient.bridge.util.ClientText;
 import lombok.Getter;
 
 public class NickHider implements AbstractHypixelMod {
@@ -59,8 +59,8 @@ public class NickHider implements AbstractHypixelMod {
 		return category;
 	}
 
-	public AxoText editMessage(AxoText message) {
-		final var minecraft = AxoMinecraftClient.getInstance();
+	public ClientText editMessage(ClientText message) {
+		final var minecraft = MinecraftClientBridge.getInstance();
 
 		if (hideOwnName.get() || hideOtherNames.get()) {
 			String msg = message.br$getRawString();
@@ -88,22 +88,22 @@ public class NickHider implements AbstractHypixelMod {
 			}
 
 			if (!replacements.isEmpty()) {
-				return editComponent(message, replacements, AxoText.literal(""));
+				return editComponent(message, replacements, ClientText.literal(""));
 			}
 		}
 		return message;
 	}
 
-	public AxoText editComponent(AxoText text, String find, String replace) {
-		return editComponent(text, List.of(BiContainer.of(find, replace)), AxoText.literal(""));
+	public ClientText editComponent(ClientText text, String find, String replace) {
+		return editComponent(text, List.of(BiContainer.of(find, replace)), ClientText.literal(""));
 	}
 
-	private AxoText.Mutable editComponent(AxoText component, List<BiContainer<String, String>> replacements, AxoText.Mutable edited) {
+	private ClientText.Mutable editComponent(ClientText component, List<BiContainer<String, String>> replacements, ClientText.Mutable edited) {
 		component.br$visit((edit, style) -> {
 			for (var entry : replacements) {
 				edit = edit.replace(entry.getLeft(), entry.getRight());
 			}
-			edited.br$append(AxoText.literal(edit).br$setStyle(style));
+			edited.br$append(ClientText.literal(edit).br$setStyle(style));
 		});
 
 		return edited;

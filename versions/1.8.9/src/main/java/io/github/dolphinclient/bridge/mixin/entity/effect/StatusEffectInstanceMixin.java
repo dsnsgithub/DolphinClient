@@ -22,16 +22,16 @@
 
 package io.github.dolphinclient.bridge.mixin.entity.effect;
 
-import io.github.dolphinclient.bridge.entity.effect.AxoStatusEffect;
-import io.github.dolphinclient.bridge.entity.effect.AxoStatusEffectInstance;
-import io.github.dolphinclient.bridge.util.AxoText;
+import io.github.dolphinclient.bridge.entity.effect.ClientStatusEffect;
+import io.github.dolphinclient.bridge.entity.effect.ClientStatusEffectInstance;
+import io.github.dolphinclient.bridge.util.ClientText;
 import net.minecraft.entity.living.effect.StatusEffect;
 import net.minecraft.entity.living.effect.StatusEffectInstance;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 
 @Mixin(StatusEffectInstance.class)
-public abstract class StatusEffectInstanceMixin implements AxoStatusEffectInstance {
+public abstract class StatusEffectInstanceMixin implements ClientStatusEffectInstance {
 	@Shadow
 	public abstract int getId();
 
@@ -39,7 +39,7 @@ public abstract class StatusEffectInstanceMixin implements AxoStatusEffectInstan
 	private int amplifier;
 
 	@Override
-	public AxoStatusEffect br$getType() {
+	public ClientStatusEffect br$getType() {
 		return StatusEffect.BY_ID[getId()];
 	}
 
@@ -49,7 +49,7 @@ public abstract class StatusEffectInstanceMixin implements AxoStatusEffectInstan
 	}
 
 	@Override
-	public AxoText br$formatDuration() {
-		return AxoText.literal(StatusEffect.getDurationString((StatusEffectInstance) (Object) this));
+	public ClientText br$formatDuration() {
+		return ClientText.literal(StatusEffect.getDurationString((StatusEffectInstance) (Object) this));
 	}
 }

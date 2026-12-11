@@ -32,7 +32,7 @@ public class FireChargeItemMixin extends Item {
 
 	@WrapOperation(method = "useOn", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/World;playSound(DDDLjava/lang/String;FF)V"))
 	private void dolphinclient$fireChargeSound(World instance, double d, double e, double f, String string, float g, float h, Operation<Void> original) {
-		if (OldAnimationsConfig.isEnabled() && OldAnimationsConfig.instance.fireChargeSound.get()) {
+		if (OldAnimationsConfig.instance.fireChargeSound.get()) {
 			/* MC-1831 */
 			string = "fire.ignite";
 			h = random.nextFloat() * 0.4F + 0.8F;

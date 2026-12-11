@@ -51,7 +51,7 @@ public abstract class LivingEntityMixin extends Entity implements ILivingEntity 
 
 	@Inject(method = "takeDamage", at = @At(value = "INVOKE", target = "Lnet/minecraft/entity/living/LivingEntity;applyDamage(Lnet/minecraft/entity/damage/DamageSource;F)V", ordinal = 1))
 	private void dolphinclient$cacheLastHealth(DamageSource damageSource, float f, CallbackInfoReturnable<Boolean> cir) {
-		if (OldAnimationsConfig.isEnabled() && OldAnimationsConfig.instance.heartFlashing.get()) {
+		if (OldAnimationsConfig.instance.heartFlashing.get()) {
 			/* light work, no reaction */
 			dolphinclient$prevHealth = getHealth();
 		}
@@ -63,7 +63,7 @@ public abstract class LivingEntityMixin extends Entity implements ILivingEntity 
 		/* due to the nature of the prediction, and its conflict with entity position packets, entities have choppy movement */
 		/* fyberoptic (the goat) gives more information on this in MC-69655 */
 		/* funnily enough, squids have insanely responsive knockback :p */
-		if (OldAnimationsConfig.isEnabled() && OldAnimationsConfig.instance.clientSideEntityMovement.get() &&
+		if (OldAnimationsConfig.instance.clientSideEntityMovement.get() &&
 			/* these entities don't exist in 1.7 so we should just avoid messing with their position */
 			Minecraft.getInstance().isSingleplayer() && /* this only makes sense to be available in singleplayer */
 			!(instance instanceof ArmorStandEntity) && !(instance instanceof GuardianEntity)) {

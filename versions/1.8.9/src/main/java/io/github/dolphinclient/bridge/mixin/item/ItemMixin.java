@@ -22,16 +22,16 @@
 
 package io.github.dolphinclient.bridge.mixin.item;
 
-import io.github.dolphinclient.bridge.item.AxoItem;
-import io.github.dolphinclient.bridge.item.AxoItemClass;
+import io.github.dolphinclient.bridge.item.ClientItem;
+import io.github.dolphinclient.bridge.item.ClientItemClass;
 import net.minecraft.item.BowItem;
 import net.minecraft.item.Item;
 import org.spongepowered.asm.mixin.Mixin;
 
 @Mixin(Item.class)
-public abstract class ItemMixin implements AxoItem {
+public abstract class ItemMixin implements ClientItem {
 	@Override
-	public boolean br$is(AxoItemClass itemClass) {
+	public boolean br$is(ClientItemClass itemClass) {
 		return switch (itemClass) {
 			case RANGED_WEAPON -> ((Item) (Object) this) instanceof BowItem;
 		};

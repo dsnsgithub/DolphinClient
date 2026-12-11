@@ -70,12 +70,12 @@ public abstract class ItemInHandRendererMixin {
 	)
 	public float dolphinclient$allowUseAndSwing(float g, @Local(index = 1, argsOnly = true) float f) {
 		/* we are using the swing progress. the local is culled (?) before we can use it */
-		return OldAnimationsConfig.isEnabled() && OldAnimationsConfig.instance.blockHitting.get() ? minecraft.player.getAttackAnimationProgress(f) : g;
+		return OldAnimationsConfig.instance.blockHitting.get() ? minecraft.player.getAttackAnimationProgress(f) : g;
 	}
 
 	@WrapOperation(method = "applyBowNocking", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/render/platform/GlStateManager;scalef(FFF)V"))
 	private void dolphinclient$applyBowTransform(float f, float g, float h, Operation<Void> original) {
-		boolean isEnabled = OldAnimationsConfig.isEnabled() && OldAnimationsConfig.instance.oldBowRotation.get();
+		boolean isEnabled = OldAnimationsConfig.instance.oldBowRotation.get();
 		/* original transformations from 1.7 */
 		if (isEnabled) {
 			GlStateManager.rotatef(-335.0F, 0.0F, 0.0F, 1.0F);
@@ -90,10 +90,6 @@ public abstract class ItemInHandRendererMixin {
 
 	@Inject(method = "render", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/render/entity/ItemRenderer;renderItemInHand(Lnet/minecraft/item/ItemStack;Lnet/minecraft/entity/living/LivingEntity;Lnet/minecraft/client/render/model/block/ModelTransformations$Type;)V"))
 	private void dolphinclient$applyHeldItemTransforms(LivingEntity livingEntity, ItemStack itemStack, ModelTransformations.Type type, CallbackInfo ci) {
-		if (!OldAnimationsConfig.isEnabled()) {
-			return;
-		}
-
 		if ((!OldAnimationsConfig.instance.firstPersonPositions.get() || type != ModelTransformations.Type.FIRST_PERSON) &&
 			(!OldAnimationsConfig.instance.thirdPersonPositions.get() || type != ModelTransformations.Type.THIRD_PERSON)) {
 			return;
@@ -139,7 +135,7 @@ public abstract class ItemInHandRendererMixin {
 	@Inject(method = "renderInFirstPerson", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/render/ItemInHandRenderer;render(Lnet/minecraft/entity/living/LivingEntity;Lnet/minecraft/item/ItemStack;Lnet/minecraft/client/render/model/block/ModelTransformations$Type;)V"))
 	private void dolphinclient$applyRodRotation(float tickDelta, CallbackInfo ci) {
 		/* original transformation from 1.7 */
-		if (OldAnimationsConfig.isEnabled() && OldAnimationsConfig.instance.firstPersonPositions.get() && itemInHand.getItem().shouldRotate()) {
+		if (OldAnimationsConfig.instance.firstPersonPositions.get() && itemInHand.getItem().shouldRotate()) {
 			GlStateManager.rotatef(180.0F, 0.0F, 1.0F, 0.0F);
 		}
 	}
@@ -147,7 +143,7 @@ public abstract class ItemInHandRendererMixin {
 	@Expression("? != null")
 	@ModifyExpressionValue(method = "tick", at = @At(value = "MIXINEXTRAS:EXPRESSION", ordinal = 1))
 	private boolean dolphinclient$compareDamage(boolean original, @Local /* go away :( */ ItemStack itemStack) {
-		if (OldAnimationsConfig.isEnabled() && OldAnimationsConfig.instance.equipLogic.get()) {
+		if (OldAnimationsConfig.instance.equipLogic.get()) {
 			/* adapted from 1.7 */
 			return original && itemStack != itemInHand && itemStack.getItem() == itemInHand.getItem() && itemStack.getDamage() == itemInHand.getDamage();
 		}
@@ -157,12 +153,12 @@ public abstract class ItemInHandRendererMixin {
 	@ModifyExpressionValue(method = "tick", at = @At(value = "INVOKE", target = "Lnet/minecraft/item/ItemStack;isEqualForHoldAnimation(Lnet/minecraft/item/ItemStack;)Z"))
 	private boolean dolphinclient$disableStackEquality(boolean original, @Local ItemStack itemStack) {
 		/* adapted from 1.7 */
-		return (!OldAnimationsConfig.isEnabled() || !OldAnimationsConfig.instance.equipLogic.get()) && original;
+		return (!OldAnimationsConfig.instance.equipLogic.get()) && original;
 	}
 
 	@ModifyVariable(method = "tick", at = @At(value = "STORE", ordinal = 1), index = 3)
 	private boolean dolphinclient$updateItemStack(boolean original, @Local ItemStack itemStack) {
-		if (OldAnimationsConfig.isEnabled() && OldAnimationsConfig.instance.equipLogic.get()) {
+		if (OldAnimationsConfig.instance.equipLogic.get()) {
 			/* adapted from 1.7 */
 			itemInHand = itemStack;
 			return false;
@@ -172,7 +168,7 @@ public abstract class ItemInHandRendererMixin {
 
 	@ModifyVariable(method = "tick", at = @At(value = "STORE", ordinal = 3), index = 3)
 	private boolean dolphinclient$makeAssignmentRedundant(boolean original, @Local PlayerEntity playerEntity, @Local ItemStack itemStack) {
-		if (OldAnimationsConfig.isEnabled() && OldAnimationsConfig.instance.equipLogic.get()) {
+		if (OldAnimationsConfig.instance.equipLogic.get()) {
 			/* adapted from 1.7 */
 			return selectedSlot != playerEntity.inventory.selectedSlot || itemStack != itemInHand;
 		}
@@ -181,7 +177,7 @@ public abstract class ItemInHandRendererMixin {
 
 	@WrapOperation(method = "setHandLightColor", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/entity/living/player/ClientPlayerEntity;getEyeHeight()F"))
 	private float dolphinclient$useLerpEyeHeight_Hand(ClientPlayerEntity instance, Operation<Float> original) {
-		if (OldAnimationsConfig.isEnabled() && OldAnimationsConfig.instance.smoothSneaking.get()) {
+		if (OldAnimationsConfig.instance.smoothSneaking.get()) {
 			/* not sure if this will even do anything significant lol */
 			return PlayerUtil.INSTANCE.getEyeHeight();
 		}

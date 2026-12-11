@@ -31,8 +31,8 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 import io.github.dolphinclient.DolphinClientCommon;
-import io.github.axolotlclient.AxolotlClientConfig.impl.options.BooleanOption;
-import io.github.dolphinclient.bridge.AxoMinecraftClient;
+import io.github.dolphinclient.config.options.BooleanOption;
+import io.github.dolphinclient.bridge.MinecraftClientBridge;
 import io.github.dolphinclient.bridge.events.types.ReceiveChatMessageEvent;
 import io.github.dolphinclient.util.GsonHelper;
 import lombok.Getter;
@@ -52,7 +52,7 @@ public class HypixelMessages implements Runnable {
 		messageLanguageMap.clear();
 
 		DolphinClientCommon.getInstance().getLogger().debug("Loading Hypixel Messages");
-		AxoMinecraftClient.getInstance().br$getResourceManager().br$listResources("", "lang", id -> id.br$getPath().endsWith(".hypixel.json"))
+		MinecraftClientBridge.getInstance().br$getResourceManager().br$listResources("", "lang", id -> id.br$getPath().endsWith(".hypixel.json"))
 			.forEach((id, resource) -> {
 				int i = id.br$getPath().lastIndexOf("/") + 1;
 				String lang = id.br$getPath().substring(i, i + 5);

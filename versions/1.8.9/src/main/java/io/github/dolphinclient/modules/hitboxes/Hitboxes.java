@@ -27,13 +27,13 @@ import java.util.Map;
 
 import io.github.dolphinclient.DolphinClient;
 import io.github.dolphinclient.DolphinClientCommon;
-import io.github.axolotlclient.AxolotlClientConfig.api.options.OptionCategory;
-import io.github.axolotlclient.AxolotlClientConfig.api.util.Color;
-import io.github.axolotlclient.AxolotlClientConfig.impl.options.BooleanOption;
-import io.github.axolotlclient.AxolotlClientConfig.impl.options.ColorOption;
-import io.github.axolotlclient.AxolotlClientConfig.impl.options.IntegerOption;
-import io.github.dolphinclient.bridge.key.AxoKeybinding;
-import io.github.dolphinclient.bridge.key.AxoKeys;
+import io.github.dolphinclient.config.options.OptionCategory;
+import io.github.dolphinclient.config.value.Color;
+import io.github.dolphinclient.config.options.BooleanOption;
+import io.github.dolphinclient.config.options.ColorOption;
+import io.github.dolphinclient.config.options.IntegerOption;
+import io.github.dolphinclient.bridge.key.ClientKeybinding;
+import io.github.dolphinclient.bridge.key.ClientKeys;
 import io.github.dolphinclient.modules.AbstractModule;
 import lombok.Getter;
 import net.minecraft.client.Minecraft;
@@ -87,7 +87,7 @@ public class Hitboxes extends AbstractModule {
 
 		DolphinClient.config().addCategory(category);
 
-		AxoKeybinding.create(AxoKeys.KEY_UNKNOWN, "toggle_hitboxes").br$registerOnConsumeClick(() -> {
+		ClientKeybinding.create(ClientKeys.KEY_UNKNOWN, "toggle_hitboxes").br$registerOnConsumeClick(() -> {
 			enabled.toggle();
 			DolphinClientCommon.getInstance().saveConfig();
 		});

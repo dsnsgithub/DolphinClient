@@ -31,28 +31,23 @@ import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeFormatterBuilder;
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Objects;
 import java.util.Set;
-import java.util.concurrent.CompletableFuture;
 import java.util.function.Consumer;
 
 import com.google.gson.JsonObject;
 import io.github.dolphinclient.DolphinClientCommon;
-import io.github.dolphinclient.bridge.AxoMinecraftClient;
-import io.github.dolphinclient.bridge.resource.AxoResource;
-import io.github.dolphinclient.bridge.util.AxoI18n;
-import io.github.dolphinclient.bridge.util.AxoIdentifier;
+import io.github.dolphinclient.bridge.MinecraftClientBridge;
+import io.github.dolphinclient.bridge.resource.ClientResource;
+import io.github.dolphinclient.bridge.util.ClientI18n;
+import io.github.dolphinclient.bridge.util.ClientIdentifier;
 import io.github.dolphinclient.util.GsonHelper;
-import io.github.dolphinclient.util.ThreadExecuter;
 import lombok.Setter;
 import net.fabricmc.loader.api.FabricLoader;
 import org.jetbrains.annotations.Nullable;
-import org.lwjgl.system.MemoryStack;
-import org.lwjgl.util.tinyfd.TinyFileDialogs;
 
 public class Profiles {
 	private static final String PROFILE_EXPORT_FILE_EXTENSION = ".json";
@@ -198,7 +193,7 @@ public class Profiles {
 		if (profile == current) {
 			DolphinClientCommon.getInstance().saveConfig();
 		}
-		Profile duplicate = newProfile(AxoI18n.translate("profiles.duplicated", profile.name()));
+		Profile duplicate = newProfile(ClientI18n.translate("profiles.duplicated", profile.name()));
 		try {
 			JsonObject document = ProfileFile.read(profile.file());
 			document.addProperty(ProfileFile.NAME, duplicate.name());
@@ -210,73 +205,39 @@ public class Profiles {
 		return duplicate;
 	}
 
-	public CompletableFuture<?> exportProfile(Profile profile) {
-		return CompletableFuture.runAsync(() -> {
-			try (MemoryStack stack = MemoryStack.stackPush()) {
-				if (profile == current) {
-					DolphinClientCommon.getInstance().saveConfig();
-				}
-				var pointers = stack.mallocPointer(1);
-				pointers.put(stack.UTF8("*" + PROFILE_EXPORT_FILE_EXTENSION));
-				pointers.flip();
-				var out = TinyFileDialogs.tinyfd_saveFileDialog("Choose export destination",
-					FabricLoader.getInstance().getGameDir()
-						.resolve(LocalDateTime.now().format(EXPORT_TIME_FORMAT) + "_" + profile.name() + PROFILE_EXPORT_FILE_EXTENSION).toString(),
-					pointers, null);
-				if (out == null) {
-					return;
-				}
-				if (!out.endsWith(PROFILE_EXPORT_FILE_EXTENSION)) {
-					DolphinClientCommon.getInstance().getNotificationProvider()
-						.addStatus("profiles.profile.export.notification.failed",
-							"profiles.profile.export.notification.failed.invalid_destination");
-					return;
-				}
-				var outPath = Path.of(out);
-				JsonObject document = ProfileFile.read(profile.file());
-				document.remove(ProfileFile.CURRENT);
-				ProfileFile.write(outPath, document);
-				DolphinClientCommon.getInstance().getNotificationProvider()
-					.addStatus("profiles.profile.export.notification.success",
-						"profiles.profile.export.notification.success.desc", profile.name(), FabricLoader.getInstance().getGameDir().relativize(outPath));
-			} catch (IOException e) {
-				DolphinClientCommon.getInstance().getLogger().info("Failed to export profile", e);
-				DolphinClientCommon.getInstance().getNotificationProvider()
-					.addStatus("profiles.profile.export.notification.failed",
-						"profiles.profile.export.notification.failed.generic");
-			}
-		}, ThreadExecuter.service());
+	public Path exportDestination(Profile profile) {
+		String name = LocalDateTime.now().format(EXPORT_TIME_FORMAT) + "_" + profile.name();
+		return FabricLoader.getInstance().getGameDir().resolve(ProfileFile.fileName(name));
 	}
 
-	public CompletableFuture<List<Profile>> importProfiles() {
-		return CompletableFuture.supplyAsync(() -> {
-			try (MemoryStack stack = MemoryStack.stackPush()) {
-				var pointers = stack.mallocPointer(1);
-				pointers.put(stack.UTF8("*" + PROFILE_EXPORT_FILE_EXTENSION));
-				pointers.flip();
-				var files = TinyFileDialogs.tinyfd_openFileDialog("Import Profile",
-					FabricLoader.getInstance().getGameDir().toString(),
-					pointers,
-					null, true
-				);
-				if (files == null) return Collections.emptyList();
-				var imported = java.util.Arrays.stream(files.split("\\|")).map(Path::of)
-					.map(this::importProfileFile).filter(Objects::nonNull).toList();
-				if (!imported.isEmpty()) {
-					var count = imported.size();
-					if (count == 1) {
-						DolphinClientCommon.getInstance().getNotificationProvider()
-							.addStatus("profiles.profile.import.notification.success",
-								"profiles.profile.import.notification.success.desc.one");
-					} else {
-						DolphinClientCommon.getInstance().getNotificationProvider()
-							.addStatus("profiles.profile.import.notification.success",
-								"profiles.profile.import.notification.success.desc.more", count);
-					}
-				}
-				return imported;
+	public void exportProfile(Profile profile, Path destination) {
+		try {
+			if (profile == current) {
+				DolphinClientCommon.getInstance().saveConfig();
 			}
-		}, ThreadExecuter.service());
+			var document = ProfileFile.read(profile.file());
+			document.remove(ProfileFile.CURRENT);
+			ProfileFile.write(destination, document);
+			DolphinClientCommon.getInstance().getNotificationProvider().addStatus(
+				"profiles.profile.export.notification.success", "profiles.profile.export.notification.success.desc",
+				profile.name(), destination);
+		} catch (IOException e) {
+			DolphinClientCommon.getInstance().getLogger().info("Failed to export profile", e);
+			DolphinClientCommon.getInstance().getNotificationProvider().addStatus(
+				"profiles.profile.export.notification.failed", "profiles.profile.export.notification.failed.generic");
+		}
+	}
+
+	public void importProfiles(List<Path> files) {
+		long count = files.stream().map(this::importProfileFile).filter(Objects::nonNull).count();
+		var notifications = DolphinClientCommon.getInstance().getNotificationProvider();
+		if (count == 1) {
+			notifications.addStatus("profiles.profile.import.notification.success",
+				"profiles.profile.import.notification.success.desc.one");
+		} else if (count > 1) {
+			notifications.addStatus("profiles.profile.import.notification.success",
+				"profiles.profile.import.notification.success.desc.more", count);
+		}
 	}
 
 	private @Nullable Profile importProfileFile(Path path) {
@@ -305,9 +266,9 @@ public class Profiles {
 	}
 
 	public List<ProfilePreset> findPresets() {
-		var mc = AxoMinecraftClient.getInstance();
+		var mc = MinecraftClientBridge.getInstance();
 		var resourceManager = mc.br$getResourceManager();
-		var presetCandidates = new LinkedHashMap<AxoIdentifier, AxoResource>();
+		var presetCandidates = new LinkedHashMap<ClientIdentifier, ClientResource>();
 		presetCandidates.putAll(resourceManager.br$listResources(DolphinClientCommon.MODID, "profiles/presets", id -> id.br$getPath().endsWith(PROFILE_EXPORT_FILE_EXTENSION)));
 		List<ProfilePreset> foundPresets = new ArrayList<>();
 		presetCandidates.forEach((id, resource) -> {
@@ -329,7 +290,7 @@ public class Profiles {
 		return fileName.endsWith(".json") ? fileName.substring(0, fileName.length() - ".json".length()) : fileName;
 	}
 
-	public record ProfilePreset(String name, AxoIdentifier id, AxoResource resource) {
+	public record ProfilePreset(String name, ClientIdentifier id, ClientResource resource) {
 		public void importProfile() {
 			try (var in = resource.br$asStream()) {
 				JsonObject document = GsonHelper.GSON.fromJson(new InputStreamReader(in), JsonObject.class);

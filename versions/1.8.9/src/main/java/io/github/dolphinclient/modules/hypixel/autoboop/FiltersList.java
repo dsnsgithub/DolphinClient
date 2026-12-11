@@ -25,11 +25,11 @@ package io.github.dolphinclient.modules.hypixel.autoboop;
 import java.util.List;
 
 import com.google.common.collect.ImmutableList;
-import io.github.axolotlclient.AxolotlClientConfig.impl.ui.ClickableWidget;
-import io.github.axolotlclient.AxolotlClientConfig.impl.ui.Element;
-import io.github.axolotlclient.AxolotlClientConfig.impl.ui.TextFieldWidget;
-import io.github.axolotlclient.AxolotlClientConfig.impl.ui.vanilla.ElementListWidget;
-import io.github.axolotlclient.AxolotlClientConfig.impl.ui.vanilla.widgets.VanillaButtonWidget;
+import io.github.dolphinclient.config.ui.ClickableWidget;
+import io.github.dolphinclient.config.ui.Element;
+import io.github.dolphinclient.config.ui.TextFieldWidget;
+import io.github.dolphinclient.config.ui.ElementListWidget;
+import io.github.dolphinclient.config.ui.ButtonWidget;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
 import net.minecraft.client.Minecraft;
@@ -108,7 +108,7 @@ public class FiltersList extends ElementListWidget<FiltersList.Entry> {
 			this.editBox = new TextFieldWidget(client.textRenderer, 0, 0, 200, 20, I18n.translate("autoboop.filters.edit"));
 			editBox.setText(filter);
 			editBox.setMaxLength(16);
-			this.removeButton = new VanillaButtonWidget(0, 0, 50, 20, REMOVE_BUTTON_TITLE, b -> {
+			this.removeButton = new ButtonWidget(0, 0, 50, 20, REMOVE_BUTTON_TITLE, b -> {
 				removeEntry(this);
 				apply();
 				setScrollAmount(getScrollAmount());
@@ -138,7 +138,7 @@ public class FiltersList extends ElementListWidget<FiltersList.Entry> {
 		private final ClickableWidget addButton;
 
 		public NewEntry() {
-			this.addButton = new VanillaButtonWidget(0, 0, 150, 20, I18n.translate("autoboop.filters.add"), button -> {
+			this.addButton = new ButtonWidget(0, 0, 150, 20, I18n.translate("autoboop.filters.add"), button -> {
 				int i = FiltersList.this.children().indexOf(this);
 				FiltersList.this.children().add(Math.max(i - 1, 0), new FilterEntry(""));
 				apply();

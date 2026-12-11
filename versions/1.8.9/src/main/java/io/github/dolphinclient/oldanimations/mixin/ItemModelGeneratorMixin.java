@@ -45,7 +45,7 @@ public abstract class ItemModelGeneratorMixin {
 
 	@WrapOperation(method = "processFrames", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/render/model/block/ItemModelGenerator;addSideElements(Lnet/minecraft/client/render/texture/TextureAtlasSprite;Ljava/lang/String;I)Ljava/util/List;"))
 	private List<BlockElement> dolphinclient$itemModelSideQuadRendering(ItemModelGenerator instance, TextureAtlasSprite textureAtlasSprite, String string, int i, Operation<List<BlockElement>> original) {
-		if (OldAnimationsConfig.isEnabled() && OldAnimationsConfig.instance.itemModelSideQuadRendering.get()) {
+		if (OldAnimationsConfig.instance.itemModelSideQuadRendering.get()) {
 			return dolphinclient$oldAddSideElements(textureAtlasSprite, string, i);
 		}
 		return addSideElements(textureAtlasSprite, string, i);

@@ -26,7 +26,7 @@ import java.text.DecimalFormat;
 import java.text.NumberFormat;
 
 import io.github.dolphinclient.bridge.events.Events;
-import io.github.dolphinclient.bridge.util.AxoIdentifier;
+import io.github.dolphinclient.bridge.util.ClientIdentifier;
 import io.github.dolphinclient.modules.hud.gui.entry.SimpleTextHudEntry;
 
 /**
@@ -38,7 +38,7 @@ import io.github.dolphinclient.modules.hud.gui.entry.SimpleTextHudEntry;
 
 public class TPSHud extends SimpleTextHudEntry {
 
-	public final static AxoIdentifier ID = AxoIdentifier.of("kronhud", "tpshud");
+	public final static ClientIdentifier ID = ClientIdentifier.of("kronhud", "tpshud");
 	private final static NumberFormat FORMATTER = new DecimalFormat("#0.00");
 	private long lastTick = -1;
 	private long lastUpdate = -1;
@@ -74,7 +74,7 @@ public class TPSHud extends SimpleTextHudEntry {
 	}
 
 	@Override
-	public AxoIdentifier getId() {
+	public ClientIdentifier getId() {
 		return ID;
 	}
 

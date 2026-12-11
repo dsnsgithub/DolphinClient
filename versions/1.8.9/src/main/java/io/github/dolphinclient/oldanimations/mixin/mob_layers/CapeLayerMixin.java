@@ -36,13 +36,13 @@ public class CapeLayerMixin {
 	@WrapWithCondition(method = "render(Lnet/minecraft/client/entity/living/player/ClientPlayerEntity;FFFFFFF)V", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/render/platform/GlStateManager;translatef(FFF)V", ordinal = 1), require = 0)
 	private boolean dolphinclient$disableOptiFineTranslation(float f, float g, float h) {
 		/* optifine attemps to fix 1.8's weird cape position... that's all well and good, but let's just disable that for 1.7 authenticity */
-		return !OldAnimationsConfig.isEnabled() || !OldAnimationsConfig.instance.thirdPersonSneaking.get();
+		return !OldAnimationsConfig.instance.thirdPersonSneaking.get();
 	}
 
 	@Dynamic("Clamping value added by OptiFine")
 	@ModifyExpressionValue(method = "render(Lnet/minecraft/client/entity/living/player/ClientPlayerEntity;FFFFFFF)V", at = @At(value = "CONSTANT", args = "floatValue=165.0"), require = 0)
 	private float dolphinclient$disableOptiFineClamp(float original) {
-		if (OldAnimationsConfig.isEnabled() && OldAnimationsConfig.instance.thirdPersonSneaking.get()) {
+		if (OldAnimationsConfig.instance.thirdPersonSneaking.get()) {
 			/* optifine attemps to clamp the cape's physics... nuh uh */
 			return Float.MAX_VALUE;
 		}
@@ -52,7 +52,7 @@ public class CapeLayerMixin {
 	@Dynamic("Clamping value added by OptiFine")
 	@ModifyExpressionValue(method = "render(Lnet/minecraft/client/entity/living/player/ClientPlayerEntity;FFFFFFF)V", at = @At(value = "CONSTANT", args = "floatValue=-5.0"), require = 0)
 	private float dolphinclient$disableOptiFineClamp2(float original) {
-		if (OldAnimationsConfig.isEnabled() && OldAnimationsConfig.instance.thirdPersonSneaking.get()) {
+		if (OldAnimationsConfig.instance.thirdPersonSneaking.get()) {
 			/* optifine attemps to clamp the cape's physics... nuh uh */
 			return Float.MIN_VALUE;
 		}
@@ -61,7 +61,7 @@ public class CapeLayerMixin {
 
 	@ModifyExpressionValue(method = "render(Lnet/minecraft/client/entity/living/player/ClientPlayerEntity;FFFFFFF)V", at = @At(value = "FIELD", opcode = Opcodes.GETFIELD, target = "Lnet/minecraft/client/entity/living/player/ClientPlayerEntity;lastY:D"))
 	private double dolphinclient$includeSneakOffset$PrevY(double original, @Local(argsOnly = true) ClientPlayerEntity clientPlayerEntity) {
-		if (OldAnimationsConfig.isEnabled() && OldAnimationsConfig.instance.thirdPersonSneaking.get()) {
+		if (OldAnimationsConfig.instance.thirdPersonSneaking.get()) {
 			/* sneaking moves the eyeheight down by 0.08 units... we must also make sure this applies to cape physics! */
 			/* 0.2 * 0.4 = 0.08. values taken straight from 1.7 */
 			original = original + clientPlayerEntity.getEyeHeight() - 1.62F;
@@ -71,7 +71,7 @@ public class CapeLayerMixin {
 
 	@ModifyExpressionValue(method = "render(Lnet/minecraft/client/entity/living/player/ClientPlayerEntity;FFFFFFF)V", at = @At(value = "FIELD", opcode = Opcodes.GETFIELD, target = "Lnet/minecraft/client/entity/living/player/ClientPlayerEntity;y:D"))
 	private double dolphinclient$includeSneakOffset$Y(double original, @Local(argsOnly = true) ClientPlayerEntity clientPlayerEntity) {
-		if (OldAnimationsConfig.isEnabled() && OldAnimationsConfig.instance.thirdPersonSneaking.get()) {
+		if (OldAnimationsConfig.instance.thirdPersonSneaking.get()) {
 			/* sneaking moves the eyeheight down by 0.08 units... we must also make sure this applies to cape physics! */
 			original = original + clientPlayerEntity.getEyeHeight() - 1.62F;
 		}

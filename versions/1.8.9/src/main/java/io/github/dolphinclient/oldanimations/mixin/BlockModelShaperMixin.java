@@ -42,18 +42,16 @@ public abstract class BlockModelShaperMixin {
 
 	@Inject(method = "getModel", at = @At("HEAD"), cancellable = true)
 	private void dolphinclient$useAlternativeModel(BlockState state, CallbackInfoReturnable<BakedModel> cir) {
-		if (OldAnimationsConfig.isEnabled()) {
-			Block block = state.getBlock();
-			if (OldAnimationsConfig.instance.opaqueLeavesTextures.get() &&
-				OpaqueLeavesHandler.isOpaqueLeavesBlock(block)) {
-				cir.setReturnValue(getManager().getModel(new ModelIdentifier(
-					OpaqueLeavesHandler.getVariantName(block, state) + "_leaves_opaque", "inventory"))
-				);
-			}
-			if (OldAnimationsConfig.instance.fastGrass.get() && block instanceof GrassBlock &&
-				!Minecraft.getInstance().options.fancyGraphics) {
-				cir.setReturnValue(getManager().getModel(new ModelIdentifier("fast_grass", "inventory")));
-			}
+		Block block = state.getBlock();
+		if (OldAnimationsConfig.instance.opaqueLeavesTextures.get() &&
+			OpaqueLeavesHandler.isOpaqueLeavesBlock(block)) {
+			cir.setReturnValue(getManager().getModel(new ModelIdentifier(
+				OpaqueLeavesHandler.getVariantName(block, state) + "_leaves_opaque", "inventory"))
+			);
+		}
+		if (OldAnimationsConfig.instance.fastGrass.get() && block instanceof GrassBlock &&
+			!Minecraft.getInstance().options.fancyGraphics) {
+			cir.setReturnValue(getManager().getModel(new ModelIdentifier("fast_grass", "inventory")));
 		}
 	}
 }

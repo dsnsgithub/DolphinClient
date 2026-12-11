@@ -25,7 +25,6 @@ package io.github.dolphinclient;
 
 import io.github.dolphinclient.bridge.internal.BridgeValidationPostprocessor;
 import io.github.dolphinclient.oldanimations.config.OldAnimationsConfig;
-import io.github.axolotlclient.AxolotlClientConfig.api.AxolotlClientConfig;
 import net.fabricmc.api.ClientModInitializer;
 
 public class DolphinClientTest implements ClientModInitializer {
@@ -33,9 +32,8 @@ public class DolphinClientTest implements ClientModInitializer {
 	@Override
 	public void onInitializeClient() {
 		BridgeValidationPostprocessor.validate();
-		var animationManager = AxolotlClientConfig.getInstance()
-			.getConfigManager(OldAnimationsConfig.instance.getCategory());
-		if (animationManager != DolphinClient.getInstance().getConfigManager()) {
+		var config = DolphinClient.getInstance().getConfigManager();
+		if (!Boolean.TRUE.equals(config.getRoot().getSubCategoryMap().get(OldAnimationsConfig.instance.getCategory()))) {
 			throw new IllegalStateException("Animation options must use the main DolphinClient profile config");
 		}
 	}

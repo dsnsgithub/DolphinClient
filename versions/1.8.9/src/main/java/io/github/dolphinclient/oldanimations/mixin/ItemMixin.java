@@ -72,7 +72,7 @@ public abstract class ItemMixin {
 	private static Item dolphinclient$goldenCarrotCreativeTab(Item instance, CreativeModeTab creativeModeTab, Operation<Item> original) {
 		/* such a sus injection point.. oh well lol */
 		/* MC-3664 */
-		if (OldAnimationsConfig.isEnabled() && OldAnimationsConfig.instance.goldenCarrotCreativeTab.get()) {
+		if (OldAnimationsConfig.instance.goldenCarrotCreativeTab.get()) {
 			return instance;
 		}
 		return original.call(instance, creativeModeTab);

@@ -22,15 +22,15 @@
 
 package io.github.dolphinclient.bridge.mixin.render;
 
-import io.github.dolphinclient.bridge.render.AxoFont;
-import io.github.dolphinclient.bridge.util.AxoText;
+import io.github.dolphinclient.bridge.render.ClientFont;
+import io.github.dolphinclient.bridge.util.ClientText;
 import net.minecraft.client.render.TextRenderer;
 import net.minecraft.text.Text;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 
 @Mixin(TextRenderer.class)
-public abstract class TextRendererMixin implements AxoFont {
+public abstract class TextRendererMixin implements ClientFont {
 	@Shadow
 	public abstract int draw(String string, float f, float g, int i, boolean bl);
 
@@ -41,7 +41,7 @@ public abstract class TextRendererMixin implements AxoFont {
 	public abstract int getWidth(String string);
 
 	@Override
-	public int br$getWidth(AxoText text) {
+	public int br$getWidth(ClientText text) {
 		return this.br$getWidth(((Text) text).getString());
 	}
 

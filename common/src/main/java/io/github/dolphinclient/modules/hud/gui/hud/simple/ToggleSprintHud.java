@@ -27,15 +27,15 @@ import java.util.List;
 import java.util.Objects;
 import java.util.Random;
 
-import io.github.axolotlclient.AxolotlClientConfig.api.options.Option;
-import io.github.axolotlclient.AxolotlClientConfig.impl.options.BooleanOption;
-import io.github.axolotlclient.AxolotlClientConfig.impl.options.StringOption;
-import io.github.dolphinclient.bridge.AxoMinecraftClient;
-import io.github.dolphinclient.bridge.key.AxoKeybinding;
-import io.github.dolphinclient.bridge.key.AxoKeys;
-import io.github.dolphinclient.bridge.render.AxoRenderContext;
-import io.github.dolphinclient.bridge.util.AxoI18n;
-import io.github.dolphinclient.bridge.util.AxoIdentifier;
+import io.github.dolphinclient.config.options.Option;
+import io.github.dolphinclient.config.options.BooleanOption;
+import io.github.dolphinclient.config.options.StringOption;
+import io.github.dolphinclient.bridge.MinecraftClientBridge;
+import io.github.dolphinclient.bridge.key.ClientKeybinding;
+import io.github.dolphinclient.bridge.key.ClientKeys;
+import io.github.dolphinclient.bridge.render.ClientRenderContext;
+import io.github.dolphinclient.bridge.util.ClientI18n;
+import io.github.dolphinclient.bridge.util.ClientIdentifier;
 import io.github.dolphinclient.modules.hud.gui.entry.SimpleTextHudEntry;
 import io.github.dolphinclient.util.options.ForceableBooleanOption;
 import lombok.Getter;
@@ -49,15 +49,15 @@ import lombok.Getter;
 
 public class ToggleSprintHud extends SimpleTextHudEntry {
 
-	public static final AxoIdentifier ID = AxoIdentifier.of("kronhud", "togglesprint");
+	public static final ClientIdentifier ID = ClientIdentifier.of("kronhud", "togglesprint");
 	public final ForceableBooleanOption toggleSneak = new ForceableBooleanOption("toggleSneak", true);
 	private final BooleanOption toggleSprint = new BooleanOption("toggleSprint", true);
 	private final BooleanOption randomPlaceholder = new BooleanOption("randomPlaceholder", false);
 	private final StringOption placeholder = new StringOption("placeholder", "No keys pressed");
 	private final BooleanOption hideInsteadOfPlaceholder = new BooleanOption("togglesprint.hide_instead_of_placeholder", true);
 
-	private final AxoKeybinding sprintToggle = AxoKeybinding.create(AxoKeys.KEY_K, "key.toggleSprint");
-	private final AxoKeybinding sneakToggle = AxoKeybinding.create(AxoKeys.KEY_I, "key.toggleSneak");
+	private final ClientKeybinding sprintToggle = ClientKeybinding.create(ClientKeys.KEY_K, "key.toggleSprint");
+	private final ClientKeybinding sneakToggle = ClientKeybinding.create(ClientKeys.KEY_I, "key.toggleSneak");
 
 	@Getter
 	private final BooleanOption sprintToggled = new BooleanOption("sprintToggled", false);
@@ -86,7 +86,7 @@ public class ToggleSprintHud extends SimpleTextHudEntry {
 	}
 
 	@Override
-	public AxoIdentifier getId() {
+	public ClientIdentifier getId() {
 		return ID;
 	}
 
@@ -107,7 +107,7 @@ public class ToggleSprintHud extends SimpleTextHudEntry {
 	}
 
 	@Override
-	public void render(AxoRenderContext ctx, float delta) {
+	public void render(ClientRenderContext ctx, float delta) {
 		if (hideInsteadOfPlaceholder.get() &&
 			!client.br$getGameOptions().br$getSneakKeybind().br$isPressed() &&
 			!client.br$getGameOptions().br$getSprintKeybind().br$isPressed() &&
@@ -121,19 +121,19 @@ public class ToggleSprintHud extends SimpleTextHudEntry {
 	@Override
 	public String getValue() {
 		if (client.br$getGameOptions().br$getSneakKeybind().br$isPressed()) {
-			return AxoI18n.translate("sneaking_pressed");
+			return ClientI18n.translate("sneaking_pressed");
 		}
 
 		if (client.br$getGameOptions().br$getSprintKeybind().br$isPressed()) {
-			return AxoI18n.translate("sprinting_pressed");
+			return ClientI18n.translate("sprinting_pressed");
 		}
 
 		if (toggleSneak.get() && sneakToggled.get()) {
-			return AxoI18n.translate("sneaking_toggled");
+			return ClientI18n.translate("sneaking_toggled");
 		}
 
 		if (toggleSprint.get() && sprintToggled.get()) {
-			return AxoI18n.translate("sprinting_toggled");
+			return ClientI18n.translate("sprinting_toggled");
 		}
 		return getPlaceholderValue();
 	}
@@ -146,8 +146,8 @@ public class ToggleSprintHud extends SimpleTextHudEntry {
 	}
 
 	private void loadRandomPlaceholder() {
-		try (var reader = AxoMinecraftClient.getInstance().br$getResourceManager()
-			.br$getResource(AxoIdentifier.of("texts/splashes.txt")).br$asReader()) {
+		try (var reader = MinecraftClientBridge.getInstance().br$getResourceManager()
+			.br$getResource(ClientIdentifier.of("texts/splashes.txt")).br$asReader()) {
 
 			String string;
 			while ((string = reader.readLine()) != null) {

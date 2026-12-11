@@ -66,7 +66,6 @@ public abstract class GameRendererMixin implements Sneaky {
 		/* WorldRenderer#setupRender is where the position of the player is handled */
 		/* but we can apply everything here... it's easier :p */
 		/* eye height is interpolated between the last and current camera Y positions */
-		if (!OldAnimationsConfig.isEnabled()) return;
 		if (OldAnimationsConfig.instance.smoothSneaking.get()) {
 			eyeHeight = lerp(tickDelta, lastCameraY, cameraY);
 		} else if (OldAnimationsConfig.instance.slowUpSneak.get()) {
@@ -77,23 +76,21 @@ public abstract class GameRendererMixin implements Sneaky {
 	//todo: this code is so messy i need to rewrite it all at some point
 	@ModifyVariable(method = "transformCamera", at = @At(value = "STORE", ordinal = 0), index = 3)
 	private float dolphinclient$useLerpEyeHeight(float original, @Local Entity entity) {
-		if (OldAnimationsConfig.isEnabled()) {
-			if (entity instanceof LivingEntity && ((LivingEntity) entity).isSleeping()) {
-				/* this genuinely is MC-19 */
-				/*  0.2F - 1.62F = -1.42F   modified from 1.7                                     */
-				/*                + 1.0F    we need to negate the sleep's eye height              */
-				/*                + 1.0F    this is the easiest way to do it                      */
-				/*          0.2F - 0.58F	the math is kinda dodgy,                              */
-				/*                          but it's genuinely the 1.7 sleep eye height value 1:1 */
-				return OldAnimationsConfig.instance.sleepEyeHeight.get() ? -0.38F : original;
-			}
-			if (OldAnimationsConfig.instance.horseRiderEyeHeight.get() && entity.isRiding()) {
-				/*  1.62F - 0.5F   modified from 1.7                       */
-				/*        + 0.35F  cancels out PlayerEntity#getRideHeight  */
-				/*                                                         */
-				/* like the sleep eye height, this is math is 1:1 with 1.7 */
-				return 1.47F;
-			}
+		if (entity instanceof LivingEntity && ((LivingEntity) entity).isSleeping()) {
+			/* this genuinely is MC-19 */
+			/*  0.2F - 1.62F = -1.42F   modified from 1.7                                     */
+			/*                + 1.0F    we need to negate the sleep's eye height              */
+			/*                + 1.0F    this is the easiest way to do it                      */
+			/*          0.2F - 0.58F	the math is kinda dodgy,                              */
+			/*                          but it's genuinely the 1.7 sleep eye height value 1:1 */
+			return OldAnimationsConfig.instance.sleepEyeHeight.get() ? -0.38F : original;
+		}
+		if (OldAnimationsConfig.instance.horseRiderEyeHeight.get() && entity.isRiding()) {
+			/*  1.62F - 0.5F   modified from 1.7                       */
+			/*        + 0.35F  cancels out PlayerEntity#getRideHeight  */
+			/*                                                         */
+			/* like the sleep eye height, this is math is 1:1 with 1.7 */
+			return 1.47F;
 		}
 		return dolphinclient$isEitherSneakOptionEnabled() ? dolphinclient$getEyeHeight() : original;
 	}
@@ -107,17 +104,14 @@ public abstract class GameRendererMixin implements Sneaky {
 	@WrapOperation(method = "renderAxisIndicators", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/entity/living/player/LocalClientPlayerEntity;hasReducedDebugInfo()Z"))
 	private boolean dolphinclient$disableAxisIndicator(LocalClientPlayerEntity instance, Operation<Boolean> original) {
 		boolean isCustomCrosshair = HudManager.getInstance().get(CrosshairHud.ID).isEnabled();
-		return (OldAnimationsConfig.isEnabled() && OldAnimationsConfig.instance.alwaysShowCrosshair.get() && !isCustomCrosshair) || original.call(instance);
+		return (OldAnimationsConfig.instance.alwaysShowCrosshair.get() && !isCustomCrosshair) || original.call(instance);
 	}
 
 	@Inject(method = "tick", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/render/ItemInHandRenderer;tick()V")) /* placed below null check */
 	private void dolphinclient$onTick(CallbackInfo ci) {
 		/* updates the current eye height */
-		if (!OldAnimationsConfig.isEnabled()) {
-			return;
-		}
 		Entity camera = minecraft.getCamera();
-		if ((OldAnimationsConfig.instance.smoothSneaking.get() || OldAnimationsConfig.instance.slowUpSneak.get())) {
+		if (OldAnimationsConfig.instance.smoothSneaking.get() || OldAnimationsConfig.instance.slowUpSneak.get()) {
 			float eyeHeight = camera.isSneaking() ? 1.54F : 1.62F;
 			lastCameraY = cameraY;
 			if (OldAnimationsConfig.instance.slowUpSneak.get() && eyeHeight > cameraY) {
@@ -134,7 +128,7 @@ public abstract class GameRendererMixin implements Sneaky {
 
 	@ModifyExpressionValue(method = "applyHurtCam", at = @At(value = "FIELD", opcode = Opcodes.GETFIELD, target = "Lnet/minecraft/entity/living/LivingEntity;damagedTimer:I"))
 	private int dolphinclient$oldDamageTick(int original) {
-		if (OldAnimationsConfig.isEnabled() && OldAnimationsConfig.instance.oldDamageTick.get()) {
+		if (OldAnimationsConfig.instance.oldDamageTick.get()) {
 			//todo: find the source
 			return Math.max(original - 1, 0);
 		}
@@ -145,7 +139,7 @@ public abstract class GameRendererMixin implements Sneaky {
 	private float dolphinclient$renderVoidFog(float original, @Local(argsOnly = true) int i, @Local(argsOnly = true) float f) {
 		/* void fog logic taken straight from 1.7 */
 		float gx = original;
-		if (OldAnimationsConfig.isEnabled() && OldAnimationsConfig.instance.voidFog.get()) {
+		if (OldAnimationsConfig.instance.voidFog.get()) {
 			Entity entity = minecraft.getCamera();
 			Dimension dimension = minecraft.world.dimension;
 			if (i == 0 &&
@@ -175,7 +169,7 @@ public abstract class GameRendererMixin implements Sneaky {
 	private void dolphinclient$applyMipmapToBlocks(int anaglyphRenderPass, float tickDelta, long renderTimeLimit, CallbackInfo ci) {
 		/* optifine already does this, but i might as well give the player the option lol */
 		minecraft.getTextureManager().get(TextureAtlas.BLOCKS_LOCATION).pushFilter(false,
-			OldAnimationsConfig.isEnabled() && OldAnimationsConfig.instance.mipmapAllBlocks.get() &&
+			OldAnimationsConfig.instance.mipmapAllBlocks.get() &&
 				minecraft.options.mipmapLevels > 0
 		);
 	}
@@ -193,7 +187,7 @@ public abstract class GameRendererMixin implements Sneaky {
 	@Unique
 	private boolean dolphinclient$isEitherSneakOptionEnabled() {
 		/* if neither of the sneaking options are selected, we might as well just use the original eyeheight */
-		return OldAnimationsConfig.isEnabled() && (OldAnimationsConfig.instance.smoothSneaking.get() || OldAnimationsConfig.instance.slowUpSneak.get());
+		return (OldAnimationsConfig.instance.smoothSneaking.get() || OldAnimationsConfig.instance.slowUpSneak.get());
 	}
 
 	@Override

@@ -28,9 +28,9 @@ import java.time.ZonedDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.List;
 
-import io.github.axolotlclient.AxolotlClientConfig.api.options.Option;
-import io.github.axolotlclient.AxolotlClientConfig.impl.options.StringOption;
-import io.github.dolphinclient.bridge.util.AxoIdentifier;
+import io.github.dolphinclient.config.options.Option;
+import io.github.dolphinclient.config.options.StringOption;
+import io.github.dolphinclient.bridge.util.ClientIdentifier;
 import io.github.dolphinclient.modules.hud.gui.entry.SimpleTextHudEntry;
 
 /**
@@ -43,7 +43,7 @@ import io.github.dolphinclient.modules.hud.gui.entry.SimpleTextHudEntry;
 public class IRLTimeHud extends SimpleTextHudEntry {
 	// https://docs.oracle.com/javase/8/docs/api/java/time/format/DateTimeFormatter.html
 
-	public static final AxoIdentifier ID = AxoIdentifier.of("kronhud", "irltimehud");
+	public static final ClientIdentifier ID = ClientIdentifier.of("kronhud", "irltimehud");
 
 	private DateTimeFormatter formatter = null;
 	private boolean error = false;
@@ -52,7 +52,7 @@ public class IRLTimeHud extends SimpleTextHudEntry {
 		"HH:mm:ss", this::updateDateTimeFormatter);
 
 	@Override
-	public AxoIdentifier getId() {
+	public ClientIdentifier getId() {
 		return ID;
 	}
 

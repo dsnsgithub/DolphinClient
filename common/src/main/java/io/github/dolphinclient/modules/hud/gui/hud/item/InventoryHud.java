@@ -30,16 +30,16 @@ import java.util.stream.IntStream;
 import java.util.stream.Stream;
 
 import io.github.dolphinclient.DolphinClientCommon;
-import io.github.axolotlclient.AxolotlClientConfig.api.options.Option;
-import io.github.axolotlclient.AxolotlClientConfig.impl.options.BooleanOption;
-import io.github.axolotlclient.AxolotlClientConfig.impl.options.ColorOption;
-import io.github.axolotlclient.AxolotlClientConfig.impl.options.EnumOption;
-import io.github.axolotlclient.AxolotlClientConfig.impl.options.IntegerOption;
+import io.github.dolphinclient.config.options.Option;
+import io.github.dolphinclient.config.options.BooleanOption;
+import io.github.dolphinclient.config.options.ColorOption;
+import io.github.dolphinclient.config.options.EnumOption;
+import io.github.dolphinclient.config.options.IntegerOption;
 import io.github.dolphinclient.bridge.BridgeVersion;
-import io.github.dolphinclient.bridge.item.AxoItemStack;
-import io.github.dolphinclient.bridge.item.AxoItems;
-import io.github.dolphinclient.bridge.render.AxoRenderContext;
-import io.github.dolphinclient.bridge.util.AxoIdentifier;
+import io.github.dolphinclient.bridge.item.ClientItemStack;
+import io.github.dolphinclient.bridge.item.ClientItems;
+import io.github.dolphinclient.bridge.render.ClientRenderContext;
+import io.github.dolphinclient.bridge.util.ClientIdentifier;
 import io.github.dolphinclient.modules.hud.gui.component.DynamicallyPositionable;
 import io.github.dolphinclient.modules.hud.gui.entry.BoxHudEntry;
 import io.github.dolphinclient.modules.hud.gui.layout.AnchorPoint;
@@ -47,18 +47,18 @@ import io.github.dolphinclient.modules.hud.util.DefaultOptions;
 import io.github.dolphinclient.util.CommonUtil;
 
 public class InventoryHud extends BoxHudEntry implements DynamicallyPositionable {
-	public static final AxoIdentifier ID = AxoIdentifier.of(DolphinClientCommon.MODID, "inventoryhud");
-	private static final Supplier<List<AxoItemStack>> PLACEHOLDER = CommonUtil.memoize(() -> Stream.of(
-		IntStream.range(0, 9).mapToObj(x -> AxoItemStack.of(AxoItems.STONE)),
-		IntStream.range(0, 9).mapToObj(x -> (AxoItemStack) null),
+	public static final ClientIdentifier ID = ClientIdentifier.of(DolphinClientCommon.MODID, "inventoryhud");
+	private static final Supplier<List<ClientItemStack>> PLACEHOLDER = CommonUtil.memoize(() -> Stream.of(
+		IntStream.range(0, 9).mapToObj(x -> ClientItemStack.of(ClientItems.STONE)),
+		IntStream.range(0, 9).mapToObj(x -> (ClientItemStack) null),
 		Stream.of(
-			AxoItemStack.of(AxoItems.STONE_SWORD),
-			AxoItemStack.of(AxoItems.STONE_PICKAXE),
-			AxoItemStack.of(AxoItems.STONE_AXE),
-			AxoItemStack.of(AxoItems.STONE_SHOVEL),
-			AxoItemStack.of(AxoItems.STONE_HOE),
+			ClientItemStack.of(ClientItems.STONE_SWORD),
+			ClientItemStack.of(ClientItems.STONE_PICKAXE),
+			ClientItemStack.of(ClientItems.STONE_AXE),
+			ClientItemStack.of(ClientItems.STONE_SHOVEL),
+			ClientItemStack.of(ClientItems.STONE_HOE),
 			null, null, null,
-			AxoItemStack.of(AxoItems.GLOWSTONE_DUST, 63)
+			ClientItemStack.of(ClientItems.GLOWSTONE_DUST, 63)
 		)
 	).flatMap(x -> x).toList());
 
@@ -88,10 +88,10 @@ public class InventoryHud extends BoxHudEntry implements DynamicallyPositionable
 	}
 
 	@Override
-	public void render(AxoRenderContext ctx, float delta) {
+	public void render(ClientRenderContext ctx, float delta) {
 		if (dynamic.get()) {
 			boolean render = false;
-			for (AxoItemStack stack : client.br$getPlayer().br$getInventory().br$getNonEquipmentItems()) {
+			for (ClientItemStack stack : client.br$getPlayer().br$getInventory().br$getNonEquipmentItems()) {
 				if (stack != null && !stack.br$isEmpty()) {
 					render = true;
 					break;
@@ -104,12 +104,12 @@ public class InventoryHud extends BoxHudEntry implements DynamicallyPositionable
 	}
 
 	@Override
-	public void renderComponent(AxoRenderContext graphics, float delta) {
+	public void renderComponent(ClientRenderContext graphics, float delta) {
 		render(graphics, client.br$getPlayer().br$getInventory().br$getNonEquipmentItems());
 	}
 
 	@Override
-	public void renderPlaceholderComponent(AxoRenderContext graphics, float delta) {
+	public void renderPlaceholderComponent(ClientRenderContext graphics, float delta) {
 		if (BridgeVersion.is26OrLater()) {
 			if (client.br$getWorld() == null) {
 				var pos = getContentPos();
@@ -120,20 +120,20 @@ public class InventoryHud extends BoxHudEntry implements DynamicallyPositionable
 		render(graphics, PLACEHOLDER.get());
 	}
 
-	private void render(AxoRenderContext graphics, List<? extends AxoItemStack> inventorySlots) {
+	private void render(ClientRenderContext graphics, List<? extends ClientItemStack> inventorySlots) {
 		var pos = getContentPos();
 		int x = pos.x() + 2;
 		int y = pos.y() + 2;
 
 		for (int i = 0, inventorySlotsLength = inventorySlots.size(); i < inventorySlotsLength; i++) {
-			AxoItemStack stack = inventorySlots.get(i);
+			ClientItemStack stack = inventorySlots.get(i);
 			//if (stack != null && !stack.br$isEmpty()) {
 			renderStack(graphics, x + (i % 9) * ITEM_SIZE, y + (i / 9) * ITEM_SIZE, stack);
 			//}
 		}
 	}
 
-	private void renderStack(AxoRenderContext graphics, int x, int y, AxoItemStack itemStack) {
+	private void renderStack(ClientRenderContext graphics, int x, int y, ClientItemStack itemStack) {
 		var empty = itemStack == null || itemStack.br$isEmpty();
 		if ((!empty || alwaysShowItemBackgrounds.get()) && itemBackground.get() && itemBackgroundColor.get().getAlpha() > 0) {
 			if (roundBackground.get()) {
@@ -149,7 +149,7 @@ public class InventoryHud extends BoxHudEntry implements DynamicallyPositionable
 	}
 
 	@Override
-	public AxoIdentifier getId() {
+	public ClientIdentifier getId() {
 		return ID;
 	}
 

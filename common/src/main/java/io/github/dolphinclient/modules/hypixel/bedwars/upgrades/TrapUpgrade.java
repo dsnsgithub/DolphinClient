@@ -28,11 +28,11 @@ import java.util.Locale;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-import io.github.dolphinclient.bridge.entity.effect.AxoStatusEffects;
-import io.github.dolphinclient.bridge.item.AxoItemStack;
-import io.github.dolphinclient.bridge.item.AxoItems;
-import io.github.dolphinclient.bridge.render.AxoRenderContext;
-import io.github.dolphinclient.bridge.render.AxoSprites;
+import io.github.dolphinclient.bridge.entity.effect.ClientStatusEffects;
+import io.github.dolphinclient.bridge.item.ClientItemStack;
+import io.github.dolphinclient.bridge.item.ClientItems;
+import io.github.dolphinclient.bridge.render.ClientRenderContext;
+import io.github.dolphinclient.bridge.render.ClientSprites;
 import io.github.dolphinclient.modules.hypixel.bedwars.BedwarsMode;
 import lombok.AllArgsConstructor;
 
@@ -88,9 +88,9 @@ public class TrapUpgrade extends TeamUpgrade {
 	}
 
 	@Override
-	public void draw(AxoRenderContext context, int x, int y, int width, int height) {
+	public void draw(ClientRenderContext context, int x, int y, int width, int height) {
 		if (traps.isEmpty()) {
-			context.br$drawTexture(AxoSprites.BARRIER_ITEM_ICON, x, y, 16, 16);
+			context.br$drawTexture(ClientSprites.BARRIER_ITEM_ICON, x, y, 16, 16);
 		} else {
 			for (TrapType type : traps) {
 				type.draw(context, x, y, width, height);
@@ -111,13 +111,13 @@ public class TrapUpgrade extends TeamUpgrade {
 	@AllArgsConstructor
 	public enum TrapType {
 		ITS_A_TRAP((r, x, y, width, height, unused) ->
-			r.br$drawTexture(AxoStatusEffects.BLINDNESS.br$getSprite(), x - 1, y - 1, 18, 18)),
+			r.br$drawTexture(ClientStatusEffects.BLINDNESS.br$getSprite(), x - 1, y - 1, 18, 18)),
 		COUNTER_OFFENSIVE((r, x, y, width, height, unused) ->
-			r.br$drawTexture(AxoStatusEffects.SPEED.br$getSprite(), x - 1, y - 1, 18, 18)),
+			r.br$drawTexture(ClientStatusEffects.SPEED.br$getSprite(), x - 1, y - 1, 18, 18)),
 		ALARM((r, x, y, width, height, unused) ->
-			r.br$renderGuiItemModel(AxoItemStack.of(AxoItems.ENDER_EYE), x - 1, y - 1)),
+			r.br$renderGuiItemModel(ClientItemStack.of(ClientItems.ENDER_EYE), x - 1, y - 1)),
 		MINER_FATIGUE((r, x, y, width, height, unused) ->
-			r.br$drawTexture(AxoStatusEffects.MINING_FATIGUE.br$getSprite(), x - 1, y - 1, 18, 18));
+			r.br$drawTexture(ClientStatusEffects.MINING_FATIGUE.br$getSprite(), x - 1, y - 1, 18, 18));
 		private final TeamUpgradeRenderer renderer;
 
 		public static TrapType getFuzzy(String s) {
@@ -134,7 +134,7 @@ public class TrapUpgrade extends TeamUpgrade {
 			return ITS_A_TRAP;
 		}
 
-		public void draw(AxoRenderContext context, int x, int y, int width, int height) {
+		public void draw(ClientRenderContext context, int x, int y, int width, int height) {
 			renderer.render(context, x, y, width, height, 0);
 		}
 	}

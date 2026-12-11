@@ -29,7 +29,7 @@ public class SnooperMixin {
 
 	@ModifyExpressionValue(method = "doInit", at = @At(value = "CONSTANT", args = "stringValue=1.8.9"))
 	private String dolphinclient$spoofSnooperVersion(String original) {
-		if (OldAnimationsConfig.isEnabled() && OldAnimationsConfig.instance.show1_7_10.get()) {
+		if (OldAnimationsConfig.instance.show1_7_10.get()) {
 			/* heeeheee */
 			return "1.7.10";
 		}

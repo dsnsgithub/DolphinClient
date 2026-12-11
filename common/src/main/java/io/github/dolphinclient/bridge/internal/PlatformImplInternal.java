@@ -22,21 +22,21 @@
 
 package io.github.dolphinclient.bridge.internal;
 
-import io.github.axolotlclient.AxolotlClientConfig.impl.options.GraphicsOption;
-import io.github.dolphinclient.bridge.AxoMinecraftClient;
-import io.github.dolphinclient.bridge.AxoPlayerListEntry;
-import io.github.dolphinclient.bridge.entity.effect.AxoStatusEffect;
-import io.github.dolphinclient.bridge.entity.effect.AxoStatusEffectInstance;
-import io.github.dolphinclient.bridge.item.AxoItem;
-import io.github.dolphinclient.bridge.item.AxoItemStack;
-import io.github.dolphinclient.bridge.key.AxoKey;
-import io.github.dolphinclient.bridge.key.AxoKeybinding;
-import io.github.dolphinclient.bridge.render.AxoSprite;
-import io.github.dolphinclient.bridge.render.AxoWindow;
-import io.github.dolphinclient.bridge.scores.AxoTeam;
-import io.github.dolphinclient.bridge.util.AxoIdentifier;
-import io.github.dolphinclient.bridge.util.AxoProfiler;
-import io.github.dolphinclient.bridge.util.AxoText;
+import io.github.dolphinclient.config.options.GraphicsOption;
+import io.github.dolphinclient.bridge.MinecraftClientBridge;
+import io.github.dolphinclient.bridge.ClientPlayerListEntry;
+import io.github.dolphinclient.bridge.entity.effect.ClientStatusEffect;
+import io.github.dolphinclient.bridge.entity.effect.ClientStatusEffectInstance;
+import io.github.dolphinclient.bridge.item.ClientItem;
+import io.github.dolphinclient.bridge.item.ClientItemStack;
+import io.github.dolphinclient.bridge.key.ClientKey;
+import io.github.dolphinclient.bridge.key.ClientKeybinding;
+import io.github.dolphinclient.bridge.render.ClientSprite;
+import io.github.dolphinclient.bridge.render.ClientWindow;
+import io.github.dolphinclient.bridge.scores.ClientTeam;
+import io.github.dolphinclient.bridge.util.ClientIdentifier;
+import io.github.dolphinclient.bridge.util.ClientProfiler;
+import io.github.dolphinclient.bridge.util.ClientText;
 import org.jetbrains.annotations.ApiStatus;
 import org.jetbrains.annotations.Nullable;
 
@@ -47,17 +47,17 @@ import org.jetbrains.annotations.Nullable;
 @ApiStatus.Internal
 public class PlatformImplInternal {
 	@RequiresImpl
-	public static @Nullable AxoWindow getWindow() {
+	public static @Nullable ClientWindow getWindow() {
 		throw BridgeUtil.noImpl();
 	}
 
 	@RequiresImpl
-	public static AxoMinecraftClient getMinecraftClientInstance() {
+	public static MinecraftClientBridge getMinecraftClientInstance() {
 		throw BridgeUtil.noImpl();
 	}
 
 	@RequiresImpl
-	public static AxoProfiler getProfiler() {
+	public static ClientProfiler getProfiler() {
 		throw BridgeUtil.noImpl();
 	}
 
@@ -83,46 +83,46 @@ public class PlatformImplInternal {
 
 	// constructors
 	@RequiresImpl
-	public static AxoItemStack createItemStack(AxoItem item, int count) {
+	public static ClientItemStack createItemStack(ClientItem item, int count) {
 		throw BridgeUtil.noImpl();
 	}
 
 	@RequiresImpl
-	public static AxoIdentifier createIdentifier(String ns, String path) {
+	public static ClientIdentifier createIdentifier(String ns, String path) {
 		throw BridgeUtil.noImpl();
 	}
 
 	@RequiresImpl
-	public static AxoIdentifier parseIdentifier(String id) {
+	public static ClientIdentifier parseIdentifier(String id) {
 		throw BridgeUtil.noImpl();
 	}
 
 	@RequiresImpl
-	public static AxoKeybinding createKeyBinding(@Nullable AxoKey defaultKey, String name) {
+	public static ClientKeybinding createKeyBinding(@Nullable ClientKey defaultKey, String name) {
 		throw BridgeUtil.noImpl();
 	}
 
 	@RequiresImpl
-	public static AxoStatusEffectInstance createStatusEffectInstance(AxoStatusEffect effect, int duration) {
+	public static ClientStatusEffectInstance createStatusEffectInstance(ClientStatusEffect effect, int duration) {
 		throw BridgeUtil.noImpl();
 	}
 
 	@RequiresImpl
-	public static AxoSprite createTexture(GraphicsOption option) {
+	public static ClientSprite createTexture(GraphicsOption option) {
 		throw BridgeUtil.noImpl();
 	}
 
-	public static AxoText.Mutable createEmpty() {
+	public static ClientText.Mutable createEmpty() {
 		return createLiteral("");
 	}
 
 	@RequiresImpl
-	public static AxoText.Mutable createLiteral(String text) {
+	public static ClientText.Mutable createLiteral(String text) {
 		throw BridgeUtil.noImpl();
 	}
 
 	@RequiresImpl
-	public static AxoText.Mutable createTranslatable(String key, Object... args) {
+	public static ClientText.Mutable createTranslatable(String key, Object... args) {
 		throw BridgeUtil.noImpl();
 	}
 
@@ -132,17 +132,17 @@ public class PlatformImplInternal {
 	}
 
 	@RequiresImpl
-	public static String getTabNameFor(AxoPlayerListEntry player) {
+	public static String getTabNameFor(ClientPlayerListEntry player) {
 		throw BridgeUtil.noImpl();
 	}
 
 	@RequiresImpl
-	public static void setTabListHeader(AxoText text) {
+	public static void setTabListHeader(ClientText text) {
 		throw BridgeUtil.noImpl();
 	}
 
 	@RequiresImpl
-	public static String getTeamMemberDisplayName(AxoTeam team, String s) {
+	public static String getTeamMemberDisplayName(ClientTeam team, String s) {
 		throw BridgeUtil.noImpl();
 	}
 }

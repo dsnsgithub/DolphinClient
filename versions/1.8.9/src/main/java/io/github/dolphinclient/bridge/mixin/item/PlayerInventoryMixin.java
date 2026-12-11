@@ -27,15 +27,15 @@ import java.util.List;
 import java.util.stream.IntStream;
 
 import io.github.dolphinclient.bridge.impl.Bridge;
-import io.github.dolphinclient.bridge.item.AxoItemStack;
-import io.github.dolphinclient.bridge.item.AxoPlayerInventory;
+import io.github.dolphinclient.bridge.item.ClientItemStack;
+import io.github.dolphinclient.bridge.item.ClientPlayerInventory;
 import net.minecraft.entity.living.player.PlayerInventory;
 import net.minecraft.item.ItemStack;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 
 @Mixin(PlayerInventory.class)
-public abstract class PlayerInventoryMixin implements AxoPlayerInventory {
+public abstract class PlayerInventoryMixin implements ClientPlayerInventory {
 	@Shadow
 	public abstract int getSize();
 
@@ -52,26 +52,26 @@ public abstract class PlayerInventoryMixin implements AxoPlayerInventory {
 	public abstract ItemStack getSelectedItem();
 
 	@Override
-	public AxoItemStack br$getMainHand() {
+	public ClientItemStack br$getMainHand() {
 		return Bridge.wrapStack(getSelectedItem());
 	}
 
 	@Override
-	public List<AxoItemStack> br$getItems() {
+	public List<ClientItemStack> br$getItems() {
 		return IntStream.range(0, getSize())
 			.mapToObj(x -> Bridge.wrapStack(getItem(x)))
 			.toList();
 	}
 
 	@Override
-	public List<AxoItemStack> br$getArmor() {
+	public List<ClientItemStack> br$getArmor() {
 		return IntStream.range(0, 4)
 			.mapToObj(x -> Bridge.wrapStack(getArmor(x)))
 			.toList();
 	}
 
 	@Override
-	public List<? extends AxoItemStack> br$getNonEquipmentItems() {
+	public List<? extends ClientItemStack> br$getNonEquipmentItems() {
 		return Arrays.stream(items)
 			.skip(9)
 			.map(Bridge::wrapStack)

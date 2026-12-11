@@ -34,24 +34,24 @@ public abstract class ServerListEntryWidgetMixin {
 	@WrapWithCondition(method = "render", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/widget/ServerListEntryWidget;drawIcon(IILnet/minecraft/resource/Identifier;)V", ordinal = 1))
 	private boolean dolphinclient$disableUnknownServerIcon(ServerListEntryWidget instance, int i, int j, Identifier identifier) {
 		/* disables the rendering of the unknown server icon */
-		return !OldAnimationsConfig.isEnabled() || !OldAnimationsConfig.instance.disableUnknownServerIcon.get();
+		return !OldAnimationsConfig.instance.disableUnknownServerIcon.get();
 	}
 
 	@ModifyExpressionValue(method = "render", at = @At(value = "FIELD", opcode = Opcodes.GETFIELD, target = "Lnet/minecraft/client/options/GameOptions;touchscreen:Z"))
 	private boolean dolphinclient$disableSelectionButtons(boolean original) {
 		/* disables the rendering of the server selection buttons */
-		return (!OldAnimationsConfig.isEnabled() || !OldAnimationsConfig.instance.disableServerSelectionButtons.get()) && original;
+		return (!OldAnimationsConfig.instance.disableServerSelectionButtons.get()) && original;
 	}
 
 	@ModifyVariable(method = "render", at = @At(value = "LOAD"), ordinal = 0, index = 8, argsOnly = true)
 	private boolean dolphinclient$disableSelectionButtons2(boolean value) {
 		/* disables the rendering of the server selection buttons again */
-		return (!OldAnimationsConfig.isEnabled() || !OldAnimationsConfig.instance.disableServerSelectionButtons.get()) && value;
+		return (!OldAnimationsConfig.instance.disableServerSelectionButtons.get()) && value;
 	}
 
 	@ModifyVariable(method = "mouseClicked", at = @At(value = "LOAD", ordinal = 0), ordinal = 4, index = 5, argsOnly = true)
 	private int dolphinclient$disableSelectionButtons3(int value) {
 		/* disables the functionality of the server selection buttons */
-		return value + (OldAnimationsConfig.isEnabled() && OldAnimationsConfig.instance.disableServerSelectionButtons.get() ? 32 : 0);
+		return value + (OldAnimationsConfig.instance.disableServerSelectionButtons.get() ? 32 : 0);
 	}
 }

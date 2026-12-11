@@ -34,9 +34,9 @@ import java.util.Locale;
 import java.util.function.Supplier;
 
 import io.github.dolphinclient.DolphinClientCommon;
-import io.github.axolotlclient.AxolotlClientConfig.api.util.Color;
-import io.github.axolotlclient.AxolotlClientConfig.api.util.Graphics;
-import io.github.axolotlclient.AxolotlClientConfig.impl.options.GraphicsOption;
+import io.github.dolphinclient.config.value.Color;
+import io.github.dolphinclient.config.value.Graphics;
+import io.github.dolphinclient.config.options.GraphicsOption;
 import io.github.dolphinclient.mixin.DynamicTextureAccessor;
 import io.github.dolphinclient.mixin.MinecraftClientAccessor;
 import net.minecraft.client.Minecraft;

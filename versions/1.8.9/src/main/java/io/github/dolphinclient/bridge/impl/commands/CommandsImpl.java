@@ -29,9 +29,9 @@ import com.google.common.base.Preconditions;
 import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.exceptions.CommandExceptionType;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
-import io.github.dolphinclient.bridge.commands.AxoClientCmdSrcStack;
+import io.github.dolphinclient.bridge.commands.ClientCmdSrcStack;
 import io.github.dolphinclient.bridge.commands.Commands;
-import io.github.dolphinclient.bridge.util.AxoText;
+import io.github.dolphinclient.bridge.util.ClientText;
 import lombok.Getter;
 import net.minecraft.client.Minecraft;
 import net.minecraft.server.command.source.CommandSource;
@@ -42,14 +42,14 @@ import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
 public class CommandsImpl implements Commands {
-	public record SourceStack(CommandSource origin) implements AxoClientCmdSrcStack {
+	public record SourceStack(CommandSource origin) implements ClientCmdSrcStack {
 		@Override
-		public void br$sendError(AxoText text) {
+		public void br$sendError(ClientText text) {
 			origin.sendMessage((Text) text);
 		}
 
 		@Override
-		public void br$sendFeedback(AxoText text) {
+		public void br$sendFeedback(ClientText text) {
 			origin.sendMessage((Text) text);
 		}
 	}
@@ -57,7 +57,7 @@ public class CommandsImpl implements Commands {
 	@Getter
 	private static final CommandsImpl instance = new CommandsImpl();
 	@Getter
-	private final CommandDispatcher<AxoClientCmdSrcStack> dispatcher = new CommandDispatcher<>();
+	private final CommandDispatcher<ClientCmdSrcStack> dispatcher = new CommandDispatcher<>();
 	private final Logger logger = LogManager.getLogger("ClientCommandHandler");
 
 	private static boolean isIgnoredException(CommandExceptionType type) {

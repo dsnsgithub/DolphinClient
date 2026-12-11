@@ -28,19 +28,19 @@ import java.util.Collections;
 import java.util.List;
 
 import io.github.dolphinclient.DolphinClientCommon;
-import io.github.axolotlclient.AxolotlClientConfig.api.options.Option;
-import io.github.axolotlclient.AxolotlClientConfig.api.util.Color;
-import io.github.axolotlclient.AxolotlClientConfig.impl.options.BooleanOption;
-import io.github.axolotlclient.AxolotlClientConfig.impl.options.ColorOption;
-import io.github.dolphinclient.bridge.AxoPlayerListEntry;
-import io.github.dolphinclient.bridge.render.AxoRenderContext;
-import io.github.dolphinclient.bridge.util.AxoIdentifier;
+import io.github.dolphinclient.config.options.Option;
+import io.github.dolphinclient.config.value.Color;
+import io.github.dolphinclient.config.options.BooleanOption;
+import io.github.dolphinclient.config.options.ColorOption;
+import io.github.dolphinclient.bridge.ClientPlayerListEntry;
+import io.github.dolphinclient.bridge.render.ClientRenderContext;
+import io.github.dolphinclient.bridge.util.ClientIdentifier;
 import io.github.dolphinclient.modules.hud.gui.entry.TextHudEntry;
 import io.github.dolphinclient.modules.hud.gui.layout.AnchorPoint;
 
 public class PlayerTabOverlayHud extends TextHudEntry {
 
-	public static final AxoIdentifier ID = AxoIdentifier.of(DolphinClientCommon.MODID, "tab_overlay_hud");
+	public static final ClientIdentifier ID = ClientIdentifier.of(DolphinClientCommon.MODID, "tab_overlay_hud");
 	public final BooleanOption showPlayerHeads = new BooleanOption("showPlayerHeads", true);
 	public final BooleanOption showHeader = new BooleanOption("showHeader", true);
 	public final BooleanOption showFooter = new BooleanOption("showFooter", true);
@@ -61,7 +61,7 @@ public class PlayerTabOverlayHud extends TextHudEntry {
 		supportsScaling = false;
 	}
 
-	public boolean renderNumericPing(AxoRenderContext graphics, int width, int x, int y, AxoPlayerListEntry entry) {
+	public boolean renderNumericPing(ClientRenderContext graphics, int width, int x, int y, ClientPlayerListEntry entry) {
 		if (numericalPing.get()) {
 			Color current;
 			if (entry.br$getPing() < 0) {
@@ -104,17 +104,17 @@ public class PlayerTabOverlayHud extends TextHudEntry {
 	}
 
 	@Override
-	public void render(AxoRenderContext ctx, float delta) {
+	public void render(ClientRenderContext ctx, float delta) {
 		// done in mixins with transformations
 	}
 
 	@Override
-	public void renderComponent(AxoRenderContext ctx, float delta) {
+	public void renderComponent(ClientRenderContext ctx, float delta) {
 
 	}
 
 	@Override
-	public void renderPlaceholderComponent(AxoRenderContext ctx, float delta) {
+	public void renderPlaceholderComponent(ClientRenderContext ctx, float delta) {
 		var pos = getContentPos();
 		ctx.br$drawCenteredString(getName(), pos.x() + getContentWidth() / 2, pos.y() + getContentHeight() / 2, -1);
 	}
@@ -131,7 +131,7 @@ public class PlayerTabOverlayHud extends TextHudEntry {
 	}
 
 	@Override
-	public AxoIdentifier getId() {
+	public ClientIdentifier getId() {
 		return ID;
 	}
 

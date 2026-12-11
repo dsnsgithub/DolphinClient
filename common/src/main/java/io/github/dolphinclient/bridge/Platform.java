@@ -22,17 +22,17 @@
 
 package io.github.dolphinclient.bridge;
 
-import io.github.axolotlclient.AxolotlClientConfig.impl.options.GraphicsOption;
+import io.github.dolphinclient.config.options.GraphicsOption;
 import io.github.dolphinclient.bridge.internal.PlatformImplInternal;
-import io.github.dolphinclient.bridge.render.AxoSprite;
-import io.github.dolphinclient.bridge.util.AxoText;
+import io.github.dolphinclient.bridge.render.ClientSprite;
+import io.github.dolphinclient.bridge.util.ClientText;
 
 public interface Platform {
 	static long getMeasuringTimeMs() {
 		return PlatformImplInternal.getMeasuringTimeMs();
 	}
 
-	static AxoSprite createTexture(GraphicsOption option) {
+	static ClientSprite createTexture(GraphicsOption option) {
 		return PlatformImplInternal.createTexture(option);
 	}
 
@@ -40,11 +40,11 @@ public interface Platform {
 		return PlatformImplInternal.tickCount();
 	}
 
-	static String getTabNameFor(AxoPlayerListEntry player) {
+	static String getTabNameFor(ClientPlayerListEntry player) {
 		return PlatformImplInternal.getTabNameFor(player);
 	}
 
-	static void setTabListHeader(AxoText text) {
+	static void setTabListHeader(ClientText text) {
 		PlatformImplInternal.setTabListHeader(text);
 	}
 }

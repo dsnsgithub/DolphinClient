@@ -28,17 +28,17 @@ import java.util.function.Predicate;
 import java.util.stream.Collectors;
 
 import io.github.dolphinclient.DolphinClientCommon;
-import io.github.axolotlclient.AxolotlClientConfig.api.options.Option;
-import io.github.axolotlclient.AxolotlClientConfig.impl.options.BooleanOption;
-import io.github.axolotlclient.AxolotlClientConfig.impl.options.IntegerOption;
-import io.github.dolphinclient.bridge.AxoMinecraftClient;
-import io.github.dolphinclient.bridge.AxoPlayerListEntry;
-import io.github.dolphinclient.bridge.key.AxoKeybinding;
-import io.github.dolphinclient.bridge.key.AxoKeys;
-import io.github.dolphinclient.bridge.render.AxoRenderContext;
-import io.github.dolphinclient.bridge.util.AxoI18n;
-import io.github.dolphinclient.bridge.util.AxoIdentifier;
-import io.github.dolphinclient.bridge.util.AxoText;
+import io.github.dolphinclient.config.options.Option;
+import io.github.dolphinclient.config.options.BooleanOption;
+import io.github.dolphinclient.config.options.IntegerOption;
+import io.github.dolphinclient.bridge.MinecraftClientBridge;
+import io.github.dolphinclient.bridge.ClientPlayerListEntry;
+import io.github.dolphinclient.bridge.key.ClientKeybinding;
+import io.github.dolphinclient.bridge.key.ClientKeys;
+import io.github.dolphinclient.bridge.render.ClientRenderContext;
+import io.github.dolphinclient.bridge.util.ClientI18n;
+import io.github.dolphinclient.bridge.util.ClientIdentifier;
+import io.github.dolphinclient.bridge.util.ClientText;
 import io.github.dolphinclient.modules.hud.gui.entry.TextHudEntry;
 import io.github.dolphinclient.modules.hypixel.PlayerData;
 import io.github.dolphinclient.modules.hypixel.PlayerData.Bedwars.CombinedGameData;
@@ -47,7 +47,7 @@ public class StatsOverlay extends TextHudEntry {
 	@FunctionalInterface
 	private interface EntryRenderer {
 
-		AxoText render(BedwarsTeam team, String name, PlayerData.Bedwars data, int winstreak);
+		ClientText render(BedwarsTeam team, String name, PlayerData.Bedwars data, int winstreak);
 	}
 
 	private record Entry(boolean acceptNull, String name, Predicate<StatsOverlay> condition,
@@ -56,12 +56,12 @@ public class StatsOverlay extends TextHudEntry {
 	}
 
 	private static final List<Entry> RENDER_ENTRIES = List.of(
-		new Entry(true, "bedwars.stats_overlay.header.player", hud -> true, (t, n, bw, ws) -> AxoText.literal(t.getColorSection() + n)),
+		new Entry(true, "bedwars.stats_overlay.header.player", hud -> true, (t, n, bw, ws) -> ClientText.literal(t.getColorSection() + n)),
 		new Entry(false, "bedwars.stats.overlay.header.level", o -> o.columnLevel.get(), (t, n, bw, ws) -> BedwarsPrestige.format(bw.level())),
-		new Entry(false, "bedwars.stats_overlay.header.fkdr", o -> o.columnFkdr.get(), (t, n, bw, ws) -> AxoText.literal("%.2f (%s/%s)".formatted(bw.core().fkdr(), bw.core().finalKills(), bw.core().finalDeaths())).br$color(AxoText.Color.GOLD)),
-		new Entry(false, "bedwars.stats_overlay.header.kdr", o -> o.columnKdr.get(), (t, n, bw, ws) -> AxoText.literal("%.2f (%s/%s)".formatted(bw.core().kdr(), bw.core().kills(), bw.core().deaths())).br$color(AxoText.Color.GOLD)),
-		new Entry(false, "bedwars.stats_overlay.header.wlr", o -> o.columnWlr.get(), (t, n, bw, ws) -> AxoText.literal("%.2f (%s/%s)".formatted(bw.core().wlr(), bw.core().wins(), bw.core().losses())).br$color(AxoText.Color.GOLD)),
-		new Entry(false, "bedwars.stats_overlay.header.ws", o -> o.columnWs.get(), (t, n, bw, ws) -> AxoText.literal(ws).br$color(AxoText.Color.GOLD))
+		new Entry(false, "bedwars.stats_overlay.header.fkdr", o -> o.columnFkdr.get(), (t, n, bw, ws) -> ClientText.literal("%.2f (%s/%s)".formatted(bw.core().fkdr(), bw.core().finalKills(), bw.core().finalDeaths())).br$color(ClientText.Color.GOLD)),
+		new Entry(false, "bedwars.stats_overlay.header.kdr", o -> o.columnKdr.get(), (t, n, bw, ws) -> ClientText.literal("%.2f (%s/%s)".formatted(bw.core().kdr(), bw.core().kills(), bw.core().deaths())).br$color(ClientText.Color.GOLD)),
+		new Entry(false, "bedwars.stats_overlay.header.wlr", o -> o.columnWlr.get(), (t, n, bw, ws) -> ClientText.literal("%.2f (%s/%s)".formatted(bw.core().wlr(), bw.core().wins(), bw.core().losses())).br$color(ClientText.Color.GOLD)),
+		new Entry(false, "bedwars.stats_overlay.header.ws", o -> o.columnWs.get(), (t, n, bw, ws) -> ClientText.literal(ws).br$color(ClientText.Color.GOLD))
 	);
 
 	private class RenderHelper {
@@ -76,11 +76,11 @@ public class StatsOverlay extends TextHudEntry {
 			this.playersByTeam = playersByTeam;
 		}
 
-		private void renderColumn(AxoRenderContext ctx, Entry renderEntry) {
-			final var dy = AxoMinecraftClient.getInstance().br$getFont().br$getFontHeight() + rowMargin.get();
+		private void renderColumn(ClientRenderContext ctx, Entry renderEntry) {
+			final var dy = MinecraftClientBridge.getInstance().br$getFont().br$getFontHeight() + rowMargin.get();
 
 			int currY = getContentPos().y + padding.get();
-			int newXCursor = ctx.br$drawString(AxoI18n.translate(renderEntry.name), xCursor, currY, 0xffffffff, shadow.get());
+			int newXCursor = ctx.br$drawString(ClientI18n.translate(renderEntry.name), xCursor, currY, 0xffffffff, shadow.get());
 
 			currY += dy;
 
@@ -91,7 +91,7 @@ public class StatsOverlay extends TextHudEntry {
 				for (String playerName : members) {
 					final var data = stats.get(playerName);
 					final var text = data == null ?
-						(renderEntry.acceptNull ? renderEntry.compRenderer.render(team, playerName, null, 0) : AxoText.literal("?").br$color(AxoText.Color.RED)) :
+						(renderEntry.acceptNull ? renderEntry.compRenderer.render(team, playerName, null, 0) : ClientText.literal("?").br$color(ClientText.Color.RED)) :
 						renderEntry.compRenderer.render(team, playerName, data, data.all().winstreak());
 
 					newXCursor = Math.max(newXCursor, ctx.br$drawString(text, xCursor, currY, 0xffffffff, shadow.get()));
@@ -103,7 +103,7 @@ public class StatsOverlay extends TextHudEntry {
 			xCursor = newXCursor + columnMargin.get();
 		}
 
-		private void render(AxoRenderContext ctx) {
+		private void render(ClientRenderContext ctx) {
 			for (final var renderEntry : RENDER_ENTRIES) {
 				if (renderEntry.condition().test(StatsOverlay.this)) {
 					renderColumn(ctx, renderEntry);
@@ -145,7 +145,7 @@ public class StatsOverlay extends TextHudEntry {
 			null, null, null, null, null, null, null, null);
 	}
 
-	public final static AxoIdentifier ID = AxoIdentifier.of(DolphinClientCommon.MODID, "bedwars_stats_overlay");
+	public final static ClientIdentifier ID = ClientIdentifier.of(DolphinClientCommon.MODID, "bedwars_stats_overlay");
 
 	protected final IntegerOption padding = new IntegerOption("hud.padding", 3, 1, 10);
 	protected final IntegerOption columnMargin = new IntegerOption("hud.column_margin", 3, 0, 10);
@@ -161,7 +161,7 @@ public class StatsOverlay extends TextHudEntry {
 
 	private Map<String, PlayerData.Bedwars> stats = new HashMap<>();
 	private final Map<BedwarsTeam, List<String>> playersByTeam = new EnumMap<>(BedwarsTeam.class);
-	private final AxoKeybinding toggle = AxoKeybinding.create(AxoKeys.KEY_UNKNOWN, "bedwars_stats_overlay");
+	private final ClientKeybinding toggle = ClientKeybinding.create(ClientKeys.KEY_UNKNOWN, "bedwars_stats_overlay");
 	private boolean shouldRender = false;
 
 	public StatsOverlay(BedwarsMod mod) {
@@ -187,7 +187,7 @@ public class StatsOverlay extends TextHudEntry {
 		shouldRender = toggleKey.get() && autoActivate.get();
 
 		g.getPlayersByTeam().forEach((t, e) ->
-			playersByTeam.put(t, e.stream().map(AxoPlayerListEntry::br$getName).collect(Collectors.toCollection(ArrayList::new))));
+			playersByTeam.put(t, e.stream().map(ClientPlayerListEntry::br$getName).collect(Collectors.toCollection(ArrayList::new))));
 	}
 
 	private void onEnd() {
@@ -195,19 +195,19 @@ public class StatsOverlay extends TextHudEntry {
 	}
 
 	@Override
-	public void render(AxoRenderContext ctx, float delta) {
+	public void render(ClientRenderContext ctx, float delta) {
 		if (mod.inGame() && shouldRender) {
 			super.render(ctx, delta);
 		}
 	}
 
 	@Override
-	public void renderComponent(AxoRenderContext ctx, float delta) {
+	public void renderComponent(ClientRenderContext ctx, float delta) {
 		new RenderHelper(stats, playersByTeam).render(ctx);
 	}
 
 	@Override
-	public void renderPlaceholderComponent(AxoRenderContext ctx, float delta) {
+	public void renderPlaceholderComponent(ClientRenderContext ctx, float delta) {
 		new RenderHelper(SAMPLE_STATS, SAMPLE_PLAYERS).render(ctx);
 	}
 
@@ -230,7 +230,7 @@ public class StatsOverlay extends TextHudEntry {
 	}
 
 	@Override
-	public AxoIdentifier getId() {
+	public ClientIdentifier getId() {
 		return ID;
 	}
 

@@ -24,14 +24,14 @@ package io.github.dolphinclient.modules.hud.gui.hud.vanilla;
 
 import java.util.List;
 
-import io.github.axolotlclient.AxolotlClientConfig.api.options.Option;
-import io.github.axolotlclient.AxolotlClientConfig.api.util.Color;
-import io.github.axolotlclient.AxolotlClientConfig.impl.options.BooleanOption;
-import io.github.axolotlclient.AxolotlClientConfig.impl.options.ColorOption;
-import io.github.axolotlclient.AxolotlClientConfig.impl.options.EnumOption;
-import io.github.axolotlclient.AxolotlClientConfig.impl.options.GraphicsOption;
-import io.github.dolphinclient.bridge.render.AxoRenderContext;
-import io.github.dolphinclient.bridge.util.AxoIdentifier;
+import io.github.dolphinclient.config.options.Option;
+import io.github.dolphinclient.config.value.Color;
+import io.github.dolphinclient.config.options.BooleanOption;
+import io.github.dolphinclient.config.options.ColorOption;
+import io.github.dolphinclient.config.options.EnumOption;
+import io.github.dolphinclient.config.options.GraphicsOption;
+import io.github.dolphinclient.bridge.render.ClientRenderContext;
+import io.github.dolphinclient.bridge.util.ClientIdentifier;
 import io.github.dolphinclient.modules.hud.gui.component.DynamicallyPositionable;
 import io.github.dolphinclient.modules.hud.gui.entry.AbstractHudEntry;
 import io.github.dolphinclient.modules.hud.gui.layout.AnchorPoint;
@@ -58,7 +58,7 @@ import net.minecraft.world.World;
 
 public class CrosshairHud extends AbstractHudEntry implements DynamicallyPositionable {
 
-	public static final AxoIdentifier ID = AxoIdentifier.of("kronhud", "crosshairhud");
+	public static final ClientIdentifier ID = ClientIdentifier.of("kronhud", "crosshairhud");
 
 	private final EnumOption<Crosshair> type = new EnumOption<>("crosshair_type", Crosshair.class, Crosshair.CROSS);
 	private final BooleanOption showInF5 = new BooleanOption("showInF5", false);
@@ -98,7 +98,7 @@ public class CrosshairHud extends AbstractHudEntry implements DynamicallyPositio
 	}
 
 	@Override
-	public AxoIdentifier getId() {
+	public ClientIdentifier getId() {
 		return ID;
 	}
 
@@ -142,7 +142,7 @@ public class CrosshairHud extends AbstractHudEntry implements DynamicallyPositio
 	}
 
 	@Override
-	public void render(AxoRenderContext context, float delta) {
+	public void render(ClientRenderContext context, float delta) {
 		if (!(client.options.perspective == 0) && !showInF5.get()) {
 			return;
 		}
@@ -229,7 +229,7 @@ public class CrosshairHud extends AbstractHudEntry implements DynamicallyPositio
 	}
 
 	@Override
-	public void renderPlaceholder(AxoRenderContext context, float delta) {
+	public void renderPlaceholder(ClientRenderContext context, float delta) {
 		// Shouldn't need this...
 	}
 

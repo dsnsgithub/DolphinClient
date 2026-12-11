@@ -23,7 +23,7 @@
 package io.github.dolphinclient.modules.hypixel.bedwars;
 
 import io.github.dolphinclient.util.UUIDHelper;
-import io.github.dolphinclient.bridge.AxoPlayerListEntry;
+import io.github.dolphinclient.bridge.ClientPlayerListEntry;
 import io.github.dolphinclient.bridge.Platform;
 import lombok.Data;
 
@@ -36,7 +36,7 @@ public class BedwarsPlayer {
 
 	private final BedwarsTeam team;
 	private int number;
-	private AxoPlayerListEntry profile;
+	private ClientPlayerListEntry profile;
 	private boolean alive = true;
 	private boolean disconnected = false;
 	private boolean bed = true;
@@ -44,7 +44,7 @@ public class BedwarsPlayer {
 	private boolean triedStats = false;
 	private int tickAlive = -1;
 
-	public BedwarsPlayer(BedwarsTeam team, AxoPlayerListEntry profile, int number) {
+	public BedwarsPlayer(BedwarsTeam team, ClientPlayerListEntry profile, int number) {
 		this.team = team;
 		this.profile = profile;
 		this.number = number;
@@ -79,7 +79,7 @@ public class BedwarsPlayer {
 		return team.getColorSection() + "§l§m" + team.getPrefix() + number + "§7 §m" + getName();
 	}
 
-	public void updateListEntry(AxoPlayerListEntry entry) {
+	public void updateListEntry(ClientPlayerListEntry entry) {
 		this.profile = entry;
 	}
 

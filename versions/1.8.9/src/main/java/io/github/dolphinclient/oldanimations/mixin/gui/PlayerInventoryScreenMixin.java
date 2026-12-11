@@ -31,12 +31,12 @@ public class PlayerInventoryScreenMixin {
 	@WrapWithCondition(method = "checkStatusEffects", at = @At(value = "FIELD", opcode = Opcodes.PUTFIELD, target = "Lnet/minecraft/client/gui/screen/inventory/menu/PlayerInventoryScreen;x:I", ordinal = 1))
 	private boolean dolphinclient$dontUpdateEffectsHudPos(PlayerInventoryScreen instance, int value) {
 		/* yeah oops */
-		return !OldAnimationsConfig.isEnabled() || !OldAnimationsConfig.instance.dontUpdateEffectsHud.get();
+		return !OldAnimationsConfig.instance.dontUpdateEffectsHud.get();
 	}
 
 	@WrapWithCondition(method = "checkStatusEffects", at = @At(value = "FIELD", opcode = Opcodes.PUTFIELD, target = "Lnet/minecraft/client/gui/screen/inventory/menu/PlayerInventoryScreen;hasStatusEffect:Z", ordinal = 1))
 	private boolean dolphinclient$dontUpdateEffectsHudPos2(PlayerInventoryScreen instance, boolean value) {
 		/* buggy ahh menu */
-		return !OldAnimationsConfig.isEnabled() || !OldAnimationsConfig.instance.dontUpdateEffectsHud.get();
+		return !OldAnimationsConfig.instance.dontUpdateEffectsHud.get();
 	}
 }

@@ -44,7 +44,6 @@
 		"osl-lifecycle-events": "*",
 		"osl-keybinds": "*",
 		"osl-entrypoints": "*",
-		"axolotlclientconfig": "*",
 		"dolphinclient-common": "*",
 		"legacy-lwjgl3": ">=1.4.3"
 	}

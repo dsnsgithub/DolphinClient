@@ -36,7 +36,7 @@ public class KeyBindingMixin {
 	) {
 		/* MC-70305 is the culprit */
 		/* honestly this is a very silly injection, but idk a better way */
-		if (OldAnimationsConfig.isEnabled() && OldAnimationsConfig.instance.moveSprintKeybind.get() &&
+		if (OldAnimationsConfig.instance.moveSprintKeybind.get() &&
 			"key.sprint".equals(string) && i == 29 && "key.categories.movement".equals(original)) {
 			return "key.categories.gameplay";
 		}

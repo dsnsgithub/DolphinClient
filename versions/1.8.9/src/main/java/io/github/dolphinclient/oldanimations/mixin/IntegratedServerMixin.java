@@ -41,7 +41,7 @@ public abstract class IntegratedServerMixin {
 
 	@WrapOperation(method = "loadWorld", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/WorldData;getDifficulty()Lnet/minecraft/world/Difficulty;"))
 	private Difficulty dolphinclient$useGlobalDifficulty(WorldData instance, Operation<Difficulty> original) {
-		if (OldAnimationsConfig.isEnabled() && OldAnimationsConfig.instance.difficultyLogic.get()) {
+		if (OldAnimationsConfig.instance.difficultyLogic.get()) {
 			/* matches 1.7 difficulty logic */
 			return null;
 		}
@@ -50,7 +50,7 @@ public abstract class IntegratedServerMixin {
 
 	@ModifyReturnValue(method = "getDefaultDifficulty", at = @At("RETURN"))
 	private Difficulty dolphinclient$useGlobalDifficulty3(Difficulty original) {
-		if (OldAnimationsConfig.isEnabled() && OldAnimationsConfig.instance.difficultyLogic.get()) {
+		if (OldAnimationsConfig.instance.difficultyLogic.get()) {
 			/* gotta use the global difficulty */
 			return minecraft.options.difficulty;
 		}
@@ -59,7 +59,7 @@ public abstract class IntegratedServerMixin {
 
 	@WrapOperation(method = "tick", at = @At(value = "FIELD", target = "Lnet/minecraft/client/Minecraft;world:Lnet/minecraft/client/world/ClientWorld;"))
 	private ClientWorld dolphinclient$skipDifficultyAssign(Minecraft instance, Operation<ClientWorld> original) {
-		if (OldAnimationsConfig.isEnabled() && OldAnimationsConfig.instance.difficultyLogic.get()) {
+		if (OldAnimationsConfig.instance.difficultyLogic.get()) {
 			/* because we re-introduced the difficulty setting in the ServerPlayerEntity#updateSettings */
 			/* we don't need to set difficulty here anymore :[ */
 			return null;

@@ -30,7 +30,7 @@ public class ResourcePackScreenMixin {
 
 	@ModifyExpressionValue(method = "init", at = @At(value = "FIELD", opcode = Opcodes.GETFIELD, target = "Lnet/minecraft/client/gui/screen/ResourcePacksScreen;changed:Z"))
 	private boolean dolphinclient$refreshResourcesWhenDone(boolean original) {
-		if (OldAnimationsConfig.isEnabled() && OldAnimationsConfig.instance.refreshResourcesRegardless.get()) {
+		if (OldAnimationsConfig.instance.refreshResourcesRegardless.get()) {
 			return false;
 		}
 		return original;
@@ -38,7 +38,7 @@ public class ResourcePackScreenMixin {
 
 	@ModifyExpressionValue(method = "buttonClicked", at = @At(value = "FIELD", opcode = Opcodes.GETFIELD, target = "Lnet/minecraft/client/gui/screen/ResourcePacksScreen;changed:Z"))
 	private boolean dolphinclient$refreshResourcesWhenDone2(boolean original) {
-		if (OldAnimationsConfig.isEnabled() && OldAnimationsConfig.instance.refreshResourcesRegardless.get()) {
+		if (OldAnimationsConfig.instance.refreshResourcesRegardless.get()) {
 			return true;
 		}
 		return original;

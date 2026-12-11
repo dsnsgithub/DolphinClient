@@ -34,8 +34,8 @@ import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.suggestion.Suggestions;
 import com.mojang.brigadier.suggestion.SuggestionsBuilder;
 import io.github.dolphinclient.util.UUIDHelper;
-import io.github.dolphinclient.bridge.AxoMinecraftClient;
-import io.github.dolphinclient.bridge.AxoPlayerListEntry;
+import io.github.dolphinclient.bridge.MinecraftClientBridge;
+import io.github.dolphinclient.bridge.ClientPlayerListEntry;
 import org.jetbrains.annotations.Nullable;
 
 public class PlayerArgument implements ArgumentType<PlayerArgument.PlayerInfo> {
@@ -55,7 +55,7 @@ public class PlayerArgument implements ArgumentType<PlayerArgument.PlayerInfo> {
 		public CompletableFuture<Optional<String>> uuid() {
 			if (uuid == null) {
 				uuid = CompletableFuture.completedFuture(
-					AxoMinecraftClient.getInstance().br$getOnlinePlayers().stream()
+					MinecraftClientBridge.getInstance().br$getOnlinePlayers().stream()
 						.filter(player -> playerName.equalsIgnoreCase(player.br$getName()))
 						.map(player -> UUIDHelper.toUndashed(player.br$getId()))
 						.findFirst()
@@ -98,8 +98,8 @@ public class PlayerArgument implements ArgumentType<PlayerArgument.PlayerInfo> {
 
 	@Override
 	public <S> CompletableFuture<Suggestions> listSuggestions(CommandContext<S> context, SuggestionsBuilder builder) {
-		AxoMinecraftClient.getInstance().br$getOnlinePlayers().stream()
-			.map(AxoPlayerListEntry::br$getName)
+		MinecraftClientBridge.getInstance().br$getOnlinePlayers().stream()
+			.map(ClientPlayerListEntry::br$getName)
 			.filter(name -> NAME_REGEX.matcher(name).matches())
 			.filter(name -> name.toLowerCase(Locale.ROOT).startsWith(builder.getRemaining().toLowerCase(Locale.ROOT)))
 			.forEach(builder::suggest);

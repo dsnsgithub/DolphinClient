@@ -51,7 +51,7 @@ public abstract class ClientPlayerInteractionManagerMixin implements IClientPlay
 
 	@ModifyExpressionValue(method = "stopMiningBlock", at = @At(value = "FIELD", opcode = Opcodes.GETFIELD, target = "Lnet/minecraft/client/ClientPlayerInteractionManager;isMiningBlock:Z"))
 	private boolean dolphinclient$allowStateReset(boolean original) {
-		if (OldAnimationsConfig.isEnabled() && OldAnimationsConfig.instance.miningProgressResetLogic.get()) {
+		if (OldAnimationsConfig.instance.miningProgressResetLogic.get()) {
 			/* in 1.8, mining progress ONLY resets when the mining state is true. */
 			/* this may sound logical, however, it's entirely possible for there */
 			/* to be mining progress while the mining state is false in 1.8. */
@@ -62,7 +62,7 @@ public abstract class ClientPlayerInteractionManagerMixin implements IClientPlay
 
 	@WrapWithCondition(method = "stopMiningBlock", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/network/handler/ClientPlayNetworkHandler;sendPacket(Lnet/minecraft/network/packet/Packet;)V"))
 	private boolean dolphinclient$sendIfMiningBlock(ClientPlayNetworkHandler instance, Packet<?> packet) {
-		if (OldAnimationsConfig.isEnabled() && OldAnimationsConfig.instance.miningProgressResetLogic.get()) {
+		if (OldAnimationsConfig.instance.miningProgressResetLogic.get()) {
 			/* the mining abort packet should only be sent if the player is genuinely in the mining state like in 1.7 */
 			return isMiningBlock;
 		}

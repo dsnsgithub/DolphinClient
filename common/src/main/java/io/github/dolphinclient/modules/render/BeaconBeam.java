@@ -24,8 +24,8 @@
 package io.github.dolphinclient.modules.render;
 
 import io.github.dolphinclient.DolphinClientCommon;
-import io.github.axolotlclient.AxolotlClientConfig.api.options.OptionCategory;
-import io.github.axolotlclient.AxolotlClientConfig.impl.options.BooleanOption;
+import io.github.dolphinclient.config.options.OptionCategory;
+import io.github.dolphinclient.config.options.BooleanOption;
 import io.github.dolphinclient.bridge.BridgeVersion;
 import io.github.dolphinclient.modules.AbstractCommonModule;
 import lombok.Getter;

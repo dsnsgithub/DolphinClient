@@ -23,10 +23,10 @@
 
 package io.github.dolphinclient.modules.hypixel;
 
-import io.github.axolotlclient.AxolotlClientConfig.api.options.OptionCategory;
-import io.github.axolotlclient.AxolotlClientConfig.impl.options.BooleanOption;
-import io.github.axolotlclient.AxolotlClientConfig.impl.options.ColorOption;
-import io.github.axolotlclient.AxolotlClientConfig.impl.options.EnumOption;
+import io.github.dolphinclient.config.options.OptionCategory;
+import io.github.dolphinclient.config.options.BooleanOption;
+import io.github.dolphinclient.config.options.ColorOption;
+import io.github.dolphinclient.config.options.EnumOption;
 import io.github.dolphinclient.util.CachedAPI;
 import io.github.dolphinclient.util.ClientColors;
 import io.github.dolphinclient.util.UUIDHelper;

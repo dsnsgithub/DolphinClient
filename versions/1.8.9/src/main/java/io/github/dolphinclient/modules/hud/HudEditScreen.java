@@ -31,20 +31,20 @@ import java.util.Optional;
 import java.util.stream.Collectors;
 
 import io.github.dolphinclient.DolphinClient;
-import io.github.axolotlclient.AxolotlClientConfig.api.util.Color;
 import io.github.moehreag.legacylwjgl3.api.PreeditAwareWidget;
-import io.github.axolotlclient.AxolotlClientConfig.impl.options.BooleanOption;
-import io.github.axolotlclient.AxolotlClientConfig.impl.options.ColorOption;
-import io.github.axolotlclient.AxolotlClientConfig.impl.options.DoubleOption;
-import io.github.axolotlclient.AxolotlClientConfig.impl.options.EnumOption;
-import io.github.axolotlclient.AxolotlClientConfig.impl.options.FloatOption;
-import io.github.axolotlclient.AxolotlClientConfig.impl.options.GraphicsOption;
-import io.github.axolotlclient.AxolotlClientConfig.impl.options.IntegerOption;
-import io.github.axolotlclient.AxolotlClientConfig.impl.options.NumberOption;
-import io.github.axolotlclient.AxolotlClientConfig.impl.options.StringArrayOption;
-import io.github.axolotlclient.AxolotlClientConfig.impl.options.StringOption;
-import io.github.dolphinclient.bridge.impl.AxoRenderContextImpl;
-import io.github.dolphinclient.bridge.render.AxoRenderContext;
+import io.github.dolphinclient.config.value.Color;
+import io.github.dolphinclient.config.options.BooleanOption;
+import io.github.dolphinclient.config.options.ColorOption;
+import io.github.dolphinclient.config.options.DoubleOption;
+import io.github.dolphinclient.config.options.EnumOption;
+import io.github.dolphinclient.config.options.FloatOption;
+import io.github.dolphinclient.config.options.GraphicsOption;
+import io.github.dolphinclient.config.options.IntegerOption;
+import io.github.dolphinclient.config.options.NumberOption;
+import io.github.dolphinclient.config.options.StringArrayOption;
+import io.github.dolphinclient.config.options.StringOption;
+import io.github.dolphinclient.bridge.impl.ClientRenderContextImpl;
+import io.github.dolphinclient.bridge.render.ClientRenderContext;
 import io.github.dolphinclient.config.ui.MenuCatalog;
 import io.github.dolphinclient.config.ui.MenuCatalog.Module;
 import io.github.dolphinclient.config.ui.MenuCatalog.Node;
@@ -62,7 +62,7 @@ import io.github.dolphinclient.util.CursorTypes;
 import io.github.dolphinclient.util.DrawUtil;
 import io.github.dolphinclient.util.MathUtil;
 import io.github.dolphinclient.util.options.GenericOption;
-import io.github.dolphinclient.util.options.vanilla.AxoGraphicsWidget;
+import io.github.dolphinclient.config.ui.GraphicsEditorScreen;
 import lombok.RequiredArgsConstructor;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screen.Screen;
@@ -176,7 +176,7 @@ public class HudEditScreen extends Screen implements PreeditAwareWidget {
 			entry = Optional.empty();
 		}
 
-		var graphics = AxoRenderContextImpl.getInstance();
+		var graphics = ClientRenderContextImpl.getInstance();
 		if (mouseDown && snap != null && HudManagerCommon.getInstance().hudLinkCreationEnabled.get()) {
 			snap.renderHighlights(graphics, current);
 		}
@@ -220,7 +220,7 @@ public class HudEditScreen extends Screen implements PreeditAwareWidget {
 		renderTooltip(mouseX, mouseY);
 	}
 
-	private void renderPanel(AxoRenderContext gfx, int mouseX, int mouseY) {
+	private void renderPanel(ClientRenderContext gfx, int mouseX, int mouseY) {
 		PanelLayout box = layout();
 		if (collapsed) {
 			int w = MenuTheme.COLLAPSED_W;
@@ -289,7 +289,7 @@ public class HudEditScreen extends Screen implements PreeditAwareWidget {
 		this.hoverTooltip = tooltip;
 	}
 
-	private String renderGrid(AxoRenderContext gfx, PanelLayout box, int mouseX, int mouseY, String tooltip) {
+	private String renderGrid(ClientRenderContext gfx, PanelLayout box, int mouseX, int mouseY, String tooltip) {
 		List<Module> visible = visibleModules();
 		int tileW = tileWidth(box.innerW);
 		for (int i = 0; i < visible.size(); i++) {
@@ -305,7 +305,7 @@ public class HudEditScreen extends Screen implements PreeditAwareWidget {
 		return tooltip;
 	}
 
-	private String renderDetail(AxoRenderContext gfx, Module module, PanelLayout box, int mouseX, int mouseY, String tooltip) {
+	private String renderDetail(ClientRenderContext gfx, Module module, PanelLayout box, int mouseX, int mouseY, String tooltip) {
 		int y = box.listTop - listScroll;
 		int backW = MenuTheme.BACK_BTN_W;
 		boolean backHover = hovered(box.innerX, y, backW, MenuTheme.MODULE_H, mouseX, mouseY);
@@ -317,7 +317,7 @@ public class HudEditScreen extends Screen implements PreeditAwareWidget {
 		return renderNodes(gfx, module.getNodes(), box.innerX, y, box.innerW, mouseX, mouseY, tooltip, 0);
 	}
 
-	private String renderModuleTile(AxoRenderContext gfx, Module module, int x, int y, int w, int mouseX, int mouseY, String tooltip) {
+	private String renderModuleTile(ClientRenderContext gfx, Module module, int x, int y, int w, int mouseX, int mouseY, String tooltip) {
 		boolean selected = module.getId().equals(selectedId);
 		int h = MenuTheme.MODULE_H;
 		int bg = selected ? MenuTheme.PANEL_SELECTED : (hovered(x, y, w, h, mouseX, mouseY) ? MenuTheme.PANEL_HOVER : MenuTheme.PANEL_INNER);
@@ -352,7 +352,7 @@ public class HudEditScreen extends Screen implements PreeditAwareWidget {
 
 	private String hoverTooltip;
 
-	private String renderNodes(AxoRenderContext gfx, List<Node> nodes, int x, int y, int w, int mouseX, int mouseY, String tooltip, int depth) {
+	private String renderNodes(ClientRenderContext gfx, List<Node> nodes, int x, int y, int w, int mouseX, int mouseY, String tooltip, int depth) {
 		int cursor = y;
 		for (Node node : nodes) {
 			if (node instanceof SectionNode section) {
@@ -368,7 +368,7 @@ public class HudEditScreen extends Screen implements PreeditAwareWidget {
 		return tooltip;
 	}
 
-	private String renderOption(AxoRenderContext gfx, io.github.axolotlclient.AxolotlClientConfig.api.options.Option<?> option, int x, int y, int w, int mouseX, int mouseY, String tooltip) {
+	private String renderOption(ClientRenderContext gfx, io.github.dolphinclient.config.options.Option<?> option, int x, int y, int w, int mouseX, int mouseY, String tooltip) {
 		int h = MenuTheme.OPTION_H;
 		boolean hover = hovered(x, y, w, h, mouseX, mouseY);
 		if (hover) {
@@ -427,7 +427,7 @@ public class HudEditScreen extends Screen implements PreeditAwareWidget {
 		return tooltip;
 	}
 
-	private void drawChannelSlider(AxoRenderContext gfx, int x, int y, int w, String name, float t, int tint) {
+	private void drawChannelSlider(ClientRenderContext gfx, int x, int y, int w, String name, float t, int tint) {
 		textRenderer.draw(name, x + 2, y + 4, tint);
 		int sx = x + 12;
 		int sw = w - 14;
@@ -436,7 +436,7 @@ public class HudEditScreen extends Screen implements PreeditAwareWidget {
 		gfx.br$fillRectRound(sx, y + 6, Math.max(2, knob - sx), 4, tint, 2f);
 	}
 
-	private void drawSlider(AxoRenderContext gfx, int x, int y, int w, NumberOption<?> number) {
+	private void drawSlider(ClientRenderContext gfx, int x, int y, int w, NumberOption<?> number) {
 		float min = number.getMin().floatValue();
 		float max = number.getMax().floatValue();
 		float value = number.get().floatValue();
@@ -448,21 +448,21 @@ public class HudEditScreen extends Screen implements PreeditAwareWidget {
 		drawCentered(label, x + w / 2, y - 1, MenuTheme.TEXT);
 	}
 
-	private void drawToggle(AxoRenderContext gfx, int x, int y, boolean on, boolean forcedOff) {
+	private void drawToggle(ClientRenderContext gfx, int x, int y, boolean on, boolean forcedOff) {
 		int color = forcedOff ? MenuTheme.TEXT_DIM : (on ? MenuTheme.TOGGLE_ON : MenuTheme.TOGGLE_OFF);
 		gfx.br$fillRectRound(x, y, MenuTheme.TOGGLE_W, MenuTheme.TOGGLE_H, color, MenuTheme.TOGGLE_H / 2f);
 		int knob = on ? x + MenuTheme.TOGGLE_W - MenuTheme.TOGGLE_H + 1 : x + 1;
 		gfx.br$fillRectRound(knob, y + 1, MenuTheme.TOGGLE_H - 2, MenuTheme.TOGGLE_H - 2, MenuTheme.TEXT, (MenuTheme.TOGGLE_H - 2) / 2f);
 	}
 
-	private void drawFooterButton(AxoRenderContext gfx, int x, int y, int w, String text, boolean active, int mouseX, int mouseY) {
+	private void drawFooterButton(ClientRenderContext gfx, int x, int y, int w, String text, boolean active, int mouseX, int mouseY) {
 		int h = MenuTheme.FOOTER_BTN_H;
 		int color = active ? MenuTheme.ACCENT : (hovered(x, y, w, h, mouseX, mouseY) ? MenuTheme.PANEL_HOVER : MenuTheme.PANEL_INNER);
 		gfx.br$fillRectRound(x, y, w, h, color, 3f);
 		drawCentered(trim(text, w - 4), x + w / 2, textY(y, h), active ? 0xFF0B0D12 : MenuTheme.TEXT);
 	}
 
-	private void drawHeaderButton(AxoRenderContext gfx, int x, int y, String glyph, int mouseX, int mouseY) {
+	private void drawHeaderButton(ClientRenderContext gfx, int x, int y, String glyph, int mouseX, int mouseY) {
 		boolean hover = hovered(x, y, MenuTheme.HEADER_BTN, MenuTheme.HEADER_BTN, mouseX, mouseY);
 		gfx.br$fillRectRound(x, y, MenuTheme.HEADER_BTN, MenuTheme.HEADER_BTN, hover ? MenuTheme.ACCENT : MenuTheme.PANEL_HOVER, 3f);
 		drawCentered(glyph, x + MenuTheme.HEADER_BTN / 2, textY(y, MenuTheme.HEADER_BTN), hover ? 0xFF0B0D12 : MenuTheme.TEXT);
@@ -632,7 +632,7 @@ public class HudEditScreen extends Screen implements PreeditAwareWidget {
 		return false;
 	}
 
-	private boolean clickOption(io.github.axolotlclient.AxolotlClientConfig.api.options.Option<?> option, int x, int y, int w, int mouseX, int mouseY) {
+	private boolean clickOption(io.github.dolphinclient.config.options.Option<?> option, int x, int y, int w, int mouseX, int mouseY) {
 		if (shiftDown()) {
 			option.setDefault();
 			return true;
@@ -697,7 +697,7 @@ public class HudEditScreen extends Screen implements PreeditAwareWidget {
 			return true;
 		}
 		if (option instanceof GraphicsOption graphics) {
-			Minecraft.getInstance().openScreen(new AxoGraphicsWidget.AxoGraphicsEditorScreen(this, graphics));
+			Minecraft.getInstance().openScreen(new GraphicsEditorScreen(this, graphics));
 			return true;
 		}
 		return true;
@@ -1164,14 +1164,14 @@ public class HudEditScreen extends Screen implements PreeditAwareWidget {
 		return h;
 	}
 
-	private int optionHeight(io.github.axolotlclient.AxolotlClientConfig.api.options.Option<?> option) {
+	private int optionHeight(io.github.dolphinclient.config.options.Option<?> option) {
 		if (option instanceof ColorOption && isExpandedColor(option)) {
 			return MenuTheme.OPTION_H * 6;
 		}
 		return MenuTheme.OPTION_H;
 	}
 
-	private boolean isExpandedColor(io.github.axolotlclient.AxolotlClientConfig.api.options.Option<?> option) {
+	private boolean isExpandedColor(io.github.dolphinclient.config.options.Option<?> option) {
 		return option.getName().equals(expandedColorId);
 	}
 
@@ -1213,7 +1213,7 @@ public class HudEditScreen extends Screen implements PreeditAwareWidget {
 		return String.format(Locale.ROOT, "%.2f", v);
 	}
 
-	private String enumLabel(io.github.axolotlclient.AxolotlClientConfig.api.options.Option<?> option) {
+	private String enumLabel(io.github.dolphinclient.config.options.Option<?> option) {
 		Object value = option.get();
 		if (value == null) {
 			return "";

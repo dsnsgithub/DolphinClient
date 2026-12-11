@@ -30,7 +30,7 @@ import com.llamalad7.mixinextras.injector.v2.WrapWithCondition;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import io.github.dolphinclient.DolphinClient;
-import io.github.dolphinclient.bridge.AxoPerspective;
+import io.github.dolphinclient.bridge.ClientPerspective;
 import io.github.dolphinclient.modules.hypixel.LevelHead;
 import io.github.dolphinclient.modules.hypixel.LevelHeadPlacement;
 import io.github.dolphinclient.modules.hypixel.bedwars.BedwarsMod;
@@ -67,7 +67,7 @@ public abstract class EntityRendererMixin<T extends Entity> {
 
 	@Inject(method = "renderNameTag(Lnet/minecraft/entity/Entity;Ljava/lang/String;DDDI)V", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/render/platform/GlStateManager;rotatef(FFFF)V", ordinal = 1))
 	private void dolphinclient$correctNameplateRotation(Entity entity, String string, double d, double e, double f, int i, CallbackInfo ci) {
-		if (Minecraft.getInstance().options.perspective == AxoPerspective.THIRD_PERSON_FRONT.ordinal()) {
+		if (Minecraft.getInstance().options.perspective == ClientPerspective.THIRD_PERSON_FRONT.ordinal()) {
 			GlStateManager.rotatef(-this.dispatcher.cameraPitch * 2, 1.0F, 0.0F, 0.0F);
 		}
 	}

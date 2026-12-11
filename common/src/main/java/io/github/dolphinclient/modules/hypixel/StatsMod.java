@@ -26,29 +26,29 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
 
-import io.github.axolotlclient.AxolotlClientConfig.api.options.OptionCategory;
-import io.github.dolphinclient.bridge.commands.AxoClientCmdSrcStack;
+import io.github.dolphinclient.config.options.OptionCategory;
+import io.github.dolphinclient.bridge.commands.ClientCmdSrcStack;
 import io.github.dolphinclient.bridge.commands.Commands;
 import io.github.dolphinclient.bridge.commands.PlayerArgument;
 import io.github.dolphinclient.bridge.events.Events;
-import io.github.dolphinclient.bridge.util.AxoText;
+import io.github.dolphinclient.bridge.util.ClientText;
 import io.github.dolphinclient.modules.hypixel.bedwars.BedwarsPrestige;
 import lombok.Getter;
 
 import static io.github.dolphinclient.bridge.commands.Commands.argument;
-import static io.github.dolphinclient.bridge.util.AxoText.Color.*;
-import static io.github.dolphinclient.bridge.util.AxoText.literal;
-import static io.github.dolphinclient.bridge.util.AxoText.translatable;
+import static io.github.dolphinclient.bridge.util.ClientText.Color.*;
+import static io.github.dolphinclient.bridge.util.ClientText.literal;
+import static io.github.dolphinclient.bridge.util.ClientText.translatable;
 
 public class StatsMod implements AbstractHypixelMod {
 	private interface Handler {
-		void accept(AxoClientCmdSrcStack ctx, String uuid, String username, PlayerData data);
+		void accept(ClientCmdSrcStack ctx, String uuid, String username, PlayerData data);
 	}
 
 	private record Entry(String name, Handler handler) {
 	}
 
-	private static AxoText.Mutable statText(String key, Object... args) {
+	private static ClientText.Mutable statText(String key, Object... args) {
 		return translatable(key, Arrays.stream(args).map(s -> {
 			if (s instanceof Float f) {
 				return literal(String.format("%.2f", f)).br$color(GREEN);
@@ -58,7 +58,7 @@ public class StatsMod implements AbstractHypixelMod {
 		}).toArray());
 	}
 
-	private static AxoText buildBedwarsGameMode(String key, PlayerData.Bedwars.BedwarsGameData data) {
+	private static ClientText buildBedwarsGameMode(String key, PlayerData.Bedwars.BedwarsGameData data) {
 		final var text = statText(key);
 
 		final var hover = literal("");
@@ -78,7 +78,7 @@ public class StatsMod implements AbstractHypixelMod {
 		return text;
 	}
 
-	private static AxoText buildBedwarsGameModesLine(PlayerData.Bedwars data) {
+	private static ClientText buildBedwarsGameModesLine(PlayerData.Bedwars data) {
 		final var text = literal("");
 
 		text.br$append(buildBedwarsGameMode("playerstats.bedwars.solo", data.solo()));
@@ -94,7 +94,7 @@ public class StatsMod implements AbstractHypixelMod {
 		return text;
 	}
 
-	private static AxoText buildSkywarsGameMode(String key, PlayerData.Skywars.GameData data) {
+	private static ClientText buildSkywarsGameMode(String key, PlayerData.Skywars.GameData data) {
 		final var text = statText(key);
 
 		final var hover = literal("");
@@ -111,7 +111,7 @@ public class StatsMod implements AbstractHypixelMod {
 		return text;
 	}
 
-	private static AxoText buildSkywarsGameModesLine(PlayerData.Skywars data) {
+	private static ClientText buildSkywarsGameModesLine(PlayerData.Skywars data) {
 		final var text = literal("");
 
 		text.br$append(buildSkywarsGameMode("playerstats.skywars.solo", data.solo().normal()));
@@ -125,7 +125,7 @@ public class StatsMod implements AbstractHypixelMod {
 		return text;
 	}
 
-	private static AxoText buildDuelsGameMode(Map.Entry<String, PlayerData.DuelsData.DuelsGameData> entry) {
+	private static ClientText buildDuelsGameMode(Map.Entry<String, PlayerData.DuelsData.DuelsGameData> entry) {
 		final var value = entry.getValue();
 		final var hover = translatable("playerstats.duels.mode_title",
 			translatable("playerstats.duels." + entry.getKey()).br$color(GOLD));
@@ -141,7 +141,7 @@ public class StatsMod implements AbstractHypixelMod {
 		);
 	}
 
-	private static AxoText buildDuelsGameModesLine(PlayerData.DuelsData data) {
+	private static ClientText buildDuelsGameModesLine(PlayerData.DuelsData data) {
 		final var text = literal("");
 		boolean empty = true;
 		for (Map.Entry<String, PlayerData.DuelsData.DuelsGameData> stringDuelsGameDataEntry :
@@ -149,7 +149,7 @@ public class StatsMod implements AbstractHypixelMod {
 			if (!empty) {
 				text.br$append("\n");
 			}
-			AxoText buildDuelsGameMode = buildDuelsGameMode(stringDuelsGameDataEntry);
+			ClientText buildDuelsGameMode = buildDuelsGameMode(stringDuelsGameDataEntry);
 			text.br$append(literal("» ").br$color(RED));
 			text.br$append(buildDuelsGameMode);
 			empty = false;

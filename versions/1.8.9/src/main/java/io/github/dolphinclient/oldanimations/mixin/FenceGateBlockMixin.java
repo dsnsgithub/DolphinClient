@@ -45,7 +45,7 @@ public class FenceGateBlockMixin {
 
 	@Inject(method = "resolveVirtualProperties", at = @At("HEAD"), cancellable = true)
 	public void dolphinclient$cobbleWallFenceGateLogic(BlockState blockState, WorldView worldView, BlockPos blockPos, CallbackInfoReturnable<BlockState> cir) {
-		if (OldAnimationsConfig.isEnabled() && OldAnimationsConfig.instance.fenceGateWallMode.get()) {
+		if (OldAnimationsConfig.instance.fenceGateWallMode.get()) {
 			/* directly ported from 1.7 */
 			/* the actual bug fix was changing || to &&  */
 			Direction direction = blockState.get(HorizontalFacingBlock.FACING);
@@ -63,6 +63,6 @@ public class FenceGateBlockMixin {
 	private int dolphinclient$randomizeFenceGateSound(int original) {
 		/* MC-24778 */
 		/* wrong door sounds must be played hehehe */
-		return OldAnimationsConfig.isEnabled() && OldAnimationsConfig.instance.randomizeDoorSound.get() ? SoundUtil.getDoorSound() : original;
+		return OldAnimationsConfig.instance.randomizeDoorSound.get() ? SoundUtil.getDoorSound() : original;
 	}
 }

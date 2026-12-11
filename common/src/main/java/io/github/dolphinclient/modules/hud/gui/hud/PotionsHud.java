@@ -25,16 +25,16 @@ package io.github.dolphinclient.modules.hud.gui.hud;
 import java.util.List;
 import java.util.Locale;
 
-import io.github.axolotlclient.AxolotlClientConfig.api.options.Option;
-import io.github.axolotlclient.AxolotlClientConfig.api.util.Color;
-import io.github.axolotlclient.AxolotlClientConfig.impl.options.BooleanOption;
-import io.github.axolotlclient.AxolotlClientConfig.impl.options.ColorOption;
-import io.github.axolotlclient.AxolotlClientConfig.impl.options.EnumOption;
-import io.github.dolphinclient.bridge.entity.effect.AxoStatusEffectInstance;
-import io.github.dolphinclient.bridge.entity.effect.AxoStatusEffects;
-import io.github.dolphinclient.bridge.render.AxoRenderContext;
-import io.github.dolphinclient.bridge.util.AxoIdentifier;
-import io.github.dolphinclient.bridge.util.AxoText;
+import io.github.dolphinclient.config.options.Option;
+import io.github.dolphinclient.config.value.Color;
+import io.github.dolphinclient.config.options.BooleanOption;
+import io.github.dolphinclient.config.options.ColorOption;
+import io.github.dolphinclient.config.options.EnumOption;
+import io.github.dolphinclient.bridge.entity.effect.ClientStatusEffectInstance;
+import io.github.dolphinclient.bridge.entity.effect.ClientStatusEffects;
+import io.github.dolphinclient.bridge.render.ClientRenderContext;
+import io.github.dolphinclient.bridge.util.ClientIdentifier;
+import io.github.dolphinclient.bridge.util.ClientText;
 import io.github.dolphinclient.modules.hud.gui.entry.TextHudEntry;
 import io.github.dolphinclient.modules.hud.gui.layout.CardinalOrder;
 import io.github.dolphinclient.modules.hud.util.DefaultOptions;
@@ -49,7 +49,7 @@ import lombok.AllArgsConstructor;
  * <p>License: GPL-3.0</p>
  */
 public class PotionsHud extends TextHudEntry {
-	public static final AxoIdentifier ID = AxoIdentifier.of("kronhud", "potionshud");
+	public static final ClientIdentifier ID = ClientIdentifier.of("kronhud", "potionshud");
 
 	private final EnumOption<CardinalOrder> order = DefaultOptions.getCardinalOrder(CardinalOrder.TOP_DOWN);
 
@@ -57,7 +57,7 @@ public class PotionsHud extends TextHudEntry {
 	private final BooleanOption showEffectName = new BooleanOption("showEffectNames", true);
 	private final ColorOption timerTextColor = new ColorOption("potionshud.timer_text_color", Color.parse("#7F7F7F"));
 
-	private static AxoText formatNameAndAmplifier(AxoStatusEffectInstance effect) {
+	private static ClientText formatNameAndAmplifier(ClientStatusEffectInstance effect) {
 		return effect.br$getType().br$getDisplayName().br$copy()
 			.br$append(" ")
 			.br$append(CommonUtil.toRoman(effect.br$getAmplifier() + 1));
@@ -69,13 +69,13 @@ public class PotionsHud extends TextHudEntry {
 	}
 
 	@Override
-	public void renderComponent(AxoRenderContext graphics, float delta) {
+	public void renderComponent(ClientRenderContext graphics, float delta) {
 		assert client.br$getPlayer() != null;
 		renderEffects(graphics, client.br$getPlayer().br$getStatusEffects());
 	}
 
 	@Override
-	public void render(AxoRenderContext ctx, float delta) {
+	public void render(ClientRenderContext ctx, float delta) {
 		final var player = client.br$getPlayer();
 		if (player == null) {
 			return;
@@ -102,7 +102,7 @@ public class PotionsHud extends TextHudEntry {
 		super.render(ctx, delta);
 	}
 
-	private void renderEffects(AxoRenderContext graphics, List<AxoStatusEffectInstance> effects) {
+	private void renderEffects(ClientRenderContext graphics, List<ClientStatusEffectInstance> effects) {
 		boolean noEffects = effects.isEmpty();
 		int calcWidth = noEffects ? 0 : calculateWidth(effects);
 		int calcHeight = noEffects ? 0 : calculateHeight(effects);
@@ -149,12 +149,12 @@ public class PotionsHud extends TextHudEntry {
 		}
 	}
 
-	private int calculateWidth(List<AxoStatusEffectInstance> effects) {
+	private int calculateWidth(List<ClientStatusEffectInstance> effects) {
 		final var widthStreamFullName = effects.stream()
 			.map(PotionsHud::formatNameAndAmplifier)
 			.mapToInt(client.br$getFont()::br$getWidth);
 		final var widthStreamDuration = effects.stream()
-			.map(AxoStatusEffectInstance::br$formatDuration)
+			.map(ClientStatusEffectInstance::br$formatDuration)
 			.mapToInt(client.br$getFont()::br$getWidth);
 
 		int width = 2;
@@ -186,7 +186,7 @@ public class PotionsHud extends TextHudEntry {
 		return width;
 	}
 
-	private int calculateHeight(List<AxoStatusEffectInstance> effects) {
+	private int calculateHeight(List<ClientStatusEffectInstance> effects) {
 		if ((order.get()).isXAxis()) {
 			return 24;
 		} else {
@@ -194,7 +194,7 @@ public class PotionsHud extends TextHudEntry {
 		}
 	}
 
-	private void renderPotion(AxoRenderContext graphics, AxoStatusEffectInstance effect, int x, int y) {
+	private void renderPotion(ClientRenderContext graphics, ClientStatusEffectInstance effect, int x, int y) {
 		final var type = effect.br$getType();
 
 		var mode = this.mode.get();
@@ -216,10 +216,10 @@ public class PotionsHud extends TextHudEntry {
 	}
 
 	@Override
-	public void renderPlaceholderComponent(AxoRenderContext graphics, float delta) {
-		AxoStatusEffectInstance effect = AxoStatusEffectInstance.create(AxoStatusEffects.SPEED, 9999);
-		AxoStatusEffectInstance jump = AxoStatusEffectInstance.create(AxoStatusEffects.JUMP_BOOST, 99999);
-		AxoStatusEffectInstance haste = AxoStatusEffectInstance.create(AxoStatusEffects.HASTE, -1);
+	public void renderPlaceholderComponent(ClientRenderContext graphics, float delta) {
+		ClientStatusEffectInstance effect = ClientStatusEffectInstance.create(ClientStatusEffects.SPEED, 9999);
+		ClientStatusEffectInstance jump = ClientStatusEffectInstance.create(ClientStatusEffects.JUMP_BOOST, 99999);
+		ClientStatusEffectInstance haste = ClientStatusEffectInstance.create(ClientStatusEffects.HASTE, -1);
 		renderEffects(graphics, List.of(effect, jump, haste));
 	}
 
@@ -234,7 +234,7 @@ public class PotionsHud extends TextHudEntry {
 	}
 
 	@Override
-	public AxoIdentifier getId() {
+	public ClientIdentifier getId() {
 		return ID;
 	}
 

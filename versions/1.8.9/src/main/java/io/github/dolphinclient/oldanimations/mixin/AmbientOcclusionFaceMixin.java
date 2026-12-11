@@ -33,7 +33,7 @@ public class AmbientOcclusionFaceMixin {
 
 	@WrapOperation(method = "compute", at = @At(value = "INVOKE", target = "Ljava/util/BitSet;get(I)Z", ordinal = 3))
 	private boolean dolphinclient$oldMinAmbientOcclusion(BitSet instance, int bitIndex, Operation<Boolean> original) {
-		if (OldAnimationsConfig.isEnabled() && OldAnimationsConfig.instance.fastSmoothLighting.get() &&
+		if (OldAnimationsConfig.instance.fastSmoothLighting.get() &&
 			/* only show when fast smooth lighting is active */
 			Minecraft.getInstance().options.ambientOcclusion == 1) {
 			/* use simple vertex lightmap and brightness assignment */

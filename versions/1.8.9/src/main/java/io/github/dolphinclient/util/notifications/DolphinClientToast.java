@@ -27,7 +27,7 @@ import java.util.List;
 
 import com.google.common.collect.ImmutableList;
 import io.github.dolphinclient.DolphinClientCommon;
-import io.github.dolphinclient.bridge.render.AxoRenderContext;
+import io.github.dolphinclient.bridge.render.ClientRenderContext;
 import io.github.dolphinclient.util.DrawUtil;
 import io.github.dolphinclient.util.notifications.toasts.Toast;
 import io.github.dolphinclient.util.notifications.toasts.ToastManager;
@@ -100,7 +100,7 @@ public class DolphinClientToast extends DrawUtil implements Toast {
 	}
 
 	@Override
-	public void render(AxoRenderContext graphics, TextRenderer font, long startTime) {
+	public void render(ClientRenderContext graphics, TextRenderer font, long startTime) {
 		GlStateManager.disableBlend();
 		Lighting.turnOff();
 		blitSprite(BACKGROUND_SPRITE, 0, 0, width(), height(), SPRITE_SCALING);

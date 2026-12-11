@@ -21,8 +21,9 @@
  */
 
 package io.github.dolphinclient.util.options;
+import java.util.function.Consumer;
 
-import io.github.axolotlclient.AxolotlClientConfig.impl.options.BooleanOption;
+import io.github.dolphinclient.config.options.BooleanOption;
 import lombok.Getter;
 
 @Getter
@@ -38,7 +39,7 @@ public class ForceableBooleanOption extends BooleanOption {
 		super(name, tooltip, defaultValue);
 	}
 
-	public ForceableBooleanOption(String name, Boolean defaultValue, ChangeListener<Boolean> changeListener) {
+	public ForceableBooleanOption(String name, Boolean defaultValue, Consumer<Boolean> changeListener) {
 		super(name, defaultValue, changeListener);
 	}
 
@@ -57,8 +58,4 @@ public class ForceableBooleanOption extends BooleanOption {
 		return isForceOff() ? reason : super.getTooltip();
 	}
 
-	@Override
-	public String getWidgetIdentifier() {
-		return "forceableboolean";
-	}
 }

@@ -29,7 +29,7 @@ import java.util.Objects;
 import com.google.common.base.Preconditions;
 import io.github.dolphinclient.bridge.events.Events;
 import io.github.dolphinclient.bridge.impl.commands.CommandsImpl;
-import io.github.dolphinclient.bridge.item.AxoItemStack;
+import io.github.dolphinclient.bridge.item.ClientItemStack;
 import net.minecraft.client.options.KeyBinding;
 import net.minecraft.item.ItemStack;
 import net.ornithemc.osl.keybinds.api.KeybindEvents;
@@ -43,12 +43,12 @@ public class Bridge {
 	@Nullable
 	private static List<KeyBinding> keyBindings = new ArrayList<>();
 
-	public static AxoItemStack wrapStack(@Nullable ItemStack stack) {
+	public static ClientItemStack wrapStack(@Nullable ItemStack stack) {
 		return Objects.requireNonNullElseGet(stack, AirItemStackImpl::getInstance);
 	}
 
 	@Nullable
-	public static ItemStack unwrapStack(AxoItemStack stack) {
+	public static ItemStack unwrapStack(ClientItemStack stack) {
 		if (stack.br$isEmpty()) {
 			return null;
 		}

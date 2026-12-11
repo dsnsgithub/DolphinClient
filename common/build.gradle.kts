@@ -14,12 +14,6 @@ dependencies {
 	compileOnly("net.fabricmc:sponge-mixin:0.16.1+mixin.0.8.7")
 	compileOnly("org.jetbrains:annotations:24.0.0")
 
-	// take the oldest version just to build against
-	compileOnly("io.github.axolotlclient:AxolotlClient-config:${project.property("config")}+1.8.9") {
-		isTransitive = false
-	}
-	compileOnly("io.github.axolotlclient.AxolotlClient-config:AxolotlClientConfig-common:${project.property("config")}")
-
 	compileOnly("com.google.guava:guava:17.0")
 	compileOnly("org.apache.httpcomponents:httpclient:4.3.3")
 	compileOnly("com.google.code.gson:gson:2.10")
@@ -27,7 +21,6 @@ dependencies {
 	compileOnly("org.apache.commons:commons-lang3:3.3.2")
 	compileOnly("it.unimi.dsi:fastutil:8.5.9")
 	compileOnly("org.lwjgl:lwjgl-glfw:3.3.2")
-	compileOnly("org.lwjgl:lwjgl-tinyfd:3.3.2")
 	compileOnly("org.lwjgl:lwjgl-sdl:3.4.1")
 
 	shadow(implementation("io.github.cdagaming:DiscordIPC:0.11.3") {
@@ -36,13 +29,11 @@ dependencies {
 	shadow(runtimeOnly(compileOnly("com.kohlschutter.junixsocket:junixsocket-common:2.10.1")!!)!!)
 	shadow(runtimeOnly(compileOnly("com.kohlschutter.junixsocket:junixsocket-native-common:2.10.1")!!)!!)
 
-	compileOnly("net.hypixel:mod-api:1.0.1")
 	compileOnly("com.mojang:brigadier:1.0.18")
 
 	compileOnly("org.slf4j:slf4j-api:2.0.1")
 
 	testImplementation("org.junit.jupiter:junit-jupiter:5.10.2")
-	testImplementation("io.github.axolotlclient.AxolotlClient-config:AxolotlClientConfig-common:${project.property("config")}")
 	testImplementation("com.google.code.gson:gson:2.10")
 	testRuntimeOnly("org.slf4j:slf4j-api:2.0.1")
 	testRuntimeOnly("org.junit.platform:junit-platform-launcher")
@@ -152,16 +143,13 @@ publishing {
 			artifact(tasks.sourcesJar)
 		}
 	}
-	repositories {
-		maven {
-			name = "owlMaven"
-			val repository = if (project.version.toString().contains("beta") || project.version.toString()
-					.contains("alpha")
-			) "snapshots" else "releases"
-			url = uri("https://maven.axolotlclient.com/$repository")
-			credentials(PasswordCredentials::class)
-			authentication {
-				create<BasicAuthentication>("basic")
+	providers.gradleProperty("dolphinPublishUrl").orNull?.let { endpoint ->
+		repositories {
+			maven {
+				name = "dolphinMaven"
+				url = uri(endpoint)
+				credentials(PasswordCredentials::class)
+				authentication { create<BasicAuthentication>("basic") }
 			}
 		}
 	}

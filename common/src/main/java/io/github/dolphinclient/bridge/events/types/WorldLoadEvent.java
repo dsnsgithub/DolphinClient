@@ -22,7 +22,7 @@
 
 package io.github.dolphinclient.bridge.events.types;
 
-import io.github.dolphinclient.bridge.world.AxoWorld;
+import io.github.dolphinclient.bridge.world.WorldBridge;
 
-public record WorldLoadEvent(AxoWorld world) {
+public record WorldLoadEvent(WorldBridge world) {
 }

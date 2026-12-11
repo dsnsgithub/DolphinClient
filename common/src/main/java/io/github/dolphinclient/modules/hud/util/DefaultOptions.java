@@ -22,9 +22,9 @@
 
 package io.github.dolphinclient.modules.hud.util;
 
-import io.github.axolotlclient.AxolotlClientConfig.impl.options.BooleanOption;
-import io.github.axolotlclient.AxolotlClientConfig.impl.options.DoubleOption;
-import io.github.axolotlclient.AxolotlClientConfig.impl.options.EnumOption;
+import io.github.dolphinclient.config.options.BooleanOption;
+import io.github.dolphinclient.config.options.DoubleOption;
+import io.github.dolphinclient.config.options.EnumOption;
 import io.github.dolphinclient.modules.hud.HudManagerCommon;
 import io.github.dolphinclient.modules.hud.gui.component.HudEntry;
 import io.github.dolphinclient.modules.hud.gui.layout.AnchorPoint;

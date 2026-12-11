@@ -25,10 +25,16 @@ package io.github.dolphinclient.config;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.List;
+import java.util.concurrent.atomic.AtomicInteger;
 
 import com.google.gson.JsonObject;
-import io.github.axolotlclient.AxolotlClientConfig.api.options.OptionCategory;
-import io.github.axolotlclient.AxolotlClientConfig.impl.options.BooleanOption;
+import io.github.dolphinclient.config.options.OptionCategory;
+import io.github.dolphinclient.config.options.BooleanOption;
+import io.github.dolphinclient.config.options.ColorOption;
+import io.github.dolphinclient.config.options.GraphicsOption;
+import io.github.dolphinclient.config.options.IntegerOption;
+import io.github.dolphinclient.config.profiles.ProfileFile;
+import io.github.dolphinclient.config.value.Color;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
@@ -126,5 +132,59 @@ class ProfileConfigManagerTest {
 		manager.load();
 		assertTrue(animation.get());
 		assertTrue(general.get());
+	}
+
+	@Test
+	void legacyValuesLoadWithoutInvokingWidgetCallbacks(@TempDir Path temp) throws Exception {
+		var calls = new AtomicInteger();
+		var toggle = new BooleanOption("enabled", false, value -> calls.incrementAndGet());
+		var amount = new IntegerOption("amount", 1, 0, 10);
+		var color = new ColorOption("color", new Color(0));
+		var icon = new GraphicsOption("icon", 2, 3);
+		icon.get().setPixelColor(1, 2, 0x8100FF60);
+		var options = OptionCategory.create("test");
+		options.add(toggle, amount, color, icon);
+		var path = temp.resolve("Legacy.json");
+		var manager = new ProfileConfigManager(path, options);
+
+		var values = new JsonObject();
+		values.addProperty("enabled", "true");
+		values.addProperty("amount", "12");
+		values.addProperty("color", "#8112AB56;true;2.0");
+		values.addProperty("icon", icon.toSerializedValue());
+		var metadata = new JsonObject();
+		metadata.addProperty("preserved", true);
+		ProfileFile.putSection(path, ProfileFile.CUSTOM_HUD, metadata);
+		ProfileFile.putSection(path, ProfileFile.CONFIG, values);
+		icon.setDefault();
+
+		manager.load();
+		assertTrue(toggle.get());
+		assertEquals(0, calls.get());
+		assertEquals(10, amount.get());
+		assertEquals("#8112AB56;true;2.0", color.toSerializedValue());
+		assertEquals(0x8100FF60, icon.get().getPixelColor(1, 2));
+		manager.save();
+		assertEquals(metadata, ProfileFile.section(path, ProfileFile.CUSTOM_HUD));
+	}
+
+	@Test
+	void missingOptionInSavedCategoryUsesBundledDefault(@TempDir Path temp) throws Exception {
+		var fastGrass = new BooleanOption("fastGrass", true);
+		var animations = OptionCategory.create("dolphinclient-oldanimations");
+		var resources = OptionCategory.create("resources");
+		var models = OptionCategory.create("models");
+		root.add(animations);
+		animations.add(resources);
+		resources.add(models);
+		models.add(fastGrass);
+		var path = temp.resolve("Partial.json");
+		Files.writeString(path, """
+			{"config":{"dolphinclient-oldanimations":{"resources":{"models":{"fastGrass":[]}}}}}
+			""");
+
+		new ProfileConfigManager(path, root).load();
+
+		assertFalse(fastGrass.get());
 	}
 }

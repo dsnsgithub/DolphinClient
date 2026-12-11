@@ -25,10 +25,10 @@ package io.github.dolphinclient.modules.hud.snapping;
 import java.util.*;
 
 import com.google.common.collect.Sets;
-import io.github.axolotlclient.AxolotlClientConfig.api.util.Color;
-import io.github.dolphinclient.bridge.render.AxoRenderContext;
-import io.github.dolphinclient.bridge.render.AxoSprites;
-import io.github.dolphinclient.bridge.render.AxoWindow;
+import io.github.dolphinclient.config.value.Color;
+import io.github.dolphinclient.bridge.render.ClientRenderContext;
+import io.github.dolphinclient.bridge.render.ClientSprites;
+import io.github.dolphinclient.bridge.render.ClientWindow;
 import io.github.dolphinclient.modules.hud.HudManagerCommon;
 import io.github.dolphinclient.modules.hud.gui.component.HudEntry;
 import io.github.dolphinclient.modules.hud.gui.layout.SnapAnchorType;
@@ -50,14 +50,14 @@ public class SnappingHelper {
 	private final int distance = 4;
 	private final HashSet<Integer> x = new HashSet<>();
 	private final HashSet<Integer> y = new HashSet<>();
-	private final AxoWindow window;
+	private final ClientWindow window;
 	@Setter
 	private Rectangle current;
 
 	public SnappingHelper(List<Rectangle> rects, Rectangle current) {
 		rects.forEach(this::addRect);
 		this.current = current;
-		this.window = AxoWindow.getWindow();
+		this.window = ClientWindow.getWindow();
 	}
 
 	public static Optional<Integer> getNearby(int pos, Set<Integer> set, int distance) {
@@ -76,7 +76,7 @@ public class SnappingHelper {
 		y.add(rect.yEnd());
 	}
 
-	public void renderSnaps(AxoRenderContext graphics) {
+	public void renderSnaps(ClientRenderContext graphics) {
 		Optional<Integer> curx, cury;
 		if ((curx = getRawXSnap()).isPresent()) {
 			int x = curx.get();
@@ -97,7 +97,7 @@ public class SnappingHelper {
 		//renderAll();
 	}
 
-	public void renderHighlights(AxoRenderContext ctx, HudEntry current) {
+	public void renderHighlights(ClientRenderContext ctx, HudEntry current) {
 		var entries = HudManagerCommon.getInstance().getMoveableEntries();
 		for (HudEntry entry : entries) {
 			if (entry == current) continue;
@@ -156,7 +156,7 @@ public class SnappingHelper {
 	}
 
 	@SuppressWarnings("unused")
-	public void renderAll(AxoRenderContext graphics) {
+	public void renderAll(ClientRenderContext graphics) {
 		for (Integer xval : x) {
 			graphics.br$fillRect(new Rectangle(xval, 0, 1, (int) window.br$getScaledHeight()), ClientColors.WHITE);
 		}
@@ -189,7 +189,7 @@ public class SnappingHelper {
 		return Optional.empty();
 	}
 
-	public static void renderLinks(AxoRenderContext graphics, HudEntry current, float lineWidth) {
+	public static void renderLinks(ClientRenderContext graphics, HudEntry current, float lineWidth) {
 		var entriesX = new HashMap<>(current.getDependenciesX());
 		var entriesY = new HashMap<>(current.getDependenciesY());
 		var xEmpty = entriesX.isEmpty();
@@ -240,7 +240,7 @@ public class SnappingHelper {
 				}
 				graphics.br$translateMatrix(-4.5f, -4.5f);
 				graphics.br$rotateMatrixAround((float) Math.toRadians(ang), 4.5f, 4.5f);
-				graphics.br$drawTexture(AxoSprites.MAGNET_ICON, 0, 0, 9, 9);
+				graphics.br$drawTexture(ClientSprites.MAGNET_ICON, 0, 0, 9, 9);
 				graphics.br$popMatrix();
 			}
 			union.forEach(e -> {
@@ -287,7 +287,7 @@ public class SnappingHelper {
 					ang += 180;
 				}
 				graphics.br$rotateMatrixAround((float) Math.toRadians(ang), 4.5f, 4.5f);
-				graphics.br$drawTexture(AxoSprites.MAGNET_ICON, 0, 0, 9, 9);
+				graphics.br$drawTexture(ClientSprites.MAGNET_ICON, 0, 0, 9, 9);
 				graphics.br$popMatrix();
 			}
 		}
@@ -328,7 +328,7 @@ public class SnappingHelper {
 				if (y1 == cBounds.yEnd()) {
 					graphics.br$rotateMatrixAround((float) Math.PI, 4.5f, 4.5f);
 				}
-				graphics.br$drawTexture(AxoSprites.MAGNET_ICON, 0, 0, 9, 9);
+				graphics.br$drawTexture(ClientSprites.MAGNET_ICON, 0, 0, 9, 9);
 				graphics.br$popMatrix();
 			}
 		}

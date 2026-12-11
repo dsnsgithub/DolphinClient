@@ -23,14 +23,15 @@
 
 package io.github.dolphinclient.modules.hypixel.autoboop;
 
+import io.github.dolphinclient.config.ui.WidgetScreen;
 import java.util.List;
 
 import io.github.dolphinclient.DolphinClientCommon;
-import io.github.axolotlclient.AxolotlClientConfig.impl.ui.vanilla.widgets.VanillaButtonWidget;
+import io.github.dolphinclient.config.ui.ButtonWidget;
 import net.minecraft.client.gui.screen.Screen;
 import net.minecraft.client.resource.language.I18n;
 
-public class FilterListConfigurationScreen extends io.github.axolotlclient.AxolotlClientConfig.impl.ui.Screen {
+public class FilterListConfigurationScreen extends WidgetScreen {
 	final List<String> filters;
 	private FiltersList filtersList;
 	private final Screen parent;
@@ -51,14 +52,14 @@ public class FilterListConfigurationScreen extends io.github.axolotlclient.Axolo
 	@Override
 	public void init() {
 		this.filtersList = addDrawableChild(new FiltersList(this));
-		VanillaButtonWidget resetButton = new VanillaButtonWidget(width / 2 - 150 - 4, height - 33 / 2 - 10, 150, 20,
+		ButtonWidget resetButton = new ButtonWidget(width / 2 - 150 - 4, height - 33 / 2 - 10, 150, 20,
 			I18n.translate("autoboop.filters.clear"), button -> {
 			filters.clear();
 			filtersList.reload();
 			DolphinClientCommon.getInstance().saveConfig();
 		});
 		addDrawableChild(resetButton);
-		addDrawableChild(new VanillaButtonWidget(width / 2 + 4, height - 33 / 2 - 10, 150, 20,
+		addDrawableChild(new ButtonWidget(width / 2 + 4, height - 33 / 2 - 10, 150, 20,
 			I18n.translate("gui.done"), button -> this.closeScreen()));
 	}
 

@@ -22,10 +22,10 @@
 
 package io.github.dolphinclient.bridge.mixin.entity.effect;
 
-import io.github.dolphinclient.bridge.entity.effect.AxoStatusEffect;
-import io.github.dolphinclient.bridge.impl.AxoSpriteImpl;
-import io.github.dolphinclient.bridge.render.AxoSprite;
-import io.github.dolphinclient.bridge.util.AxoText;
+import io.github.dolphinclient.bridge.entity.effect.ClientStatusEffect;
+import io.github.dolphinclient.bridge.impl.ClientSpriteImpl;
+import io.github.dolphinclient.bridge.render.ClientSprite;
+import io.github.dolphinclient.bridge.util.ClientText;
 import net.minecraft.entity.living.effect.StatusEffect;
 import net.minecraft.resource.Identifier;
 import org.spongepowered.asm.mixin.Mixin;
@@ -33,7 +33,7 @@ import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.Unique;
 
 @Mixin(StatusEffect.class)
-public abstract class StatusEffectMixin implements AxoStatusEffect {
+public abstract class StatusEffectMixin implements ClientStatusEffect {
 	@Unique
 	private static final Identifier INVENTORY_TEXTURE = new Identifier("textures/gui/container/inventory.png");
 
@@ -44,13 +44,13 @@ public abstract class StatusEffectMixin implements AxoStatusEffect {
 	public abstract String getTranslationKey();
 
 	@Override
-	public AxoSprite br$getSprite() {
+	public ClientSprite br$getSprite() {
 		int iconIdx = getIconIndex();
-		return new AxoSpriteImpl.Simple(INVENTORY_TEXTURE, iconIdx % 8 * 18, 198 + iconIdx / 8 * 18, 256, 256);
+		return new ClientSpriteImpl.Simple(INVENTORY_TEXTURE, iconIdx % 8 * 18, 198 + iconIdx / 8 * 18, 256, 256);
 	}
 
 	@Override
-	public AxoText br$getDisplayName() {
-		return AxoText.translatable(getTranslationKey());
+	public ClientText br$getDisplayName() {
+		return ClientText.translatable(getTranslationKey());
 	}
 }

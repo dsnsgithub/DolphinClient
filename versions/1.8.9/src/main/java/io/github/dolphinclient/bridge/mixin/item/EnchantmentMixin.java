@@ -22,10 +22,10 @@
 
 package io.github.dolphinclient.bridge.mixin.item;
 
-import io.github.dolphinclient.bridge.item.AxoEnchant;
+import io.github.dolphinclient.bridge.item.ClientEnchant;
 import net.minecraft.enchantment.Enchantment;
 import org.spongepowered.asm.mixin.Mixin;
 
 @Mixin(Enchantment.class)
-public abstract class EnchantmentMixin implements AxoEnchant {
+public abstract class EnchantmentMixin implements ClientEnchant {
 }

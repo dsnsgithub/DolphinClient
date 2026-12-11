@@ -26,33 +26,33 @@ import java.util.function.BiConsumer;
 import java.util.function.Consumer;
 
 import io.github.dolphinclient.bridge.commands.Commands;
-import io.github.dolphinclient.bridge.entity.AxoEntity;
-import io.github.dolphinclient.bridge.entity.AxoPlayer;
+import io.github.dolphinclient.bridge.entity.ClientEntity;
+import io.github.dolphinclient.bridge.entity.ClientPlayer;
 import io.github.dolphinclient.bridge.events.types.PlayerDirectionChangeEvent;
 import io.github.dolphinclient.bridge.events.types.ReceiveChatMessageEvent;
 import io.github.dolphinclient.bridge.events.types.ScoreboardRenderEvent;
 import io.github.dolphinclient.bridge.events.types.WorldLoadEvent;
-import io.github.dolphinclient.bridge.key.AxoKey;
-import io.github.dolphinclient.bridge.network.AxoServerData;
+import io.github.dolphinclient.bridge.key.ClientKey;
+import io.github.dolphinclient.bridge.network.ClientServerData;
 import org.jetbrains.annotations.Nullable;
 
 /**
  * Events...
  */
 public class Events {
-	public static final EventBus<BiConsumer<AxoPlayer, AxoEntity>> PLAYER_ATTACK = EventBus.broadcast2();
-	public static final EventBus<BiConsumer<AxoPlayer, @Nullable AxoEntity>> PLAYER_HURT = EventBus.broadcast2();
+	public static final EventBus<BiConsumer<ClientPlayer, ClientEntity>> PLAYER_ATTACK = EventBus.broadcast2();
+	public static final EventBus<BiConsumer<ClientPlayer, @Nullable ClientEntity>> PLAYER_HURT = EventBus.broadcast2();
 	public static final EventBus<Consumer<PlayerDirectionChangeEvent>> PLAYER_DIRECTION_CHANGE = EventBus.broadcast1();
 
 	public static final EventBus<Consumer<Long>> UPDATE_TIME = EventBus.broadcast1();
-	public static final EventBus<Consumer<AxoKey>> KEY_INPUT = EventBus.broadcast1();
+	public static final EventBus<Consumer<ClientKey>> KEY_INPUT = EventBus.broadcast1();
 
 	public static final EventBus<Runnable> CLIENT_START = EventBus.broadcast0();
 	public static final EventBus<Runnable> CLIENT_READY = EventBus.broadcast0();
 	public static final EventBus<Runnable> CLIENT_STOP = EventBus.broadcast0();
 	public static final EventBus<Runnable> TICK = EventBus.broadcast0();
 	public static final EventBus<Runnable> END_RESOURCE_RELOAD = EventBus.broadcast0();
-	public static final EventBus<Consumer<AxoServerData>> CONNECTION_PLAY_READY = EventBus.broadcast1();
+	public static final EventBus<Consumer<ClientServerData>> CONNECTION_PLAY_READY = EventBus.broadcast1();
 
 	public static final EventBus<Runnable> DISCONNECT = EventBus.broadcast0();
 

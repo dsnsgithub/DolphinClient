@@ -28,12 +28,12 @@ import java.util.List;
 
 import io.github.dolphinclient.DolphinClient;
 import io.github.dolphinclient.DolphinClientCommon;
-import io.github.axolotlclient.AxolotlClientConfig.api.options.Option;
-import io.github.axolotlclient.AxolotlClientConfig.api.options.OptionCategory;
-import io.github.axolotlclient.AxolotlClientConfig.api.util.Color;
-import io.github.axolotlclient.AxolotlClientConfig.impl.options.BooleanOption;
-import io.github.axolotlclient.AxolotlClientConfig.impl.options.ColorOption;
-import io.github.axolotlclient.AxolotlClientConfig.impl.options.IntegerOption;
+import io.github.dolphinclient.config.options.Option;
+import io.github.dolphinclient.config.options.OptionCategory;
+import io.github.dolphinclient.config.value.Color;
+import io.github.dolphinclient.config.options.BooleanOption;
+import io.github.dolphinclient.config.options.ColorOption;
+import io.github.dolphinclient.config.options.IntegerOption;
 import io.github.dolphinclient.DolphinClientConfigCommon;
 import io.github.dolphinclient.config.screen.CreditsScreen;
 import io.github.dolphinclient.config.screen.ProfilesScreen;
@@ -93,8 +93,6 @@ public class DolphinClientConfig extends DolphinClientConfigCommon {
 						System.setProperty("org.lwjgl.input.Mouse.disableRawInput", "true");
 					}
 					WindowAccess.getInstance().setRawMouseMotion(rawMouseInput.get());
-				} else {
-					DolphinClient.getInstance().getConfigManager().suppressName(rawMouseInput.getName());
 				}
 			}
 		});

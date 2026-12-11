@@ -30,7 +30,7 @@ import java.util.List;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.llamalad7.mixinextras.sugar.Local;
-import io.github.dolphinclient.bridge.impl.AxoRenderContextImpl;
+import io.github.dolphinclient.bridge.impl.ClientRenderContextImpl;
 import io.github.dolphinclient.modules.hud.HudEditScreen;
 import io.github.dolphinclient.modules.hud.HudManager;
 import io.github.dolphinclient.modules.hud.gui.hud.vanilla.SubtitlesHudHud;
@@ -93,8 +93,8 @@ public abstract class SoundFixSubtitlesHudMixin {
 					subtitlesHud.onBoundsUpdate();
 				}
 			}
-			subtitlesHud.renderHud(AxoRenderContextImpl.getInstance(), 0);
-			var gr = AxoRenderContextImpl.getInstance();
+			subtitlesHud.renderHud(ClientRenderContextImpl.getInstance(), 0);
+			var gr = ClientRenderContextImpl.getInstance();
 			subtitlesHud.scale(gr);
 			gr.br$translateMatrix(subtitlesHud.getContentX(), subtitlesHud.getContentY());
 			original.call((double) (halfWidth + 2), (double) (h - lineHeight / 2 - 2), z);

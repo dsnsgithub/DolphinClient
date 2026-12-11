@@ -24,7 +24,7 @@ package io.github.dolphinclient.modules.hud.gui.hud;
 
 import io.github.dolphinclient.bridge.events.Events;
 import io.github.dolphinclient.bridge.events.types.PlayerDirectionChangeEvent;
-import io.github.dolphinclient.bridge.render.AxoRenderContext;
+import io.github.dolphinclient.bridge.render.ClientRenderContext;
 import lombok.Getter;
 import net.minecraft.block.material.Material;
 import net.minecraft.client.Minecraft;
@@ -64,7 +64,7 @@ public class PlayerHud extends PlayerHudCommon {
 	}
 
 	@Override
-	protected void renderPlayer(AxoRenderContext ctx, boolean placeholder, double x, double y, float delta) {
+	protected void renderPlayer(ClientRenderContext ctx, boolean placeholder, double x, double y, float delta) {
 		GlStateManager.popMatrix();
 		GlStateManager.pushMatrix();
 

@@ -50,15 +50,14 @@ public abstract class HeldItemLayerMixin {
 
 	@Inject(method = "render", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/render/model/entity/HumanoidModel;translateRightArm(F)V"))
 	private void dolphinclient$addSneakTranslation(LivingEntity livingEntity, float f, float g, float h, float i, float j, float k, float l, CallbackInfo ci) {
-		if (OldAnimationsConfig.isEnabled() && OldAnimationsConfig.instance.fixThirdPersonHeldItemSneakDeSync.get() &&
+		if (OldAnimationsConfig.instance.fixThirdPersonHeldItemSneakDeSync.get() &&
 			!OldAnimationsConfig.instance.thirdPersonSneaking.get() && livingEntity.isSneaking())
 			GlStateManager.translatef(0.0F, 0.2F, 0.0F);
 	}
 
 	@WrapOperation(method = "render", at = @At(value = "INVOKE", target = "Lnet/minecraft/entity/living/LivingEntity;isSneaking()Z"))
 	private boolean dolphinclient$disableSneakTranslation(LivingEntity instance, Operation<Boolean> original) {
-		if (OldAnimationsConfig.isEnabled() &&
-			(OldAnimationsConfig.instance.fixThirdPersonHeldItemSneakDeSync.get() || OldAnimationsConfig.instance.thirdPersonSneaking.get())) {
+		if (			(OldAnimationsConfig.instance.fixThirdPersonHeldItemSneakDeSync.get() || OldAnimationsConfig.instance.thirdPersonSneaking.get())) {
 			/* we need to remove the sneaking offset since we will be using our own */
 			return false;
 		}
@@ -67,12 +66,12 @@ public abstract class HeldItemLayerMixin {
 
 	@ModifyArg(method = "render", at = @At(value = "INVOKE", target = "Lnet/minecraft/item/ItemStack;<init>(Lnet/minecraft/item/Item;I)V"), index = 0)
 	private Item dolphinclient$changeToStick(Item item) {
-		return OldAnimationsConfig.isEnabled() && OldAnimationsConfig.instance.stickRod.get() ? Items.STICK : item;
+		return OldAnimationsConfig.instance.stickRod.get() ? Items.STICK : item;
 	}
 
 	@Inject(method = "render", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/render/ItemInHandRenderer;render(Lnet/minecraft/entity/living/LivingEntity;Lnet/minecraft/item/ItemStack;Lnet/minecraft/client/render/model/block/ModelTransformations$Type;)V"))
 	private void dolphinclient$applyHeldItemLayerTransforms(LivingEntity livingEntity, float f, float g, float h, float i, float j, float k, float l, CallbackInfo ci, @Local ItemStack itemStack) {
-		if (!OldAnimationsConfig.isEnabled() || ItemUtil.INSTANCE.isCustomRenderer(itemStack)) return;
+		if (ItemUtil.INSTANCE.isCustomRenderer(itemStack)) return;
 		Item item = itemStack.getItem();
 		float var7;
 		/* original transformations from 1.7 */

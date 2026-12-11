@@ -27,8 +27,8 @@ import java.util.ArrayList;
 import java.util.List;
 
 import io.github.dolphinclient.DolphinClientCommon;
-import io.github.axolotlclient.AxolotlClientConfig.api.options.Option;
-import io.github.dolphinclient.bridge.render.AxoRenderContext;
+import io.github.dolphinclient.config.options.Option;
+import io.github.dolphinclient.bridge.render.ClientRenderContext;
 import io.github.dolphinclient.modules.hud.gui.entry.TextHudEntry;
 import io.github.dolphinclient.modules.hud.gui.layout.AnchorPoint;
 import io.github.dolphinclient.modules.hud.util.DrawPosition;
@@ -53,14 +53,14 @@ public class HotbarHud extends TextHudEntry {
 	}
 
 	@Override
-	public void render(AxoRenderContext context, float delta) {
+	public void render(ClientRenderContext context, float delta) {
 		if (this.client.getCamera() instanceof PlayerEntity) {
 			super.render(context, delta);
 		}
 	}
 
 	@Override
-	public void renderComponent(AxoRenderContext context, float delta) {
+	public void renderComponent(ClientRenderContext context, float delta) {
 		PlayerEntity playerEntity = (PlayerEntity) this.client.getCamera();
 		if (playerEntity == null || playerEntity.inventory == null || playerEntity.inventory.items == null) {
 			return;
@@ -97,7 +97,7 @@ public class HotbarHud extends TextHudEntry {
 	}
 
 	@Override
-	public void renderPlaceholderComponent(AxoRenderContext context, float delta) {
+	public void renderPlaceholderComponent(ClientRenderContext context, float delta) {
 		DrawPosition pos = getPos();
 		DrawUtil.drawCenteredString(Minecraft.getInstance().textRenderer, getName(), pos.x + width / 2,
 			pos.y + height / 2 - 4, -1, true);

@@ -24,12 +24,12 @@ package io.github.dolphinclient.modules.hud.gui.hud.simple;
 
 import java.util.List;
 
-import io.github.axolotlclient.AxolotlClientConfig.api.options.Option;
-import io.github.axolotlclient.AxolotlClientConfig.impl.options.BooleanOption;
-import io.github.axolotlclient.AxolotlClientConfig.impl.options.IntegerOption;
+import io.github.dolphinclient.config.options.Option;
+import io.github.dolphinclient.config.options.BooleanOption;
+import io.github.dolphinclient.config.options.IntegerOption;
 import io.github.dolphinclient.bridge.PlatformDispatch;
-import io.github.dolphinclient.bridge.render.AxoRenderContext;
-import io.github.dolphinclient.bridge.util.AxoIdentifier;
+import io.github.dolphinclient.bridge.render.ClientRenderContext;
+import io.github.dolphinclient.bridge.util.ClientIdentifier;
 import io.github.dolphinclient.modules.hud.gui.entry.SimpleTextHudEntry;
 import io.github.dolphinclient.util.ThreadExecuter;
 import org.apache.commons.lang3.mutable.MutableInt;
@@ -44,7 +44,7 @@ import org.apache.commons.lang3.mutable.MutableInt;
 // TODO: figure out how to implement this logic without exposing everything to bridge
 public class PingHud extends SimpleTextHudEntry {
 
-	public static final AxoIdentifier ID = AxoIdentifier.of("kronhud", "pinghud");
+	public static final ClientIdentifier ID = ClientIdentifier.of("kronhud", "pinghud");
 	private final IntegerOption refreshDelay = new IntegerOption("refreshTime", 4, 1, 15);
 	private final BooleanOption hideInSingleplayer = new BooleanOption("pinghud.hide_in_singleplayer", true);
 	private final MutableInt currentServerPing = new MutableInt();
@@ -55,7 +55,7 @@ public class PingHud extends SimpleTextHudEntry {
 	}
 
 	@Override
-	public AxoIdentifier getId() {
+	public ClientIdentifier getId() {
 		return ID;
 	}
 
@@ -97,7 +97,7 @@ public class PingHud extends SimpleTextHudEntry {
 	}
 
 	@Override
-	public void render(AxoRenderContext ctx, float delta) {
+	public void render(ClientRenderContext ctx, float delta) {
 		if (hideInSingleplayer.get() && client.br$isLocalServer()) {
 			return;
 		}

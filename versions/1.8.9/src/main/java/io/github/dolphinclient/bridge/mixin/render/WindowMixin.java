@@ -22,13 +22,13 @@
 
 package io.github.dolphinclient.bridge.mixin.render;
 
-import io.github.dolphinclient.bridge.render.AxoWindow;
+import io.github.dolphinclient.bridge.render.ClientWindow;
 import net.minecraft.client.render.Window;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 
 @Mixin(Window.class)
-public abstract class WindowMixin implements AxoWindow {
+public abstract class WindowMixin implements ClientWindow {
 	@Shadow
 	public abstract double getScaledWidth();
 

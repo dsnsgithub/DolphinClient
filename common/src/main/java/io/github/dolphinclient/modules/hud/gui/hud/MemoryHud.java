@@ -26,13 +26,13 @@ package io.github.dolphinclient.modules.hud.gui.hud;
 import java.util.List;
 
 import io.github.dolphinclient.DolphinClientCommon;
-import io.github.axolotlclient.AxolotlClientConfig.api.options.Option;
-import io.github.axolotlclient.AxolotlClientConfig.impl.options.BooleanOption;
-import io.github.axolotlclient.AxolotlClientConfig.impl.options.ColorOption;
-import io.github.axolotlclient.AxolotlClientConfig.impl.options.EnumOption;
-import io.github.dolphinclient.bridge.render.AxoRenderContext;
-import io.github.dolphinclient.bridge.util.AxoI18n;
-import io.github.dolphinclient.bridge.util.AxoIdentifier;
+import io.github.dolphinclient.config.options.Option;
+import io.github.dolphinclient.config.options.BooleanOption;
+import io.github.dolphinclient.config.options.ColorOption;
+import io.github.dolphinclient.config.options.EnumOption;
+import io.github.dolphinclient.bridge.render.ClientRenderContext;
+import io.github.dolphinclient.bridge.util.ClientI18n;
+import io.github.dolphinclient.bridge.util.ClientIdentifier;
 import io.github.dolphinclient.modules.hud.gui.entry.TextHudEntry;
 import io.github.dolphinclient.modules.hud.gui.layout.Justification;
 import io.github.dolphinclient.modules.hud.util.DrawPosition;
@@ -78,11 +78,11 @@ public class MemoryHud extends TextHudEntry {
 		}
 
 		private String getAllocationLine() {
-			return AxoI18n.translate("allocated") + ": " + toMiB(total);
+			return ClientI18n.translate("allocated") + ": " + toMiB(total);
 		}
 	}
 
-	public static final AxoIdentifier ID = AxoIdentifier.of(DolphinClientCommon.MODID, "memoryhud");
+	public static final ClientIdentifier ID = ClientIdentifier.of(DolphinClientCommon.MODID, "memoryhud");
 
 	protected final EnumOption<Justification> justification = new EnumOption<>("justification", Justification.class,
 		Justification.CENTER);
@@ -100,7 +100,7 @@ public class MemoryHud extends TextHudEntry {
 		super(150, 27, true);
 	}
 
-	private void doRender(AxoRenderContext context, MemoryInfo info) {
+	private void doRender(ClientRenderContext context, MemoryInfo info) {
 		DrawPosition pos = getContentPos();
 
 		if (showGraph.get()) {
@@ -137,12 +137,12 @@ public class MemoryHud extends TextHudEntry {
 	}
 
 	@Override
-	public void renderComponent(AxoRenderContext context, float delta) {
+	public void renderComponent(ClientRenderContext context, float delta) {
 		doRender(context, MemoryInfo.current());
 	}
 
 	@Override
-	public void renderPlaceholderComponent(AxoRenderContext context, float delta) {
+	public void renderPlaceholderComponent(ClientRenderContext context, float delta) {
 		doRender(context, MemoryInfo.PLACEHOLDER);
 	}
 
@@ -159,7 +159,7 @@ public class MemoryHud extends TextHudEntry {
 	}
 
 	@Override
-	public AxoIdentifier getId() {
+	public ClientIdentifier getId() {
 		return ID;
 	}
 }

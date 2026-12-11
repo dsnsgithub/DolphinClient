@@ -42,7 +42,7 @@ public abstract class ListWidgetMixin {
 
 	@Inject(method = "capScrolling", at = @At("TAIL"))
 	private void dolphinclient$allowNonNegativeScrolling(CallbackInfo ci) {
-		if (!OldAnimationsConfig.isEnabled() || !OldAnimationsConfig.instance.centeredSelectionMenus.get()) {
+		if (!OldAnimationsConfig.instance.centeredSelectionMenus.get()) {
 			return;
 		}
 		int var1 = getMaxScroll();
@@ -65,7 +65,7 @@ public abstract class ListWidgetMixin {
 
 	@ModifyArgs(method = "getMaxScroll", at = @At(value = "INVOKE", target = "Ljava/lang/Math;max(II)I"))
 	private void dolphinclient$removeNonNegativeRestriction(Args args) {
-		if (OldAnimationsConfig.isEnabled() && OldAnimationsConfig.instance.centeredSelectionMenus.get()) {
+		if (OldAnimationsConfig.instance.centeredSelectionMenus.get()) {
 			args.set(0, args.get(1));
 		}
 	}

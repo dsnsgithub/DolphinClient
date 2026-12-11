@@ -42,7 +42,7 @@ jobs:
             printf '%s\n' "${jars[@]}"
             exit 1
           fi
-          python3 pack/build_mrpack.py \
+          python3 mrpack/build_mrpack.py \
             --dolphin-jar "${jars[0]}" \
             --output "build/upload/Dolphin Optimized v${{ steps.version.outputs.version }}.mrpack" \
             --check

@@ -35,6 +35,7 @@ import io.github.dolphinclient.modules.hud.gui.entry.TextHudEntry;
 import io.github.dolphinclient.modules.hud.gui.layout.AnchorPoint;
 import io.github.dolphinclient.modules.hud.util.Rectangle;
 import io.github.dolphinclient.util.ClientColors;
+import io.github.dolphinclient.util.DrawUtil;
 import io.github.dolphinclient.util.Util;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
@@ -179,14 +180,12 @@ public class ScoreboardHud extends TextHudEntry {
 		var bgBounds = getBounds();
 		var maxRounding = Math.min(Math.min(font.fontHeight + topPadding.get() * 2 + backgroundPadding.get(), titleEnd - 1 - bgBounds.y()), xEnd - textX - 3) / 2f;
 		float rounding = Math.min(maxRounding, backgroundRounding.get());
-		var drawUtil = io.github.axolotlclient.rendering.DrawUtil.get();
 		if (!placeholder) {
 			if (background.get()) {
 				if (roundBackground.get()) {
-					drawUtil.axolotlclient_rendering$roundedRect(0, 0, 1, 1, 0, 0); // HELP
-					drawUtil.axolotlclient_rendering$roundedRectVarying(bgBounds.x(), bgBounds.y(), bgBounds.xEnd(), titleEnd - 1,
+					DrawUtil.fillRoundedRect(bgBounds.x(), bgBounds.y(), bgBounds.xEnd(), titleEnd - 1,
 						topColor.get().toInt(), rounding, 0, 0, rounding);
-					drawUtil.axolotlclient_rendering$roundedRectVarying(bgBounds.x(), titleEnd - 1, bgBounds.xEnd(), bgBounds.yEnd(),
+					DrawUtil.fillRoundedRect(bgBounds.x(), titleEnd - 1, bgBounds.xEnd(), bgBounds.yEnd(),
 						backgroundColor.get().toInt(), 0, rounding, rounding, 0);
 				} else {
 					graphics.br$fillRect(bgBounds.x(), bgBounds.y(), bgBounds.width(), titleEnd - 1 - bgBounds.y(), topColor.get().toInt());
@@ -212,7 +211,7 @@ public class ScoreboardHud extends TextHudEntry {
 		if (!placeholder) {
 			if (outline.get() && outlineColor.get().getAlpha() > 0) {
 				if (roundBackground.get()) {
-					drawUtil.axolotlclient_rendering$outlineRoundedRect(bgBounds.x(), bgBounds.y(), bgBounds.xEnd(), bgBounds.yEnd(), outlineColor.get().toInt(), rounding, 0.5f);
+					DrawUtil.outlineRoundedRect(bgBounds.x(), bgBounds.y(), bgBounds.xEnd(), bgBounds.yEnd(), outlineColor.get().toInt(), rounding, 0.5f);
 				} else {
 					graphics.br$outlineRect(bgBounds, outlineColor.get());
 				}

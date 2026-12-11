@@ -23,6 +23,12 @@ Tested Dolphin Optimized on a Ryzen 7 5800x, RTX 3070:
 
 (0.1% lows increase proportionally, detailed measurements coming soon)
 
+## Development
+
+DolphinClient is one Gradle project for Minecraft 1.8.9. Client code lives in `src/main/java`, assets and Fabric metadata in `src/main/resources`, and tests in `src/test`.
+
+Run `./gradlew runClient` to launch the development client or `./gradlew build` to build and test the mod. The release jar is in `build/libs`. The Dolphin Optimized pack builder and overrides live in `pack/`.
+
 ## Credits/Support
 
 > DolphinClient is a relatively new client, so if you run into any issues or feel like this client is missing a feature, please create an issue or feature request [here](https://github.com/dsnsgithub/DolphinClient/issues)! Feedback will be used to improve the client further 🙏.

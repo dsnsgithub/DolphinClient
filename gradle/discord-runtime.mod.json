@@ -1,0 +1,13 @@
+{
+	"schemaVersion": 1,
+	"id": "dolphin-discord-runtime",
+	"version": "0.11.3",
+	"name": "DolphinClient Discord Runtime",
+	"environment": "client",
+	"custom": {
+		"modmenu": {
+			"parent": "dolphinclient",
+			"badges": ["library"]
+		}
+	}
+}

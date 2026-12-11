@@ -54,6 +54,8 @@ dependencies {
 	compileOnly("org.lwjgl:lwjgl-sdl:$lwjglVersion")
 
 	modImplementation("io.github.moehreag:legacy-lwjgl3:$legacyLwjgl3")
+	// SDL text input is started through this API. The classes ship inside legacy-lwjgl3 at runtime.
+	compileOnly("io.github.moehreag.legacy-lwjgl3:api:$legacyLwjgl3")
 
 	include(implementation("org.lwjgl:lwjgl-tinyfd:$lwjglVersion")!!)
 	include(runtimeOnly("org.lwjgl:lwjgl-tinyfd:$lwjglVersion:natives-linux")!!)

@@ -23,6 +23,9 @@
 
 package io.github.dolphinclient.util;
 
+import java.util.ArrayList;
+import java.util.List;
+
 import io.github.dolphinclient.DolphinClient;
 import io.github.axolotlclient.AxolotlClientConfig.api.util.Color;
 import io.github.dolphinclient.modules.hud.util.Rectangle;
@@ -69,6 +72,319 @@ public class DrawUtil extends GuiElement {
 		fillRect(x + width - 1, y + 1, 1, height - 1, color);
 		fillRect(x + 1, y, width - 1, 1, color);
 		fillRect(x, y + height - 1, width - 1, 1, color);
+	}
+
+	// ------------------------------------------------------------------
+	// Rounded primitives
+	// ------------------------------------------------------------------
+
+	private static final int ROUND_SEGMENTS = 8;
+
+	public static void fillRoundedRect(int x0, int y0, int x1, int y1, int color, float rounding) {
+		fillRoundedRect(x0, y0, x1, y1, color, rounding, rounding, rounding, rounding);
+	}
+
+	public static void fillRoundedRect(int x0, int y0, int x1, int y1, int color, float roundingTopLeft,
+	                                   float roundingBottomLeft, float roundingBottomRight, float roundingTopRight) {
+		fillRoundedRectGradient(x0, y0, x1, y1, color, color, color, color,
+			roundingTopLeft, roundingBottomLeft, roundingBottomRight, roundingTopRight);
+	}
+
+	public static void fillRoundedRectGradient(int x0, int y0, int x1, int y1, int colorTopLeft,
+	                                           int colorBottomLeft, int colorBottomRight, int colorTopRight,
+	                                           float rounding) {
+		fillRoundedRectGradient(x0, y0, x1, y1, colorTopLeft, colorBottomLeft, colorBottomRight, colorTopRight,
+			rounding, rounding, rounding, rounding);
+	}
+
+	public static void fillRoundedRectGradient(int x0, int y0, int x1, int y1, int colorTopLeft,
+	                                           int colorBottomLeft, int colorBottomRight, int colorTopRight,
+	                                           float roundingTopLeft, float roundingBottomLeft,
+	                                           float roundingBottomRight, float roundingTopRight) {
+		float minX = Math.min(x0, x1);
+		float minY = Math.min(y0, y1);
+		float maxX = Math.max(x0, x1);
+		float maxY = Math.max(y0, y1);
+		float width = maxX - minX;
+		float height = maxY - minY;
+		if (width <= 0.0F || height <= 0.0F) {
+			return;
+		}
+
+		float maxRounding = Math.min(width, height) / 2.0F;
+		roundingTopLeft = clamp(roundingTopLeft, 0.0F, maxRounding);
+		roundingBottomLeft = clamp(roundingBottomLeft, 0.0F, maxRounding);
+		roundingBottomRight = clamp(roundingBottomRight, 0.0F, maxRounding);
+		roundingTopRight = clamp(roundingTopRight, 0.0F, maxRounding);
+
+		List<float[]> points = roundedRectPoints(minX, minY, maxX, maxY,
+			roundingTopLeft, roundingBottomLeft, roundingBottomRight, roundingTopRight);
+
+		beginColorDraw();
+		colorTopLeft = scaleARGB(colorTopLeft);
+		colorBottomLeft = scaleARGB(colorBottomLeft);
+		colorBottomRight = scaleARGB(colorBottomRight);
+		colorTopRight = scaleARGB(colorTopRight);
+
+		Tesselator tesselator = Tesselator.getInstance();
+		BufferBuilder buffer = tesselator.getBuffer();
+		buffer.begin(GL11.GL_TRIANGLE_FAN, DefaultVertexFormat.POSITION_COLOR);
+		addColorVertex(buffer, (minX + maxX) / 2.0F, (minY + maxY) / 2.0F,
+			lerpColor(lerpColor(colorTopLeft, colorTopRight, 0.5F),
+				lerpColor(colorBottomLeft, colorBottomRight, 0.5F), 0.5F));
+		for (float[] point : points) {
+			addColorVertex(buffer, point[0], point[1],
+				interpolateColor(point[0], point[1], minX, minY, maxX, maxY,
+					colorTopLeft, colorBottomLeft, colorBottomRight, colorTopRight));
+		}
+		// A triangle fan does not close automatically; repeat the first boundary point so the
+		// seam along the last edge is filled too.
+		float[] first = points.get(0);
+		addColorVertex(buffer, first[0], first[1],
+			interpolateColor(first[0], first[1], minX, minY, maxX, maxY,
+				colorTopLeft, colorBottomLeft, colorBottomRight, colorTopRight));
+		tesselator.end();
+		endColorDraw();
+	}
+
+	public static void outlineRoundedRect(int x0, int y0, int x1, int y1, int color, float rounding,
+	                                      float outlineWidth) {
+		outlineRoundedRectVarying(x0, y0, x1, y1, color, rounding, rounding, rounding, rounding, outlineWidth);
+	}
+
+	public static void outlineRoundedRectVarying(int x0, int y0, int x1, int y1, int color,
+	                                             float roundingTopLeft, float roundingBottomLeft,
+	                                             float roundingBottomRight, float roundingTopRight,
+	                                             float outlineWidth) {
+		float minX = Math.min(x0, x1);
+		float minY = Math.min(y0, y1);
+		float maxX = Math.max(x0, x1);
+		float maxY = Math.max(y0, y1);
+		float width = maxX - minX;
+		float height = maxY - minY;
+		if (width <= 0.0F || height <= 0.0F || outlineWidth <= 0.0F) {
+			return;
+		}
+
+		float maxRounding = Math.min(width, height) / 2.0F;
+		roundingTopLeft = clamp(roundingTopLeft, 0.0F, maxRounding);
+		roundingBottomLeft = clamp(roundingBottomLeft, 0.0F, maxRounding);
+		roundingBottomRight = clamp(roundingBottomRight, 0.0F, maxRounding);
+		roundingTopRight = clamp(roundingTopRight, 0.0F, maxRounding);
+
+		float inset = Math.min(outlineWidth, Math.min(width, height) / 2.0F);
+		List<float[]> outer = roundedRectPoints(minX, minY, maxX, maxY,
+			roundingTopLeft, roundingBottomLeft, roundingBottomRight, roundingTopRight);
+		List<float[]> inner = roundedRectPoints(minX + inset, minY + inset, maxX - inset, maxY - inset,
+			Math.max(0.0F, roundingTopLeft - inset), Math.max(0.0F, roundingBottomLeft - inset),
+			Math.max(0.0F, roundingBottomRight - inset), Math.max(0.0F, roundingTopRight - inset));
+
+		beginColorDraw();
+		int scaledColor = scaleARGB(color);
+
+		Tesselator tesselator = Tesselator.getInstance();
+		BufferBuilder buffer = tesselator.getBuffer();
+		buffer.begin(GL11.GL_TRIANGLE_STRIP, DefaultVertexFormat.POSITION_COLOR);
+		for (int i = 0; i < outer.size(); i++) {
+			addColorVertex(buffer, outer.get(i)[0], outer.get(i)[1], scaledColor);
+			addColorVertex(buffer, inner.get(i)[0], inner.get(i)[1], scaledColor);
+		}
+		addColorVertex(buffer, outer.get(0)[0], outer.get(0)[1], scaledColor);
+		addColorVertex(buffer, inner.get(0)[0], inner.get(0)[1], scaledColor);
+		tesselator.end();
+		endColorDraw();
+	}
+
+	public static void outlineCircle(int centerX, int centerY, int color, int radius, float outlineWidth) {
+		outlineRoundedRect(centerX - radius, centerY - radius, centerX + radius, centerY + radius,
+			color, radius, outlineWidth);
+	}
+
+	public static void fillSegment(int x0, int y0, int x1, int y1, int colorX0Y0, int colorX0Y1,
+	                               int colorX1Y1, int colorX1Y0, float radius) {
+		if (radius <= 0.0F) {
+			beginColorDraw();
+			int c00 = scaleARGB(colorX0Y0);
+			int c01 = scaleARGB(colorX0Y1);
+			int c11 = scaleARGB(colorX1Y1);
+			int c10 = scaleARGB(colorX1Y0);
+			Tesselator tesselator = Tesselator.getInstance();
+			BufferBuilder buffer = tesselator.getBuffer();
+			buffer.begin(GL11.GL_QUADS, DefaultVertexFormat.POSITION_COLOR);
+			addColorVertex(buffer, x0, y0, c00);
+			addColorVertex(buffer, x0, y1, c01);
+			addColorVertex(buffer, x1, y1, c11);
+			addColorVertex(buffer, x1, y0, c10);
+			tesselator.end();
+			endColorDraw();
+			return;
+		}
+
+		float dx = x1 - x0;
+		float dy = y1 - y0;
+		float length = (float) Math.sqrt(dx * dx + dy * dy);
+		if (length < 0.001F) {
+			fillRoundedRect(Math.round(x0 - radius), Math.round(y0 - radius),
+				Math.round(x0 + radius), Math.round(y0 + radius), colorX0Y0, radius);
+			return;
+		}
+
+		float ux = dx / length;
+		float uy = dy / length;
+		float x0f = x0 <= x1 ? x0 - radius : x0 + radius;
+		float y0f = y0 <= y1 ? y0 - radius : y0 + radius;
+		float x1f = x0 <= x1 ? x1 + radius : x1 - radius;
+		float y1f = y0 <= y1 ? y1 + radius : y1 - radius;
+		float angle = (float) Math.atan2(uy, ux);
+
+		List<float[]> points = new ArrayList<>(2 * (ROUND_SEGMENTS + 1));
+		for (int i = 0; i <= ROUND_SEGMENTS; i++) {
+			double a = angle + Math.PI / 2.0 + Math.PI * i / ROUND_SEGMENTS;
+			points.add(new float[]{
+				x0 + (float) Math.cos(a) * radius,
+				y0 + (float) Math.sin(a) * radius
+			});
+		}
+		for (int i = 0; i <= ROUND_SEGMENTS; i++) {
+			double a = angle - Math.PI / 2.0 + Math.PI * i / ROUND_SEGMENTS;
+			points.add(new float[]{
+				x1 + (float) Math.cos(a) * radius,
+				y1 + (float) Math.sin(a) * radius
+			});
+		}
+		java.util.Collections.reverse(points);
+
+		beginColorDraw();
+		int c00 = scaleARGB(colorX0Y0);
+		int c01 = scaleARGB(colorX0Y1);
+		int c11 = scaleARGB(colorX1Y1);
+		int c10 = scaleARGB(colorX1Y0);
+
+		Tesselator tesselator = Tesselator.getInstance();
+		BufferBuilder buffer = tesselator.getBuffer();
+		buffer.begin(GL11.GL_TRIANGLE_FAN, DefaultVertexFormat.POSITION_COLOR);
+		float centerX = (x0 + x1) / 2.0F;
+		float centerY = (y0 + y1) / 2.0F;
+		addColorVertex(buffer, centerX, centerY,
+			interpolateColor(centerX, centerY, x0f, y0f, x1f, y1f, c00, c01, c11, c10));
+		for (float[] point : points) {
+			addColorVertex(buffer, point[0], point[1],
+				interpolateColor(point[0], point[1], x0f, y0f, x1f, y1f, c00, c01, c11, c10));
+		}
+		// Close the fan across the seam at the start cap.
+		float[] first = points.get(0);
+		addColorVertex(buffer, first[0], first[1],
+			interpolateColor(first[0], first[1], x0f, y0f, x1f, y1f, c00, c01, c11, c10));
+		tesselator.end();
+		endColorDraw();
+	}
+
+	public static void blitTexture(Identifier texture, int x0, int y0, int x1, int y1,
+	                               float u0, float u1, float v0, float v1, int color) {
+		Minecraft.getInstance().getTextureManager().bind(texture);
+		int red = (color >> 16) & 0xFF;
+		int green = (color >> 8) & 0xFF;
+		int blue = color & 0xFF;
+		int alpha = (color >>> 24) & 0xFF;
+		GlStateManager.color4f(red / 255.0F, green / 255.0F, blue / 255.0F, alpha / 255.0F);
+		GlStateManager.enableBlend();
+
+		Tesselator tesselator = Tesselator.getInstance();
+		BufferBuilder buffer = tesselator.getBuffer();
+		buffer.begin(GL11.GL_QUADS, DefaultVertexFormat.POSITION_TEX);
+		buffer.vertex(x0, y1, 0.0).texture(u0, v1).nextVertex();
+		buffer.vertex(x1, y1, 0.0).texture(u1, v1).nextVertex();
+		buffer.vertex(x1, y0, 0.0).texture(u1, v0).nextVertex();
+		buffer.vertex(x0, y0, 0.0).texture(u0, v0).nextVertex();
+		tesselator.end();
+		GlStateManager.color4f(1.0F, 1.0F, 1.0F, 1.0F);
+	}
+
+	private static List<float[]> roundedRectPoints(float x0, float y0, float x1, float y1,
+	                                               float roundingTopLeft, float roundingBottomLeft,
+	                                               float roundingBottomRight, float roundingTopRight) {
+		List<float[]> points = new ArrayList<>(4 * (ROUND_SEGMENTS + 1));
+		addArc(points, x0 + roundingTopLeft, y0 + roundingTopLeft, roundingTopLeft,
+			Math.PI, Math.PI * 1.5);
+		addArc(points, x1 - roundingTopRight, y0 + roundingTopRight, roundingTopRight,
+			Math.PI * 1.5, Math.PI * 2.0);
+		addArc(points, x1 - roundingBottomRight, y1 - roundingBottomRight, roundingBottomRight,
+			0.0, Math.PI * 0.5);
+		addArc(points, x0 + roundingBottomLeft, y1 - roundingBottomLeft, roundingBottomLeft,
+			Math.PI * 0.5, Math.PI);
+		// Vanilla GUI quads wind counter-clockwise on screen; match that so culling
+		// does not discard the geometry.
+		java.util.Collections.reverse(points);
+		return points;
+	}
+
+	private static void addArc(List<float[]> points, float centerX, float centerY, float radius,
+	                           double startAngle, double endAngle) {
+		for (int i = 0; i <= ROUND_SEGMENTS; i++) {
+			double angle = startAngle + (endAngle - startAngle) * i / ROUND_SEGMENTS;
+			points.add(new float[]{
+				centerX + (float) Math.cos(angle) * radius,
+				centerY + (float) Math.sin(angle) * radius
+			});
+		}
+	}
+
+	private static void addColorVertex(BufferBuilder buffer, float x, float y, int color) {
+		buffer.vertex(x, y, 0.0)
+			.color((color >> 16) & 0xFF, (color >> 8) & 0xFF, color & 0xFF, (color >>> 24) & 0xFF)
+			.nextVertex();
+	}
+
+	private static int interpolateColor(float x, float y, float x0, float y0, float x1, float y1,
+	                                    int colorTopLeft, int colorBottomLeft, int colorBottomRight,
+	                                    int colorTopRight) {
+		float fx = x1 == x0 ? 0.5F : (x - x0) / (x1 - x0);
+		float fy = y1 == y0 ? 0.5F : (y - y0) / (y1 - y0);
+		int top = lerpColor(colorTopLeft, colorTopRight, fx);
+		int bottom = lerpColor(colorBottomLeft, colorBottomRight, fx);
+		return lerpColor(top, bottom, fy);
+	}
+
+	private static int lerpColor(int from, int to, float delta) {
+		delta = clamp(delta, 0.0F, 1.0F);
+		int alpha = (int) (((from >>> 24) & 0xFF)
+			+ (((to >>> 24) & 0xFF) - ((from >>> 24) & 0xFF)) * delta);
+		int red = (int) (((from >> 16) & 0xFF)
+			+ (((to >> 16) & 0xFF) - ((from >> 16) & 0xFF)) * delta);
+		int green = (int) (((from >> 8) & 0xFF)
+			+ (((to >> 8) & 0xFF) - ((from >> 8) & 0xFF)) * delta);
+		int blue = (int) ((from & 0xFF) + ((to & 0xFF) - (from & 0xFF)) * delta);
+		return (alpha << 24) | (red << 16) | (green << 8) | blue;
+	}
+
+	private static int scaleARGB(int color) {
+		int alpha = clamp(Math.round(((color >>> 24) & 0xFF) * ColorState.alpha), 0, 255);
+		int red = clamp(Math.round(((color >> 16) & 0xFF) * ColorState.red), 0, 255);
+		int green = clamp(Math.round(((color >> 8) & 0xFF) * ColorState.green), 0, 255);
+		int blue = clamp(Math.round((color & 0xFF) * ColorState.blue), 0, 255);
+		return (alpha << 24) | (red << 16) | (green << 8) | blue;
+	}
+
+	private static void beginColorDraw() {
+		GlStateManager.disableTexture();
+		GlStateManager.enableBlend();
+		GlStateManager.blendFuncSeparate(770, 771, 1, 0);
+		GlStateManager.shadeModel(7425);
+		GlStateManager.color4f(1.0F, 1.0F, 1.0F, 1.0F);
+	}
+
+	private static void endColorDraw() {
+		GlStateManager.shadeModel(7424);
+		GlStateManager.disableBlend();
+		GlStateManager.enableTexture();
+	}
+
+	private static float clamp(float value, float min, float max) {
+		return Math.max(min, Math.min(max, value));
+	}
+
+	private static int clamp(int value, int min, int max) {
+		return Math.max(min, Math.min(max, value));
 	}
 
 	public static void drawCenteredString(TextRenderer renderer, String text, int x, int y, Color color,

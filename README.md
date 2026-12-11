@@ -23,7 +23,10 @@ Tested Dolphin Optimized on a Ryzen 7 5800x, RTX 3070:
 
 (0.1% lows increase proportionally, detailed measurements coming soon)
 
-## Credits
+## Credits/Support
+
+> DolphinClient is a relatively new client, so if you run into any issues or feel like this client is missing a feature, please create an issue or feature request [here](https://github.com/dsnsgithub/DolphinClient/issues)! Feedback will be used to improve the client further 🙏.
+
 
 Dolphin Client is a fork of [AxolotlClient](https://codeberg.org/AxolotlClient/AxolotlClient-mod) (with rewritten configuration + tweaks), while Dolphin Optimized also includes a potent combination of optimization mods.
 

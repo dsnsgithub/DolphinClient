@@ -415,10 +415,10 @@ public class KeystrokeHud extends TextHudEntry implements ProfileAware {
 				graphics.br$translateMatrix(xC - gW / 2f, yC - gH / 2f);
 				if (shadow.get()) {
 					graphics.br$translateMatrix(1, 1);
-					graphics.axolotlclient_rendering$roundedBlit(texture, 0, 0, gW, gH, 0, 1f, 0, 1f, ClientColors.ARGB.scaleRGB(color, 0.25f), 0f);
+					graphics.roundedBlit(texture, 0, 0, gW, gH, 0, 1f, 0, 1f, ClientColors.ARGB.scaleRGB(color, 0.25f), 0f);
 					graphics.br$translateMatrix(-1, -1);
 				}
-				graphics.axolotlclient_rendering$roundedBlit(texture, 0, 0, gW, gH, 0, 1f, 0, 1f, color, 0f);
+				graphics.roundedBlit(texture, 0, 0, gW, gH, 0, 1f, 0, 1f, color, 0f);
 				graphics.br$popMatrix();
 			});
 			if (graphic != null) {

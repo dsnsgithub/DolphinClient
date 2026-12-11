@@ -44,7 +44,6 @@ dependencies {
 	modImplementation("net.fabricmc:fabric-loader:${project.property("fabric_loader")}")
 
 	include(modImplementation("io.github.axolotlclient:AxolotlClient-config:${project.property("config")}+$minecraftVersion")!!)
-	modImplementation(include("io.github.axolotlclient:AxolotlClient-config-rounded:${project.property("config")}+$minecraftVersion")!!)
 
 	ploceus.dependOsl(osl)
 
@@ -142,7 +141,6 @@ publishMods {
 		projectId.set("p2rxzX0q")
 		minecraftVersions.set(listOf(minecraftVersion))
 		requires { slug = "fabric-api" }
-		embeds { slug = "axolotlclient-rendering" }
 	}
 
 	// CurseForge doesn't support Ornithe

@@ -1131,7 +1131,7 @@
       "toggle.alt": "false"
     },
     "rpc": {
-      "enabled": "false",
+      "enabled": "true",
       "showTime": "true",
       "showActivity": "true",
       "showServerNameMode": "off"

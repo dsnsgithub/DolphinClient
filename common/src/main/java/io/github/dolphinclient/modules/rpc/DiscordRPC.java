@@ -50,7 +50,7 @@ public class DiscordRPC extends AbstractCommonModule {
 
 	private final OptionCategory category = OptionCategory.create("rpc");
 	private final BooleanOption showActivity = new BooleanOption("showActivity", true);
-	private final ForceableBooleanOption enabled = new ForceableBooleanOption("enabled", false, value -> {
+	private final ForceableBooleanOption enabled = new ForceableBooleanOption("enabled", true, value -> {
 		if (!value) {
 			ThreadExecuter.scheduleTask(this::shutdown);
 		}

@@ -12,6 +12,7 @@ ROOT = Path(__file__).resolve().parent
 PATCH_DIR = ROOT / "prism-patches"
 OVERRIDES = ROOT / "overrides"
 MODRINTH_FILES = ROOT / "modrinth-files.json"
+DEFAULT_PROFILE = ROOT.parent / "common/src/main/resources/assets/dolphinclient/default-profile.json"
 PACK_NAME = "Dolphin Optimized Pink"
 MINECRAFT_VERSION = "1.8.9"
 FABRIC_LOADER_VERSION = "0.19.3"
@@ -162,6 +163,7 @@ def build(output_path: Path, dolphin_jar: Path) -> str:
     files = modrinth_files()
     version_id = dolphin_version(dolphin_jar.name)
     entries = override_files({entry["path"] for entry in files})
+    entries.append(("config/dolphinclient/Default.json", DEFAULT_PROFILE.read_bytes()))
     entries.append((f"mods/{dolphin_jar.name}", dolphin_jar.read_bytes()))
     entries.sort()
 

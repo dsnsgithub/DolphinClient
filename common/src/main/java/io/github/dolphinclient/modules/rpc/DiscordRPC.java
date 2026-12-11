@@ -96,7 +96,9 @@ public class DiscordRPC extends AbstractCommonModule {
 
 	private RichPresence createRichPresence(String state, String details) {
 		RichPresence.Builder builder = new RichPresence.Builder();
-		builder.setLargeImageWithTooltip("icon", "DolphinClient " + DolphinClientCommon.VERSION + " | Minecraft " + DolphinClientCommon.GAME_VERSION);
+		// Discord otherwise uses the registered application name (AxolotlClient).
+		builder.setName(DolphinClientCommon.NAME);
+		builder.setLargeImageWithTooltip("icon", DolphinClientCommon.NAME + " " + DolphinClientCommon.VERSION + " | Minecraft " + DolphinClientCommon.GAME_VERSION);
 		if (showTime.get()) {
 			builder.setStartTimestamp(time.getEpochSecond());
 		}

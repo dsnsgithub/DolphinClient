@@ -44,13 +44,13 @@ import io.github.dolphinclient.util.options.ForceableBooleanOption;
 import lombok.Getter;
 
 public class DiscordRPC extends AbstractCommonModule {
-	private static final long CLIENT_ID = 875835666729152573L;
+	private static final long CLIENT_ID = 1580881192641630329L;
 	@Getter
 	private static final DiscordRPC Instance = new DiscordRPC();
 
 	private final OptionCategory category = OptionCategory.create("rpc");
 	private final BooleanOption showActivity = new BooleanOption("showActivity", true);
-	private final ForceableBooleanOption enabled = new ForceableBooleanOption("enabled", false, value -> {
+	private final ForceableBooleanOption enabled = new ForceableBooleanOption("enabled", true, value -> {
 		if (!value) {
 			ThreadExecuter.scheduleTask(this::shutdown);
 		}
@@ -96,7 +96,8 @@ public class DiscordRPC extends AbstractCommonModule {
 
 	private RichPresence createRichPresence(String state, String details) {
 		RichPresence.Builder builder = new RichPresence.Builder();
-		builder.setLargeImageWithTooltip("icon", "DolphinClient " + DolphinClientCommon.VERSION + " | Minecraft " + DolphinClientCommon.GAME_VERSION);
+		builder.setName(DolphinClientCommon.NAME);
+		builder.setLargeImageWithTooltip("icon", DolphinClientCommon.NAME + " " + DolphinClientCommon.VERSION + " | Minecraft " + DolphinClientCommon.GAME_VERSION);
 		if (showTime.get()) {
 			builder.setStartTimestamp(time.getEpochSecond());
 		}

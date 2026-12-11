@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Assemble the Dolphin Optimized .mrpack from pack/overrides."""
+"""Assemble the Dolphin Optimized .mrpack from mrpack/overrides."""
 
 from __future__ import annotations
 
@@ -221,7 +221,7 @@ def check_pack(path: Path, dolphin_jar: Path) -> None:
             raise SystemExit("Index header is not a Minecraft formatVersion 1 pack")
         expected_files = modrinth_files()
         if index["files"] != expected_files:
-            raise SystemExit("Index files do not match pack/modrinth-files.json")
+            raise SystemExit("Index files do not match mrpack/modrinth-files.json")
         check_update_metadata(pack, expected_files)
         modrinth_paths = {f"overrides/{entry['path']}" for entry in expected_files}
         if any(name in modrinth_paths for name in names):

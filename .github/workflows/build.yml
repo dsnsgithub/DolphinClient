@@ -35,8 +35,8 @@ jobs:
       - name: Stage mrpack
         run: |
           mkdir -p build/upload
-          mapfile -t jars < <(find versions/*/build/libs -maxdepth 1 -name '*.jar' \
-            ! -name '*-dev*.jar' ! -name '*-sources*.jar' | sort)
+          mapfile -t jars < <(find build/libs -maxdepth 1 -name '*.jar' \
+            ! -name '*-dev*.jar' ! -name '*-shadow-dev.jar' ! -name '*-sources*.jar' | sort)
           if [ "${#jars[@]}" -ne 1 ]; then
             echo "::error::Expected one release jar, found ${#jars[@]}"
             printf '%s\n' "${jars[@]}"

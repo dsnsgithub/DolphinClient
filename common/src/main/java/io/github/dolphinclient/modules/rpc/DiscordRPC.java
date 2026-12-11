@@ -44,7 +44,7 @@ import io.github.dolphinclient.util.options.ForceableBooleanOption;
 import lombok.Getter;
 
 public class DiscordRPC extends AbstractCommonModule {
-	private static final long CLIENT_ID = 875835666729152573L;
+	private static final long CLIENT_ID = 1580881192641630329L;
 	@Getter
 	private static final DiscordRPC Instance = new DiscordRPC();
 
@@ -96,7 +96,6 @@ public class DiscordRPC extends AbstractCommonModule {
 
 	private RichPresence createRichPresence(String state, String details) {
 		RichPresence.Builder builder = new RichPresence.Builder();
-		// Discord otherwise uses the registered application name (AxolotlClient).
 		builder.setName(DolphinClientCommon.NAME);
 		builder.setLargeImageWithTooltip("icon", DolphinClientCommon.NAME + " " + DolphinClientCommon.VERSION + " | Minecraft " + DolphinClientCommon.GAME_VERSION);
 		if (showTime.get()) {

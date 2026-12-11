@@ -32,6 +32,7 @@ import java.util.stream.Collectors;
 
 import io.github.dolphinclient.DolphinClient;
 import io.github.axolotlclient.AxolotlClientConfig.api.util.Color;
+import io.github.moehreag.legacylwjgl3.api.PreeditAwareWidget;
 import io.github.axolotlclient.AxolotlClientConfig.impl.options.BooleanOption;
 import io.github.axolotlclient.AxolotlClientConfig.impl.options.ColorOption;
 import io.github.axolotlclient.AxolotlClientConfig.impl.options.DoubleOption;
@@ -75,7 +76,7 @@ import org.lwjgl.input.Mouse;
  * Centered client menu: HUD layout canvas plus a searchable module grid with
  * icons and inline settings. Opened with Right Shift.
  */
-public class HudEditScreen extends Screen {
+public class HudEditScreen extends Screen implements PreeditAwareWidget {
 
 	private final Screen parent;
 	private final StringBuilder search = new StringBuilder();
@@ -92,6 +93,9 @@ public class HudEditScreen extends Screen {
 	private int listScroll;
 	private int mouseX, mouseY;
 	private int caretTicks;
+	private int inputCursorX;
+	private int inputCursorY;
+	private boolean textInputActive;
 	private static final int TAB_COLS = 4;
 
 	private HudEntry current;
@@ -112,6 +116,7 @@ public class HudEditScreen extends Screen {
 
 	@Override
 	public void init() {
+		Keyboard.enableRepeatEvents(true);
 		mode = ModificationMode.NONE;
 		modules = MenuCatalog.build();
 		if (selectedId != null && findModule(selectedId) == null) {
@@ -136,10 +141,15 @@ public class HudEditScreen extends Screen {
 		pendingMode = ModificationMode.NONE;
 		mode = ModificationMode.NONE;
 		CursorTypes.ARROW.select();
+		stopTextInput();
+		Keyboard.enableRepeatEvents(false);
 		DolphinClient.getInstance().saveConfig();
 	}
 
 	public void closeMenu() {
+		searchFocused = false;
+		commitStringEdit();
+		stopTextInput();
 		DolphinClient.getInstance().saveConfig();
 		CursorTypes.ARROW.select();
 		Minecraft.getInstance().openScreen(parent);
@@ -245,10 +255,14 @@ public class HudEditScreen extends Screen {
 		String searchText = search.isEmpty() && !searchFocused ? I18n.translate("menu.client.search") : search.toString();
 		int searchTextColor = search.isEmpty() && !searchFocused ? MenuTheme.TEXT_DIM : MenuTheme.TEXT;
 		int searchTextY = textY(box.searchY, MenuTheme.SEARCH_H);
+		String shownSearch = trim(search.toString(), box.innerW - 12);
+		if (searchFocused) {
+			inputCursorX = box.innerX + 6 + textRenderer.getWidth(shownSearch);
+			inputCursorY = searchTextY;
+		}
 		textRenderer.draw(trim(searchText, box.innerW - 12), box.innerX + 6, searchTextY, searchTextColor);
 		if (searchFocused && (caretTicks / 6) % 2 == 0) {
-			int caret = box.innerX + 6 + textRenderer.getWidth(trim(search.toString(), box.innerW - 12));
-			fill(caret, searchTextY, caret + 1, searchTextY + 8, MenuTheme.ACCENT);
+			fill(inputCursorX, searchTextY, inputCursorX + 1, searchTextY + 8, MenuTheme.ACCENT);
 		}
 
 		DrawUtil.enableScissor(box.innerX, box.listTop, box.innerX + box.innerW, box.listBottom);
@@ -394,7 +408,13 @@ public class HudEditScreen extends Screen {
 			boolean editing = option.getName().equals(editingOptionName);
 			gfx.br$fillRectRound(cx, y + 1, controlW, h - 2, editing ? MenuTheme.PANEL_SELECTED : MenuTheme.PANEL_INNER, 3f);
 			String value = editing ? editBuffer.toString() : str.get();
-			textRenderer.draw(trim(value == null ? "" : value, controlW - 6), cx + 3, textY(y, h), MenuTheme.TEXT);
+			String shown = trim(value == null ? "" : value, controlW - 6);
+			int textY = textY(y, h);
+			if (editing) {
+				inputCursorX = cx + 3 + textRenderer.getWidth(shown);
+				inputCursorY = textY;
+			}
+			textRenderer.draw(shown, cx + 3, textY, MenuTheme.TEXT);
 		} else if (option instanceof GenericOption generic) {
 			gfx.br$fillRectRound(cx, y + 1, controlW, h - 2, hover ? MenuTheme.ACCENT : MenuTheme.PANEL_INNER, 3f);
 			drawCentered(trim(I18n.translate(generic.getLabel()), controlW - 4), cx + controlW / 2, textY(y, h), hover ? 0xFF0B0D12 : MenuTheme.TEXT);
@@ -471,6 +491,14 @@ public class HudEditScreen extends Screen {
 
 	@Override
 	public void mouseClicked(int mouseX, int mouseY, int button) {
+		try {
+			mouseClickedInner(mouseX, mouseY, button);
+		} finally {
+			syncTextInput();
+		}
+	}
+
+	private void mouseClickedInner(int mouseX, int mouseY, int button) {
 		searchFocused = false;
 		if (inPanel(mouseX, mouseY)) {
 			if (button == 0) {
@@ -778,6 +806,14 @@ public class HudEditScreen extends Screen {
 
 	@Override
 	protected void keyPressed(char typedChar, int keyCode) {
+		try {
+			keyPressedInner(typedChar, keyCode);
+		} finally {
+			syncTextInput();
+		}
+	}
+
+	private void keyPressedInner(char typedChar, int keyCode) {
 		if (keyCode == Keyboard.KEY_ESCAPE || (!searchFocused && editingOptionName == null && keyCode == Keyboard.KEY_RSHIFT)) {
 			if (searchFocused || editingOptionName != null) {
 				searchFocused = false;
@@ -801,6 +837,42 @@ public class HudEditScreen extends Screen {
 			return;
 		}
 		super.keyPressed(typedChar, keyCode);
+	}
+
+	/**
+	 * SDL withholds characters until a focused field starts text input. Until then
+	 * keyPressed only sees a key code and a zero character, so typing looks dead.
+	 */
+	private void syncTextInput() {
+		boolean active = searchFocused || editingOptionName != null;
+		if (active == textInputActive) {
+			return;
+		}
+		textInputActive = active;
+		onFocusUpdate(active);
+	}
+
+	private void stopTextInput() {
+		if (!textInputActive) {
+			return;
+		}
+		textInputActive = false;
+		onFocusUpdate(false);
+	}
+
+	@Override
+	public int getCursorX() {
+		return inputCursorX;
+	}
+
+	@Override
+	public int getCursorY() {
+		return inputCursorY;
+	}
+
+	@Override
+	public int getInputHeight() {
+		return 8;
 	}
 
 	private void typeInto(StringBuilder buffer, char typedChar, int keyCode, int max) {

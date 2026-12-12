@@ -35,14 +35,14 @@ jobs:
       - name: Stage mrpack
         run: |
           mkdir -p build/upload
-          mapfile -t jars < <(find versions/*/build/libs -maxdepth 1 -name '*.jar' \
-            ! -name '*-dev*.jar' ! -name '*-sources*.jar' | sort)
+          mapfile -t jars < <(find build/libs -maxdepth 1 -name '*.jar' \
+            ! -name '*-dev*.jar' ! -name '*-shadow-dev.jar' ! -name '*-sources*.jar' | sort)
           if [ "${#jars[@]}" -ne 1 ]; then
             echo "::error::Expected one release jar, found ${#jars[@]}"
             printf '%s\n' "${jars[@]}"
             exit 1
           fi
-          python3 pack/build_mrpack.py \
+          python3 mrpack/build_mrpack.py \
             --dolphin-jar "${jars[0]}" \
             --output "build/upload/Dolphin Optimized v${{ steps.version.outputs.version }}.mrpack" \
             --check

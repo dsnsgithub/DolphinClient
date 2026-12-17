@@ -1,0 +1,54 @@
+/*
+ * Copyright © 2025 moehreag <moehreag@gmail.com> & Contributors
+ *
+ * This file is part of AxolotlClient.
+ *
+ * This program is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU Lesser General Public
+ * License as published by the Free Software Foundation; either
+ * version 3 of the License, or (at your option) any later version.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
+ * Lesser General Public License for more details.
+ *
+ * You should have received a copy of the GNU Lesser General Public License
+ * along with this program; if not, write to the Free Software Foundation,
+ * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+ *
+ * For more information, see the LICENSE file.
+ */
+
+package io.github.dolphinclient.modules.hud.keystrokes;
+
+import io.github.dolphinclient.config.ui.WidgetScreen;
+import io.github.dolphinclient.config.ui.ButtonWidget;
+import io.github.dolphinclient.modules.hud.widgets.KeystrokeHud;
+import net.minecraft.client.gui.screen.Screen;
+import net.minecraft.client.resource.language.I18n;
+
+public class AddSpecialKeystrokeScreen extends WidgetScreen {
+	private static final String TITLE = I18n.translate("keystrokes.stroke.add.special");
+	private final Screen lastScreen;
+	public final KeystrokeHud hud;
+
+	public AddSpecialKeystrokeScreen(Screen lastScreen, KeystrokeHud hud) {
+		super(TITLE);
+		this.lastScreen = lastScreen;
+		this.hud = hud;
+	}
+
+	@Override
+	public void init() {
+		addDrawableChild(new SpecialKeystrokeSelectionList(this, this.minecraft));
+
+		addDrawableChild(new ButtonWidget(width / 2 - 75, height - 33 / 2 - 10, 150, 20, I18n.translate("gui.done"), button -> minecraft.openScreen(lastScreen)));
+	}
+
+	@Override
+	public void render(int mouseX, int mouseY, float delta) {
+		super.render(mouseX, mouseY, delta);
+		drawCenteredString(textRenderer, getTitle(), width / 2, 33 / 2 - textRenderer.fontHeight / 2, -1);
+	}
+}

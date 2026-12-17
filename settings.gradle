@@ -17,6 +17,3 @@ pluginManagement {
 }
 
 rootProject.name = "DolphinClient-mod"
-include 'common'
-include '1.8.9'
-project(':1.8.9').projectDir = file('versions/1.8.9')
